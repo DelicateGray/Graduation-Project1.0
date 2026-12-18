@@ -1,0 +1,15 @@
+{
+  "arms": [
+    "lateral_only",
+    "history_3s",
+    "hold_steady"
+  ],
+  "script": "7f710ffdfe306dbcbf504f2d4ac50f44e6a6811e2a63ee4d33717a67ac734acc",
+  "parent": "bcb1f5f3bff2efa5ff15dcf68732397f6334b97f66aaf4a887f27bd267fcfd3a",
+  "scene": "BR-02",
+  "seeds": [
+    1,
+    2,
+    3
+  ]
+}

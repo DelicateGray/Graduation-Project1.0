@@ -1,0 +1,24 @@
+{
+  "python": "3.8.8 (default, Apr 13 2021, 15:08:03) [MSC v.1916 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.19041-SP0",
+  "cmake": "3.29.0",
+  "MinGW": "GCC/G++ 6.3.0",
+  "CarSim": "2020.0",
+  "packages": {
+    "torch": "1.10.0",
+    "numpy": "1.20.1",
+    "scipy": "1.6.2",
+    "PyYAML": "5.4.1",
+    "pandas": "1.2.4",
+    "matplotlib": "3.3.4",
+    "tqdm": "4.59.0",
+    "openpyxl": "3.0.7"
+  },
+  "external_sha256": {
+    "C:\\Users\\Lenovo\\acados\\lib\\acados.lib": "5aa445c33458fe1c57b387279e8e40bc8bfb797438eb74042bc8f0661752fda3",
+    "C:\\Users\\Lenovo\\acados\\lib\\hpipm.lib": "75ebbc32832aef212f84bc487d96db17b35eb8457d796e56ec732659c052befb",
+    "C:\\Users\\Lenovo\\acados\\lib\\blasfeo.lib": "c12381b4aa11eea500cc826001fa164f6d4a4203330ca1b6f6368cf028d0a576",
+    "C:\\ProgramData\\MATLAB\\SupportPackages\\R2020b\\3P.instrset\\mingw_w64.instrset\\bin\\g++.exe": "684d6188b5d2d024469c31bcc0b960000fe516da8d9c218b7ebf06f95cc1215e",
+    "G:\\Carsim2020\\Programs\\solvers\\carsim_64.dll": "b8e4a1e6b769648c0be9c6856fb10746cba6a2d28a849b5a490f1266d3b2b866"
+  }
+}

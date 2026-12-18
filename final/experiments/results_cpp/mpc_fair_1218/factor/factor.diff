@@ -1,0 +1,40 @@
+--- mpc_controller.cpp
++++ factor/mpc_controller.cpp
+@@ -126,7 +126,7 @@
+         else
+             std::fill(lower.begin() + 3, lower.begin() + kRiskConstraints, 0.0); // NP40 keeps risk row 2.
+         std::fill(upper.begin() + 2, upper.begin() + kRiskConstraints, 0.0);
+-        if (!preview && (arm("F") || arm("B") || arm("mask"))) lower[2]=0.;
++        if (!preview && (arm("F") || arm("B") || arm("D") || arm("mask"))) lower[2]=0.;
+         d_ocp_qp_set_lg_mask(k, lower.data(), qp);
+         d_ocp_qp_set_ug_mask(k, upper.data(), qp);
+     }
+@@ -367,9 +367,9 @@
+                      [&](double ts) { return std::abs(ts - cfg.mpc.Ts) < 1e-12; }))
+         return false;
+ 
+-    if (arm("J") || arm("B")) {
++    if (arm("J") || arm("B") || arm("C") || arm("D")) {
+         if (cfg_.controller_mask!=5) return false;
+-    } else if (arm("F") || arm("old") || arm("strict") || arm("partial") || arm("mask")) {
++    } else if (arm("F") || arm("V") || arm("old") || arm("strict") || arm("partial") || arm("mask")) {
+         if (cfg_.controller_mask!=1) return false;
+     } else return false;
+     const double OFF = -1e9;
+@@ -760,7 +760,7 @@
+     control_state_ = {};
+     if (safety_stage() >= 2) {
+         demand = lead_brake_.step(obs, cfg_, {executable.x, executable.y, executable.yaw,
+-                                             p1_xy.data(), snapshot_valid.data(), N + 1}, uses_k2_qp());
++                                             p1_xy.data(), snapshot_valid.data(), N + 1}, uses_k2_qp() && !arm("C") && !arm("D"));
+         if (trace_side && demand.corridor_slot)
+             std::fprintf(stderr, "[RP_CORRIDOR] %.6f %d\n", obs.t, demand.corridor_slot);
+         rp_control_source source = RP_CONTROL_MPC;
+@@ -1085,6 +1085,7 @@
+                 min_vx = std::min(min_vx, state[3]);
+             }
+         }
++        if (arm("V")) ipm_args(cap_)->iter_max=100; // diagnostic only, no relaxation of KKT tolerances
+         int status = cbf_mpc_model_acados_solve(cap_);
+         audit_ipm(cap_,obs.t,attempt+1,status,resumed,refresh,demand.following,lead_limit);
+         double seconds = 0.0;

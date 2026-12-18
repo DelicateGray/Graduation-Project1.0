@@ -1,0 +1,21 @@
+{
+  "split_sha256": "18520a725f2110bda80c88d7702aeb0028b5be4a7abf77715de094d6d0ba064f",
+  "norm_sha256": "6076b6634ce5195c980644a06d26dc4965d30e3fc1464bf59239e4c15cd6caeb",
+  "cache_sha256": "62a39ac97d9d4c5691ddf03d126ee7fb577c51c65ad8395e7a3e8ddf724102b4",
+  "source_sha256": "b4585dc4e9cb93e34ec97716270ce8d91274f5e9fcc8bab857eb70ac39b85876",
+  "smoke": false,
+  "feature_version": "hd_center_fd_v1",
+  "config_sha256": "5714ce92d0cfb6eed8cd2bec256b97c9358d0f3747a3cbe6c91afcda50746531",
+  "stage": "pred",
+  "pretrained_sha256": "c565041e770805beec9f7b4bb1a05c5e5e6dde12ac43305adeecff0fa0ac71b8",
+  "path": "/home/wyf/MGS-Traj-HighD/runs/hd_causal_v1_s42/logs/pred/best_state.pt",
+  "sha256": "0e985307f7bcb2bca7fc48a338af2ef3b1c9ba5474b58d885860b7ad3d397dd4",
+  "epoch": 147,
+  "val_metric": 0.13429773664216937,
+  "metric_name": "rmse_3s",
+  "selection": [
+    0.13429773664216937,
+    0.2166120569079544,
+    0.9069843172449674
+  ]
+}

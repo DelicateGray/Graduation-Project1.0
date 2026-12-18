@@ -1,0 +1,43 @@
+{
+  "deck_sha256": "7060b55eee2f3fa1f2c0b7bc1c9d1de90737cff3056846e5a6a9f1568368a1ed",
+  "native_table_numeric_cells": {
+    "27": 42,
+    "28": 20
+  },
+  "vehicle_labels_with_distance_and_speed": 22,
+  "co_gap_series": 2,
+  "points_per_series": 1201,
+  "x_axis_seconds": [
+    0,
+    30
+  ],
+  "chart_caches_checked": [
+    "PowerPoint",
+    "embedded Excel"
+  ],
+  "editable_sheet_cells_checked": 4804,
+  "non_chapter_slides": 32,
+  "changed_parts": [
+    "ppt/charts/chartDefenseGap.xml",
+    "ppt/embeddings/defenseGap.xlsx",
+    "ppt/media/academic_dn_pairs.png",
+    "ppt/media/academic_dn_pairs.svg",
+    "ppt/notesSlides/notesSlide34.xml",
+    "ppt/notesSlides/notesSlide35.xml",
+    "ppt/notesSlides/notesSlide36.xml",
+    "ppt/notesSlides/notesSlide37.xml",
+    "ppt/notesSlides/notesSlide38.xml",
+    "ppt/notesSlides/notesSlide39.xml",
+    "ppt/notesSlides/notesSlide45.xml",
+    "ppt/notesSlides/notesSlide53.xml",
+    "ppt/slides/slide34.xml",
+    "ppt/slides/slide35.xml",
+    "ppt/slides/slide36.xml",
+    "ppt/slides/slide37.xml",
+    "ppt/slides/slide38.xml",
+    "ppt/slides/slide39.xml",
+    "ppt/slides/slide45.xml",
+    "ppt/slides/slide53.xml"
+  ],
+  "unchanged_parts": 361
+}

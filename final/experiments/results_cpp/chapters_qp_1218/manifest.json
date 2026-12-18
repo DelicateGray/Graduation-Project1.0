@@ -1,0 +1,64 @@
+{
+  "source": "3ed3692320d91d55af1757c578b7c475ba39c14bbc36d846141cd408cf1ee5bf",
+  "runner": "bf5944afddd40b5d0c3cfd7e8300807b7fecd98190cedfd2314e5a3aa1bda761",
+  "model": "0e985307f7bcb2bca7fc48a338af2ef3b1c9ba5474b58d885860b7ad3d397dd4",
+  "p2": "ffcc049761a993906e96453ab782d50c60fac5da2ece44fc2134ac22253cd652",
+  "workers": 2,
+  "original_runner": "bbfecdf08c54722c1735de0ae50a189a0cedc68fd34271bf6a1d2060f4573518",
+  "launcher": "08540017e05444cf9a520e961abd7794b6a3233047c0fb31283f81edaad137c6",
+  "adapter": "7f710ffdfe306dbcbf504f2d4ac50f44e6a6811e2a63ee4d33717a67ac734acc",
+  "policy": "c2f8703d3f65fef6b58a1b34d89f3285541af53e01fd40664b648340d1b01da9",
+  "projection": "6f9583a7b3401b665621e92719ce0b41a4ab9c0e93eb053ed3af19aa6309e7d7",
+  "service": "1d6490610a47a8ad9fb30bcb7abf009704a57e5049be4c9c54c25833933ab10a",
+  "stats": "6076b6634ce5195c980644a06d26dc4965d30e3fc1464bf59239e4c15cd6caeb",
+  "intervention": "lateral_only",
+  "ids": [
+    1,
+    2,
+    3,
+    70689,
+    54101,
+    23332
+  ],
+  "arms": [
+    "ch3only",
+    "ch4only",
+    "joint_k2"
+  ],
+  "scenes": [
+    "CI-7",
+    "BR-02",
+    "CO-01",
+    "CI-01",
+    "LC-01",
+    "DN-01",
+    "BS-01",
+    "CH-01",
+    "S1-dense",
+    "S5-mixed"
+  ],
+  "steps": "CarSim; joint_k2, ch3only and ch4only; current inputs only; external 6D MGS, 5 s at 5 Hz, resampled to 3.05 s",
+  "index": "a0398fe2d7068af0d9a105f6e57160141f6753510a7b47da190147089704c423",
+  "cases": "72f79ab5fb14418563a1b4e49bdbab5fdf01e74138ef04e903f91fe75b6ae9a5",
+  "build": "e8155e9e0c6e3ff127106e67571ce4c1afa8334563cb8fd7df5d4e547115f3ec",
+  "counts": {
+    "regression": 4,
+    "direct": 93,
+    "equivalent": 27,
+    "fair": 20,
+    "patch": 36
+  },
+  "fair_evidence": "c3883490a032a63d69a94bd27c2190a31072f30679dd4c684a5b3bce713592cb",
+  "history_evidence": "5a3c89712f93a34290c4cdb8fcd02d813dd80b4dc54982f2a261aa9f8ea4c85a",
+  "history_launcher": "7a7e6217ee25932fb172827080e7ed13428f9256a020459892a7745b07a36c0c",
+  "history_runner": "40fe0298a1ca7bdc14b3ec91032684ede4292a729004554c941d00174a824a50",
+  "instrumented": "6b8e00eb251bd2dadc74cddbcac0eef5a2909da557388520950f7ff3b1cd083b",
+  "new_scenes": [
+    "S1-dense",
+    "CI-01",
+    "CO-01",
+    "DN-01",
+    "BS-01",
+    "CH-01"
+  ]
+}

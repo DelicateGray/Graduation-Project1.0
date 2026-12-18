@@ -1,0 +1,50 @@
+{
+  "best": {
+    "split_sha256": "18520a725f2110bda80c88d7702aeb0028b5be4a7abf77715de094d6d0ba064f",
+    "norm_sha256": "6076b6634ce5195c980644a06d26dc4965d30e3fc1464bf59239e4c15cd6caeb",
+    "cache_sha256": "62a39ac97d9d4c5691ddf03d126ee7fb577c51c65ad8395e7a3e8ddf724102b4",
+    "source_sha256": "b4585dc4e9cb93e34ec97716270ce8d91274f5e9fcc8bab857eb70ac39b85876",
+    "smoke": false,
+    "feature_version": "hd_center_fd_v1",
+    "config_sha256": "0631064b672a72b183b603317811625e1ebae3ae4afc31f13bb2a72b12c8f1a1",
+    "stage": "rebuild",
+    "pretrained_sha256": null,
+    "path": "/home/wyf/MGS-Traj-HighD/runs/hd_causal_v1_s42/logs/rebuild/best_state.pt",
+    "sha256": "c565041e770805beec9f7b4bb1a05c5e5e6dde12ac43305adeecff0fa0ac71b8",
+    "epoch": 69,
+    "val_metric": 0.008562989954211252,
+    "metric_name": "val_RTR_plus_STR",
+    "selection": [
+      0.008562989954211252
+    ]
+  },
+  "val": {
+    "loss": {
+      "RTR": 0.004569007337106413,
+      "STR": 0.003993982617104838,
+      "Total": 0.008562989954211252
+    },
+    "counts": {
+      "RTR": 228627,
+      "STR": 293949
+    },
+    "samples": 9165,
+    "unique_samples": 9165,
+    "batches": 72,
+    "first_key": [
+      2,
+      4,
+      76
+    ],
+    "vehicles": 32661,
+    "kinematic_enabled": false,
+    "kinematic_loss": 0.0,
+    "mask_ratio": {
+      "RTR": 0.4666666666666667,
+      "STR": 0.6
+    }
+  },
+  "reloaded_score": [
+    0.008562989954211252
+  ]
+}

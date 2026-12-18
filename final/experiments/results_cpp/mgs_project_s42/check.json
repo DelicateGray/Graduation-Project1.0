@@ -1,0 +1,35 @@
+{
+  "P2_files_verified": 1800,
+  "ci7_replicated": [
+    6401,
+    6402,
+    6403
+  ],
+  "tire_warning_P2_MGS_project": [
+    9,
+    12,
+    10
+  ],
+  "max_readback": 1.1368683772161603e-13,
+  "max_p1": 1.1368770508004532e-13,
+  "max_p2": 0,
+  "cases": 30,
+  "totals": {
+    "control_steps": 31230,
+    "refreshes": 15630,
+    "active_packets": 52296,
+    "mgs_refreshes": 13830,
+    "mgs_packets": 46536,
+    "cv_history_packets": 5760,
+    "cv_invalid_packets": 0,
+    "projected_xy_knots": 1163400
+  },
+  "files": {
+    "run_project.py": "b7fc0656207322470af5b92d692be5471970951ca5ea8c1ca99ce82591588d64",
+    "manifest.json": "b3b517f82b3105e266ea8efa07a47f52dc7361213587014ec14ebaed25ae7a78",
+    "batch_check.py": "881da5a531cf061cfb5ebe3028e0d6e06c88f00fd1e0fc85fac1981116164aa2",
+    "projection.py": "6f9583a7b3401b665621e92719ce0b41a4ab9c0e93eb053ed3af19aa6309e7d7",
+    "timing.csv": "dbfd933df15210852f01ede01d006f783d1afb0a6473448f38970669b0cf4e2c",
+    "checks.csv": "b6fec67865e134cefa7efd0efef3cf8b4f65de746dee688ae38417f97a248099"
+  }
+}

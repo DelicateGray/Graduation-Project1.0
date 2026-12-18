@@ -1,0 +1,272 @@
+--- a/cpp_port/apps/rp_sim_runner.cpp
++++ b/cpp_port/apps/rp_sim_runner.cpp
+@@ -337,6 +337,11 @@
+         out << ", \"cutin_local_radius_m\": " << c.conflict.cutin_radius_m;
+     if (uses_cutin_stage_amplitude(c) && c.conflict.cutin_radius_m > c.lane_half_m)
+         out << ", \"cutin_tail_protection\": \"previous_mpc_path\"";
++    if (uses_cutin_stage_amplitude(c) && c.conflict.cutin_radius_m > c.lane_half_m &&
++        c.rp_cfg.planner_mode == RP_PLANNER_LANE && c.rp_cfg.ref.n < 2)
++        out << ", \"lane_cutin_orientation\": \"recognized_weighted_tangent\""
++            << ", \"lane_cutin_peak_amplitude\": " << rp_core::kLaneCutinPeakAmplitude
++            << ", \"lane_cutin_full_yaw_rad\": " << rp_core::kLaneCutinFullYawRad;
+     if (uses_cutin_stage_amplitude(c) && rp_core::cutin_local_radius_supported() &&
+         !(c.rp_cfg.controller_mask & RP_CTRL_ELLIPSE))
+         out << ", \"qp_inactive_sides_masked\": true, \"qp_require_native_success\": true"
+@@ -349,6 +354,12 @@
+             << ", \"release_handover\": \"zero_torque\""
+             << ", \"post_brake_pass\": \"planned_lane_steering_reference\""
+             << ", \"pass_lookahead_s\": " << rp_core::LeadBrakeSupervisor::pass_lookahead_s
++            << ", \"pass_align_scale\": " << rp_core::LeadBrakeSupervisor::pass_align_scale
++            << ", \"pass_align_start_m\": " << rp_core::LeadBrakeSupervisor::pass_align_start_m
++            << ", \"pass_align_ramp_m\": " << rp_core::LeadBrakeSupervisor::pass_align_ramp_m
++            << ", \"pass_pace_ramp_m\": " << rp_core::LeadBrakeSupervisor::pass_pace_ramp_m
++            << ", \"pass_pace_tolerance_m\": " << rp_core::LeadBrakeSupervisor::pass_pace_tolerance_m
++            << ", \"pass_pace_full_m\": " << rp_core::LeadBrakeSupervisor::pass_pace_full_m
+             << ", \"pass_cruise_preview_s\": " << rp_core::LeadBrakeSupervisor::cruise_preview_s
+             << ", \"pass_cruise_filter_s\": " << rp_core::LeadBrakeSupervisor::cruise_filter_s
+             << ", \"pass_cruise_hold_band_mps\": " << rp_core::LeadBrakeSupervisor::cruise_hold_band_mps
+--- a/cpp_port/src/brake_supervisor.hpp
++++ b/cpp_port/src/brake_supervisor.hpp
+@@ -14,6 +14,8 @@
+     double speed_cap = std::numeric_limits<double>::infinity();
+     bool following = false;
+     double pass_lane = std::numeric_limits<double>::quiet_NaN();
++    double pass_gap = std::numeric_limits<double>::infinity();
++    double pass_speed = 0.;
+     double cruise_lane = std::numeric_limits<double>::quiet_NaN();
+     double cruise_cap = std::numeric_limits<double>::infinity();
+ };
+@@ -39,11 +41,32 @@
+     static constexpr double follow_steering_decay_s = .45;
+     static constexpr double follow_lookahead_m = 5.;
+     static constexpr double pass_lookahead_s = 1.;
++    static constexpr double pass_align_scale = .5;
++    static constexpr double pass_align_start_m = .6;
++    static constexpr double pass_align_ramp_m = .4;
++    static constexpr double pass_pace_ramp_m = .6;
++    static constexpr double pass_pace_tolerance_m = .02;
++    static constexpr double pass_pace_full_m = .08;
+     static constexpr double cruise_preview_s = 1.5;
+     static constexpr double cruise_filter_s = .10;
+     static constexpr double cruise_hold_band_mps = 1.;
+     static constexpr double refresh_speed_ratio = .75;
+     static constexpr double service_ipm_mu0 = .1;
++
++    static double pass_alignment(double lateral_error) {
++        return std::min(1., std::max(0., (pass_align_start_m - std::abs(lateral_error)) / pass_align_ramp_m));
++    }
++
++    // Constant road-speed preview of the first overlap of longitudinal
++    // projections. Fade in at horizon entry and out at the start of overlap.
++    // Only the positive increment of the MPC reference is attenuated.
++    static double pass_pacing(const LeadBrakeDemand &d, const rp_ego_state &ego, double horizon) {
++        const double overlap = (ego.vx - d.pass_speed) * horizon - d.pass_gap;
++        const double error = std::abs(d.pass_lane - ego.y);
++        if (!(d.pass_gap > 0. && overlap > 0. && error > pass_pace_tolerance_m)) return 0.;
++        return std::min(1., std::min(overlap, d.pass_gap) / pass_pace_ramp_m) *
++               std::min(1., (error - pass_pace_tolerance_m) / (pass_pace_full_m - pass_pace_tolerance_m));
++    }
+ 
+     static bool refresh_follow_guess(double measured, double predicted) {
+         return measured > 0. && measured < follow_low_speed_mps &&
+@@ -111,7 +134,7 @@
+                 + length * std::abs(std::cos(a.yaw)) + width * std::abs(std::sin(a.yaw)));
+             // Allow a lane-centering reference during a low-speed pass of a
+             // previously followed lead. End at rear clearance or if the lead
+-            // pulls away. This flag never acquires or extends a speed cap.
++            // pulls away. Pass geometry is separate from any lead speed cap.
+             if ((following || passing) && cfg.ref.n < 2 && cfg.planner_mode == RP_PLANNER_MCTS &&
+                 cfg.lane_width > 0. && a.vx >= 0. && std::abs(a.vy) <= .05 && std::abs(a.yaw) <= .01 &&
+                 (passing || ego < follow_low_speed_mps) &&
+@@ -121,6 +144,8 @@
+                     if (dx > -span) {
+                         last.passing = true;
+                         demand.pass_lane = lane * cfg.lane_width;
++                        demand.pass_gap = dx - span;
++                        demand.pass_speed = a.vx;
+                     } else if (passing) {
+                         cruise_lane_ = lane * cfg.lane_width;
+                         cruise_accel_ = 0.;
+--- a/cpp_port/src/conflict_amplitude.cpp
++++ b/cpp_port/src/conflict_amplitude.cpp
+@@ -215,7 +215,20 @@
+                 executable_near |= executable_weight > 0.;
+             }
+             const double weight = std::max(reference_weight, executable_weight);
+-            p[2] = std::max(p[2], kCutinPeakAmplitude * weight);
++            double peak = kCutinPeakAmplitude;
++            // A lane reference has no planned escape path. Avoid dropping
++            // the moving cut-in's orientation as its centre crosses abeam.
++            if (recognized && weight > 0. && radius_increase_m > 0. &&
++                cfg.planner_mode == RP_PLANNER_LANE && cfg.ref.n < 2) {
++                double &angle = params[k*stride + kCutinYawOffset + i];
++                const double diff = yaw - angle;
++                angle += weight * std::atan2(std::sin(diff), std::cos(diff));
++                // On the straight road yaw is relative to the lane. As the
++                // actor straightens, return to the original near-miss peak.
++                const double turn = std::min(1., std::abs(yaw) / kLaneCutinFullYawRad);
++                peak += (kLaneCutinPeakAmplitude - kCutinPeakAmplitude) * turn;
++            }
++            p[2] = std::max(p[2], peak * weight);
+             if (radius_increase_m > 0.)
+                 params[k*stride + kCutinRadiusOffset + i] = radius_increase_m * weight;
+             if (diagnostics && k < nodes-1 && weight > 0.) ++(*diagnostics)[i].cutin_near_nodes;
+--- a/cpp_port/src/conflict_amplitude.hpp
++++ b/cpp_port/src/conflict_amplitude.hpp
+@@ -11,8 +11,12 @@
+ constexpr double kCutinFullGapM = 0.60;
+ constexpr double kCutinZeroGapM = 0.90;
+ constexpr double kCutinPeakAmplitude = 1.0;
++// Extra weight for an established moving cut-in with a fixed lane reference.
++constexpr double kLaneCutinPeakAmplitude = 1.5;
++constexpr double kLaneCutinFullYawRad = .15;
+ constexpr double kCutinMinInwardTravelM = 0.10;
+ constexpr int kCutinRadiusOffset = 35;
++constexpr int kCutinYawOffset = kCutinRadiusOffset - 1 - RP_PREDICTION_AGENTS;
+ constexpr int kCutinRadiusNP = kCutinRadiusOffset + RP_PREDICTION_AGENTS;
+ 
+ struct ConflictAmplitudeOptions {
+--- a/cpp_port/src/mpc_controller.cpp
++++ b/cpp_port/src/mpc_controller.cpp
+@@ -30,7 +30,8 @@
+ constexpr bool kHasRoadComfortBand = CBF_MPC_MODEL_NYN == CBF_MPC_MODEL_NX + 1;
+ constexpr bool kHasPreview = CBF_MPC_MODEL_NP == rp_core::kPreviewNP;
+ constexpr bool kHasLocalRadius = CBF_MPC_MODEL_NP == rp_core::kCutinRadiusNP;
+-static_assert(!kHasLocalRadius || (kLaneHalfOffset + 1 == rp_core::kCutinRadiusOffset &&
++static_assert(!kHasLocalRadius || (kYawOffset == rp_core::kCutinYawOffset &&
++              kLaneHalfOffset + 1 == rp_core::kCutinRadiusOffset &&
+               kControllerActors == RP_PREDICTION_AGENTS), "Unexpected per-actor radius layout");
+ constexpr bool kHasKernelYaw = kControllerActors == RP_PREDICTION_AGENTS && kRoadCorners == 4 &&
+                                (CBF_MPC_MODEL_NP == kLaneHalfOffset || CBF_MPC_MODEL_NP == kLaneHalfOffset + 1 || kHasLocalRadius || kHasPreview);
+@@ -882,6 +883,21 @@
+             ref_yaw[k] = linear_interp_extrap(distance, yaw, N + 1, progress);
+         }
+     }
++    // Retain the plan during the lane change. Only finish centering when
++    // it still requests the adjacent lane, before evaluating cut-in risk.
++    const bool passing = std::isfinite(demand.pass_lane) &&
++        std::abs(ref_y[N] - demand.pass_lane) < .5 * cfg_.lane_width;
++    const bool align_pass = passing && !lead_limit && plan.n_actions > 0;
++    const double align = align_pass ? LeadBrakeSupervisor::pass_alignment(demand.pass_lane - obs.ego.y) : 0.;
++    if (align_pass) {
++        const double pace = LeadBrakeSupervisor::pass_pacing(demand, obs.ego, N * Ts);
++        for (int k = 1; k <= N; ++k) {
++            ref_y[k] += align * (demand.pass_lane - ref_y[k]);
++            ref_yaw[k] *= 1. - align;
++            ref_v[k] -= pace * std::max(0., ref_v[k] - obs.ego.vx);
++            ref_x[k] -= pace * std::max(0., ref_x[k] - obs.ego.x - obs.ego.vx * k * Ts);
++        }
++    }
+     if (conflict_enabled_ && front_rotated_ && lane_half_ > 0.0 && !predictive_barrier_ &&
+         (cfg_.controller_mask & RP_CTRL_CBF)) {
+         input_status = apply_cutin_stage_amplitudes(cfg_, obs, *ref_, ref_x, ref_y, ref_yaw,
+@@ -941,14 +957,17 @@
+     // A tangent extrapolated from the current pose can carry the vehicle
+     // beyond the lane centre, then back toward the vehicle alongside. Use
+     // the lane centre only when the retimed plan ends in that same lane.
+-    const bool passing = std::isfinite(demand.pass_lane) &&
+-        std::abs(ref_y[N] - demand.pass_lane) < .5 * cfg_.lane_width;
+     if (passing || (demand.following && obs.ego.vx < LeadBrakeSupervisor::follow_low_speed_mps)) {
+-        const double dx = passing ? std::max(LeadBrakeSupervisor::follow_lookahead_m,
+-                                             obs.ego.vx * LeadBrakeSupervisor::pass_lookahead_s)
++        double dy = (passing ? demand.pass_lane :
++            ref_y[0] + LeadBrakeSupervisor::follow_lookahead_m * std::sin(ref_yaw[0])) - obs.ego.y;
++        // Blend in half the rear-axle offset as the vehicle straightens.
++        // Keep the original lookahead during the initial low-speed turn.
++        dy += align * .5 * cfg_.veh.lr * std::sin(obs.ego.yaw);
++        const double far = std::max(LeadBrakeSupervisor::follow_lookahead_m,
++                                    obs.ego.vx * LeadBrakeSupervisor::pass_lookahead_s);
++        const double close = far * LeadBrakeSupervisor::pass_align_scale;
++        const double dx = passing ? far + align * (close - far)
+                                   : LeadBrakeSupervisor::follow_lookahead_m * std::cos(ref_yaw[0]);
+-        const double dy = (passing ? demand.pass_lane :
+-            ref_y[0] + LeadBrakeSupervisor::follow_lookahead_m * std::sin(ref_yaw[0])) - obs.ego.y;
+         const double cross = dy * std::cos(obs.ego.yaw) - dx * std::sin(obs.ego.yaw);
+         const double steer = std::atan2(2. * (cfg_.veh.lf + cfg_.veh.lr) * cross, dx * dx + dy * dy);
+         follow_rate = std::max(-7., std::min(7., (steer / .1 - fb_[0]) / steering_decay_s));
+--- a/cpp_port/tests/test_brake_supervisor.cpp
++++ b/cpp_port/tests/test_brake_supervisor.cpp
+@@ -262,6 +262,28 @@
+         cfg.planner_mode = RP_PLANNER_MCTS;
+     }
+     using Lead = rp_core::LeadBrakeSupervisor;
++    if (Lead::pass_alignment(-.8) != 0. || Lead::pass_alignment(.1) != 1. ||
++        std::abs(Lead::pass_alignment(-.4) - .5) > 1.e-8) return 58;
++    rp_core::LeadBrakeDemand pass;
++    rp_ego_state car{};
++    car.vx = 4.;
++    if (Lead::pass_pacing(pass, car, 1.25) != 0.) return 59;
++    pass.pass_speed = 2.;
++    for (double side : {-1., 1.}) {
++        pass.pass_lane = side * 3.5;
++        car.y = side * 3.4;
++        pass.pass_gap = 2.6;
++        if (Lead::pass_pacing(pass, car, 1.25) != 0.) return 60;
++        pass.pass_gap = 1.;
++        if (Lead::pass_pacing(pass, car, 1.25) != 1.) return 61;
++        car.y = side * 3.45;
++        if (std::abs(Lead::pass_pacing(pass, car, 1.25) - .5) > 1.e-8) return 62;
++        car.y = side * 3.49;
++        if (Lead::pass_pacing(pass, car, 1.25) != 0.) return 63;
++        car.y = side * 3.4;
++        pass.pass_gap = -.1;
++        if (Lead::pass_pacing(pass, car, 1.25) != 0.) return 64;
++    }
+     if (!Lead::refresh_follow_guess(3.5, .5) || Lead::refresh_follow_guess(4., .2) ||
+         Lead::refresh_follow_guess(2., 1.5) || Lead::refresh_follow_guess(0., -.1)) return 57;
+     std::puts("Lead vehicle and emergency brake state tests passed.");
+--- a/cpp_port/tests/test_conflict_amplitude.cpp
++++ b/cpp_port/tests/test_conflict_amplitude.cpp
+@@ -99,6 +99,44 @@
+                 "per-actor expansion requires a compatible parameter layout");
+     return ok;
+ }
++bool check_cutin_orientation() {
++    Fixture f;
++    ReferenceLine road;
++    rp_refline straight{};
++    road.init(straight);
++    constexpr int stride = kCutinRadiusNP, nodes = 4;
++    double params[nodes*stride]{}, x[nodes]{}, zero[nodes]{};
++    CutinTailState tail;
++    auto frame = [&](double vy) {
++        f.obs.t += f.cfg.mpc.Ts;
++        f.obs.ego.x = 10. * f.obs.t;
++        f.actor(0, f.obs.ego.x - .1, 2.2, 10., vy);
++        std::fill_n(params, nodes*stride, 0.);
++        for (int k = 0; k < nodes; ++k) {
++            x[k] = f.obs.ego.x + 10.*k*f.cfg.mpc.Ts;
++            params[k*stride] = x[k] - .1;
++            params[k*stride+1] = 2.2 + vy*k*f.cfg.mpc.Ts;
++        }
++        params[2*stride+2] = 1.6;
++        const CutinPathView path{x, zero, zero};
++        return apply_cutin_stage_amplitudes(f.cfg, f.obs, road, x, zero, zero, nodes, stride,
++                                            params, &f.diag, .6, &tail, path) == RP_OK;
++    };
++    bool ok = check(frame(-2.) && near(params[kCutinYawOffset], 0.) && near(params[2], 1.),
++                    "a new slot has no inherited orientation");
++    const double angle = std::atan2(-2., 10.);
++    ok &= check(frame(-2.) && near(params[kCutinYawOffset], angle) &&
++                near(params[stride+kCutinYawOffset], angle) && near(params[2], kLaneCutinPeakAmplitude) &&
++                near(params[2*stride+2], 1.6) && near(params[kCutinRadiusOffset], .6),
++                "a recognized cut-in keeps the tangent abeam without altering radius or reducing amplitude");
++    ok &= check(frame(0.) && near(params[kCutinYawOffset], 0.) && near(params[2], 1.),
++                "the extra weight fades when the actor straightens");
++    f.cfg.planner_mode = RP_PLANNER_MCTS;
++    ok &= check(frame(-2.) && near(params[kCutinYawOffset], 0.) && near(params[2], 1.),
++                "the joint planner retains its cut-in policy");
++    return ok;
++}
++
+ bool check_cutin_tail() {
+     Fixture f;
+     ReferenceLine road;
+@@ -151,6 +189,7 @@
+ 
+ int main() {
+     bool ok = check_cutin_stage_amplitudes();
++    ok &= check_cutin_orientation();
+     ok &= check_cutin_tail();
+     Fixture f;
+     f.obs.t = 0.025;

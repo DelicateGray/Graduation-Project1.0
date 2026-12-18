@@ -1,0 +1,71 @@
+--- a/cpp_port/src/mpc_controller.cpp
++++ b/cpp_port/src/mpc_controller.cpp
+@@ -106,9 +106,16 @@
+     return true;
+ }
+ 
++// NP40 risk-aware MCTS with tracking alone. Keep K2 driving logic separate.
++bool use_tracking_qp_settings(const rp_config &cfg) {
++    return CBF_MPC_MODEL_NP == 40 && cfg.planner_mode == RP_PLANNER_MCTS &&
++           cfg.controller_mask == RP_CTRL_TRACKING && cfg.mcts.use_risk;
++}
++
+ // A sentinel +/-1e9 is still a finite bound to HPIPM. Mask only the
+ // intentionally unused sides, never the tyre, road or live barrier rows.
+-void mask_inactive_barrier_sides(cbf_mpc_model_solver_capsule *cap, bool preview) {
++void mask_inactive_barrier_sides(cbf_mpc_model_solver_capsule *cap, bool preview,
++                                 bool tracking_only = false) {
+     ocp_qp_in *qp = nullptr;
+     ocp_nlp_get(cap->nlp_config, cap->nlp_solver, "qp_in", &qp);
+     for (int k = 0; k < qp->dim->N; ++k) {
+@@ -117,8 +124,11 @@
+         d_ocp_qp_get_ug_mask(k, qp, upper.data());
+         if (preview)
+             lower[2] = 0.0;  // NP76 uses the individual obstacle rows.
+-        else
+-            std::fill(lower.begin() + 3, lower.begin() + kRiskConstraints, 0.0); // NP40 keeps risk row 2.
++        else {
++            // K2 retains its live risk row 2. Tracking has no active barrier.
++            const int first_inactive = tracking_only ? 2 : 3;
++            std::fill(lower.begin() + first_inactive, lower.begin() + kRiskConstraints, 0.0);
++        }
+         std::fill(upper.begin() + 2, upper.begin() + kRiskConstraints, 0.0);
+         d_ocp_qp_set_lg_mask(k, lower.data(), qp);
+         d_ocp_qp_set_ug_mask(k, upper.data(), qp);
+@@ -373,6 +383,8 @@
+     std::fill(uh_ + kRiskConstraints, uh_ + CBF_MPC_MODEL_NH, road_limit);
+ 
+     reset();
++    if (use_tracking_qp_settings(cfg_))
++        mask_inactive_barrier_sides(cap_, /*preview=*/false, /*tracking_only=*/true);
+     return true;
+ }
+ 
+@@ -998,7 +1010,8 @@
+     };
+     // The cruise reference can be far above the measured release speed.
+     // Linearize from the applied state without changing the tracking target.
+-    const bool resumed = !initialized_ && after_release && uses_k2_qp() &&
++    const bool shared_qp_settings = uses_k2_qp() || use_tracking_qp_settings(cfg_);
++    const bool resumed = !initialized_ && after_release && shared_qp_settings &&
+                          reset_measured_iterate(cap_, x0, p_all);
+     static const bool trace_qp = std::getenv("RP_QP_TRACE") != nullptr;
+     // The previous trajectory can approach standstill much faster than
+@@ -1056,7 +1069,7 @@
+     ocp_nlp_solver_opts_set(nlp_config, nlp_opts, "rti_phase", &rti_phase);
+     double time_tot = 0.0;
+     int sqp_iter = 0;
+-    const bool strict_qp = predictive_barrier_ || uses_k2_qp();
++    const bool strict_qp = predictive_barrier_ || shared_qp_settings;
+ #if CBF_MPC_MODEL_NP == 40
+     LeadTransportScope lead_scope(cap_, p_all, motion);
+ #endif
+@@ -1093,7 +1106,7 @@
+     };
+     // Change the initial duality measure only for the first service-cap
+     // solve. Keep all feasibility tolerances, slack costs and budgets.
+-    auto *ipm = uses_k2_qp() && lead_limit && !demand.following ? ipm_args(cap_) : nullptr;
++    auto *ipm = shared_qp_settings && lead_limit && !demand.following ? ipm_args(cap_) : nullptr;
+     const double normal_mu = ipm ? ipm->mu0 : 0.;
+     if (ipm) ipm->mu0 = LeadBrakeSupervisor::service_ipm_mu0;
+     int acados_status = solve();

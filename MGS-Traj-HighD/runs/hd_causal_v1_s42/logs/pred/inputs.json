@@ -1,0 +1,85 @@
+{
+  "split_sha256": "18520a725f2110bda80c88d7702aeb0028b5be4a7abf77715de094d6d0ba064f",
+  "norm_sha256": "6076b6634ce5195c980644a06d26dc4965d30e3fc1464bf59239e4c15cd6caeb",
+  "cache_sha256": "62a39ac97d9d4c5691ddf03d126ee7fb577c51c65ad8395e7a3e8ddf724102b4",
+  "source_sha256": "b4585dc4e9cb93e34ec97716270ce8d91274f5e9fcc8bab857eb70ac39b85876",
+  "smoke": false,
+  "feature_version": "hd_center_fd_v1",
+  "config_sha256": "5714ce92d0cfb6eed8cd2bec256b97c9358d0f3747a3cbe6c91afcda50746531",
+  "stage": "pred",
+  "pretrained_sha256": "c565041e770805beec9f7b4bb1a05c5e5e6dde12ac43305adeecff0fa0ac71b8",
+  "environment": {
+    "python": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+    "torch": "2.0.0+cu118",
+    "cuda": "11.8",
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "visible_devices": null,
+    "cudnn": 8700,
+    "deterministic_cudnn": true,
+    "benchmark": false,
+    "deterministic_algorithms": false,
+    "tf32": false,
+    "amp": false,
+    "argv": [
+      "train.py",
+      "--config",
+      "config_hd.yaml",
+      "all"
+    ]
+  },
+  "files": {
+    "highd_export.py": "16c444f4368776b681373b93058edf2a0523cdc89dd0453d6e729227cbc7d4a4",
+    "deployment/evaluate_reference.py": "8ebd3edc53c22ffa3b449db3a6f5ed324d2e024658b42e00f46c2dccd6661492",
+    "config.py": "3fbb7628b388e46bb2b0472791faa77f975e9080eb56dad52e9faa6da49dbd9b",
+    "build_data.py": "44a269ec92dd9d940e1fbae2f2ca37f6ec9eb4927051655d92631724b8a8b86d",
+    "train.py": "b6f4c664baff3b482158d89e2b277794b7634ccb77ddfe95cf8a371c81919b28",
+    "metric/highd.py": "f4aceebf9b6533aeefd34c2bebd7a42b38df29be48026aed3255d9a69b31983e",
+    "deployment/highd_io.py": "8fb162bf1a15d7ac443095e744fc5746de96f700089ee3e30008baa4f60308a7",
+    "highd/my_highd.py": "c97e0ec28220b61b32996590a195c13a5c6cbcacb23a5d5f80fa3ac08e6e9c52",
+    "highd/causal_features.py": "970f9c76db7c16d79b317e0530551217a09af745ea610125b9650cf27cf4e9e3",
+    "model/highd_runtime.py": "f5e467b41d0e749a5d34198e1367c244a2b9f1a6d347241840cbbd205d001ebf",
+    "model/highd_trainer.py": "a3c97e878935f6589e221e1233df2e77eb849d97c8a6c1c4b3f42957f2038599",
+    "model/utils/trainer_utils.py": "15e8685312c566a5f9e4f2557fcc7b74c8afcc928c79de93000c992427a32b37",
+    "model/utils/model_utils.py": "7fdab79859bc8150a45b8e9c19501c0e02c1e56ed0f1b6f2bb8e82e103e5236d",
+    "model/utils/decoder.py": "b56d702310cef3af5acc96d8b3aeeb15e867f5fffe6682ed8ca92d533554ed30",
+    "model/utils/encoder.py": "5d35cda7cc2d3323804a918d71f01a54158a9cd18da71fec14eda8d1c06b840c",
+    "model/pred_model.py": "f8f25392c05c7b691d0b961f128f4e530b5c65db7801bac1c763248cd744a0b8",
+    "model/pred_trainer.py": "3fecabc4fb23ded4c2d1f0e7173ee92be5321a67e019b4e5a72e3b7a6cbc7a88",
+    "model/rebuild_model.py": "e35be34da79dc1ffc6c76d253a342028da66bccc4e270c01da80ca50107f7547",
+    "model/rebuild_trainer.py": "43cdcc2148484354e796d037ba18920415a40546034629641d624133b5ef1cb8"
+  },
+  "training_samples": 125566,
+  "validation_samples": 9165,
+  "sampling": {
+    "low_speed": 5004,
+    "high_dynamic": 7250,
+    "abs_ax_ge_1p5": 964,
+    "abs_ay_ge_0p5": 1624,
+    "abs_vy_ge_0p5": 6090,
+    "upweight_candidates": 12075,
+    "factor": 1.0,
+    "n": 125566,
+    "effective_n": 125566.0,
+    "history_peak_vy_ax_ay": [
+      2.440000057220459,
+      5.25,
+      1.7999999523162842
+    ]
+  },
+  "transfer": {
+    "ts_net": {
+      "parameters": 1056256,
+      "state_tensors": 24
+    },
+    "agg_net": {
+      "parameters": 99200,
+      "state_tensors": 9
+    },
+    "social_net": {
+      "parameters": 1575936,
+      "state_tensors": 30
+    }
+  },
+  "lateral_to_longitudinal_z_l1": 22.558664054153304
+}

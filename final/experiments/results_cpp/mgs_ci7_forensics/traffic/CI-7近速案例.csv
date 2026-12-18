@@ -1,0 +1,5 @@
+﻿record,location,frame,cutter,move,cutter_type,c_pre_kmh,c_cross_kmh,c_post_kmh,c_dv44_mps,c_dv25_mps,c_span44_mps,c_ay_signfree_peak_vlat_mps,c_lat_travel_m,c_min_ax44_mps2,c_max_ax44_mps2,c_min_speed_step44_mps,rear_pre_id,rear_cross_id,confirmed_pair,rear_type,b_pre_kmh,closing_pre_kmh,pre_center_m,pre_clearance_m,pre_lateral_m,same_rear_at_cross,b_cross_kmh,cross_center_m,b_changed_lane_pre,b_post_kmh,b_dv44_mps,b_changed_lane
+25,1,8700,821,left,Car,36.828,43.488,50.94,3.92,2.51,3.92,1.26,3.53,0.63,1.33,0.02,834,834,1,Car,52.848,16.02,27.035,21.78,4.02,1.0,50.292,21.165,0.0,47.844,-1.39,0.0
+26,1,4609,441,left,Car,36.864,43.524,50.76,3.86,2.22,3.86,1.1,3.04,0.93,1.16,0.03,465,465,1,Car,55.8,18.936,31.78,27.94,3.9,1.0,52.02,25.48,0.0,52.632,-0.88,0.0
+26,1,16863,1624,left,Truck,39.312,41.976,42.588,0.91,0.53,0.91,0.82,2.27,-0.02,0.5,0.0,1652,1652,1,Car,64.26,24.948,50.51,39.75,3.7,1.0,57.204,40.64,0.0,51.876,-3.44,0.0
+26,1,19913,1930,left,Car,38.124,45.684,49.032,3.03,1.36,3.03,0.92,2.72,0.39,1.66,0.01,1949,1949,1,Car,55.404,17.28,41.42,36.92,3.33,1.0,55.548,35.65,0.0,56.952,0.43,0.0

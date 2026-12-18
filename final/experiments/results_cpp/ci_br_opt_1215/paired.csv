@@ -1,0 +1,13 @@
+﻿group,run,first_difference_s,identical
+ci,1,4.4250,False
+ci,2,4.4250,False
+ci,3,4.5000,False
+br,1,9.8750,False
+br,2,9.6250,False
+br,3,9.7750,False
+cij,1,,True
+cij,2,,True
+cij,3,,True
+br4,1,,True
+br4,2,,True
+br4,3,,True

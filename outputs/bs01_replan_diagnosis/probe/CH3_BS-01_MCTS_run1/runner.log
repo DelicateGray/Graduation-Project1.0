@@ -1,4 +1,0 @@
-[safety] stage=3
-=== rp_sim_runner suite=v2ch3 plant=carsim matched=1 resumed=0 ===
-[1/1] CH3_BS-01_MCTS_run1            succ=1 col=0 off=0 infeas=0.000 mpc=16.90ms min_gap=1.60m t_end=20.00s wall=15.87s
-=== Summary: 1 success, 0 non-success, 0 errors | CSV: G:\risk\final\experiments\outputs\bs01_replan_diagnosis\probe\CH3_BS-01_MCTS_run1/metrics_v2ch3_carsim.csv ===

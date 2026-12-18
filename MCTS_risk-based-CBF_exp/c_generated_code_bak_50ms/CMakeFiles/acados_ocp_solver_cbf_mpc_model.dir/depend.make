@@ -1,2 +1,0 @@
-# Empty dependencies file for acados_ocp_solver_cbf_mpc_model.
-# This may be replaced when dependencies are built.

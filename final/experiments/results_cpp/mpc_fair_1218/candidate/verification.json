@@ -1,0 +1,91 @@
+{
+  "scope": "Read-only baseline, source comparison and compile-only NP40 object. No linking, no execution, no closed-loop validation.",
+  "files_sha256": {
+    "../../p2_matrix_1216/frozen/cpp_port/src/mpc_controller.cpp": "8f55b8b539258274dbafcf2c2872a9bc34c4d767e7e19344b5ffc4af321cb6d2",
+    "../build.json": "20756f30d245c053972b0add78c1cf8d128770dd6c272225a7cf6c432ac1e6e6",
+    "../experiment.json": "0967cc1c1519c68867f1dcd748d9fd52270fe4f875109faa87671593c4ad110d",
+    "../mpc_controller.cpp": "e3c52c6cd0db8fe3e5a5993388c41967604e016c604ea074b1de4f347e8be263",
+    "../fair.diff": "914d279886594f40cdfbc2684547684e28f1796b43e71ba511a6da9ed126ff08",
+    "../../mgs_lateral_6seed/cases.json": "72f79ab5fb14418563a1b4e49bdbab5fdf01e74138ef04e903f91fe75b6ae9a5",
+    "../../p2_matrix_1216/manifest.json": "095edd297db3dce71fe31e60bc3bd2246193d804b68659f1f8688bd108de98bd",
+    "mpc_controller.cpp": "6314127cac0ccba6eda2c31f94b135b069fb28f1e551638207de781514cb8ce3",
+    "tracking_qp.diff": "2575a22d8beb2653f9220e95ca9a2b6baf8921fd0c19822762ff664ec0301087",
+    "mpc_controller.obj": "242a52486f2325fbfee3c1e2ab7003b0ed6e3b266a8deb10a28ecf651193c97a"
+  },
+  "checks": {
+    "patch_hunks": 6,
+    "reconstruction_exact_in_memory": true,
+    "preserved_crlf": true,
+    "frozen_verified_before_and_after": true,
+    "np40_cases_by_method": {
+      "ch3only": 60,
+      "ch4only": 60,
+      "joint_k2": 60
+    },
+    "np40_changed_by_method": {
+      "ch3only": 60
+    },
+    "F_job_keys_covered": 24,
+    "B_and_J_jobs_affected": 0,
+    "unchanged_k2_predicate_and_driving_supervisor_block": true,
+    "same_solve_suffix_as_F_after_removing_audit_and_substituting_guard": true,
+    "new_logging_or_test_env": false,
+    "zero_based_disabled_rows": {
+      "tracking_lower": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "tracking_upper": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "K2_lower": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "K2_upper": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "compiler_sha256": "684d6188b5d2d024469c31bcc0b960000fe516da8d9c218b7ebf06f95cc1215e",
+  "command": [
+    "C:\\ProgramData\\MATLAB\\SupportPackages\\R2020b\\3P.instrset\\mingw_w64.instrset\\bin\\g++.exe",
+    "-IG:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\MCTS_risk-based-CBF_exp\\c_generated_code_5obs_footprint_rotated_local_radius",
+    "-IC:\\Users\\Lenovo\\acados\\include",
+    "-IC:\\Users\\Lenovo\\acados\\include\\acados",
+    "-IC:\\Users\\Lenovo\\acados\\include\\blasfeo\\include",
+    "-IC:\\Users\\Lenovo\\acados\\include\\hpipm\\include",
+    "-IG:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\sim\\scenarios",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++1z",
+    "-IG:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\src",
+    "-IG:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\sim",
+    "-IG:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\include",
+    "-IG:/CarsimDocuments/CarSim2020.0_Data/Extensions/User_Tire/Common",
+    "-c",
+    "mpc_controller.cpp",
+    "-o",
+    "mpc_controller.obj"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "object_bytes": 83342
+}

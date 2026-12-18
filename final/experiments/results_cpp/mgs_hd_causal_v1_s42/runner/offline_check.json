@@ -1,0 +1,67 @@
+{
+  "runner_sha256": "bbfecdf08c54722c1735de0ae50a189a0cedc68fd34271bf6a1d2060f4573518",
+  "harness_sha256": "c3ca9209bcfa386e5650067c77dcca4c7214003eac327c19d04de88a55e6efc0",
+  "kind": "synthetic pipe responses, recorded observations, no plant, no neural inference",
+  "replay": [
+    {
+      "scene": "DN-01",
+      "steps": 128,
+      "requests": 64,
+      "rows": 320,
+      "max_python_error_m": 2.842170943040401e-14,
+      "p1_max_m": 1.4217791915866692e-14,
+      "p2_max_m": 0.0,
+      "cases": [
+        "cv_control",
+        "cv_history",
+        "cv_invalid",
+        "cv_other",
+        "mgs"
+      ],
+      "state_sha256": "f85c12d06600c42b9da78d7566762340eee5de09e6263a6758342ae11880fd06"
+    },
+    {
+      "scene": "CI-7",
+      "steps": 128,
+      "requests": 64,
+      "rows": 64,
+      "max_python_error_m": 1.4210854715202004e-14,
+      "p1_max_m": 1.4217791915866692e-14,
+      "p2_max_m": 0.0,
+      "cases": [
+        "cv_control",
+        "cv_history",
+        "cv_invalid",
+        "cv_other",
+        "mgs"
+      ],
+      "state_sha256": "bb2034807db4fc3ee3204e55fd5dc598b6dce5fd7d1eb18ff9fdd8fb1cfdf88a"
+    },
+    {
+      "scene": "S5-mixed",
+      "steps": 128,
+      "requests": 64,
+      "rows": 192,
+      "max_python_error_m": 1.4210854715202004e-14,
+      "p1_max_m": 1.4217791915866692e-14,
+      "p2_max_m": 0.0,
+      "cases": [
+        "cv_control",
+        "cv_history",
+        "cv_invalid",
+        "cv_other",
+        "mgs"
+      ],
+      "state_sha256": "8c47c01fd32493d13e412f0e75f3182fe5b2d34483157e95956bc5c33b4e7dfd"
+    }
+  ],
+  "rejected": [
+    "MGS seq=0 pipe EOF",
+    "MGS seq=0 bad header, sequence or timestamp",
+    "MGS seq=0 bad header, sequence or timestamp",
+    "MGS seq=0 slot, validity or code mismatch",
+    "MGS seq=0 slot, validity or code mismatch",
+    "MGS seq=0 unexpected extra data"
+  ],
+  "descriptions": 180
+}

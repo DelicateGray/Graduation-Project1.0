@@ -1,0 +1,110 @@
+{
+  "train": {
+    "windows": 125566,
+    "valid_history_points": 8969917,
+    "history_and_masks_equal": true,
+    "train_metadata_files_identical": true,
+    "dynamic_windows": 7250,
+    "percentiles": [
+      95,
+      99,
+      99.9,
+      99.99,
+      100
+    ],
+    "peak_abs_vy_mps": [
+      0.4699999988079071,
+      1.0099999904632568,
+      1.350000023841858,
+      1.7100000910162925,
+      2.440000057220459
+    ],
+    "peak_abs_ay_mps2": [
+      0.30000001192092896,
+      0.5,
+      0.800000011920929,
+      1.0499999523162842,
+      1.7999999523162842
+    ]
+  },
+  "ci7": [
+    {
+      "seed": 6401,
+      "network_windows": 241,
+      "slot_ids": [
+        1,
+        0
+      ],
+      "d_m": 1.075292621,
+      "max_input_diff": 0.0,
+      "target_velocity_max_discrepancy_mps": [
+        2.5277557824665564e-12,
+        0.0009597125284245113
+      ],
+      "ego_vy_rms_mps": 0.1029284276983124,
+      "ego_vy_corrected_rms_mps": 0.017187004432880904
+    },
+    {
+      "seed": 6402,
+      "network_windows": 241,
+      "slot_ids": [
+        1,
+        0
+      ],
+      "d_m": 1.075292621,
+      "max_input_diff": 0.0,
+      "target_velocity_max_discrepancy_mps": [
+        2.5277557824665564e-12,
+        0.0009379330126435548
+      ],
+      "ego_vy_rms_mps": 0.20343935482482886,
+      "ego_vy_corrected_rms_mps": 0.026596962889965128
+    },
+    {
+      "seed": 6403,
+      "network_windows": 241,
+      "slot_ids": [
+        1,
+        0
+      ],
+      "d_m": 1.075292621,
+      "max_input_diff": 0.0,
+      "target_velocity_max_discrepancy_mps": [
+        2.5277557824665564e-12,
+        0.000939678383886644
+      ],
+      "ego_vy_rms_mps": 0.09116749767533536,
+      "ego_vy_corrected_rms_mps": 0.016238486409052764
+    }
+  ],
+  "replay": {
+    "windows_replayed": 114,
+    "pooled": 108,
+    "full_vs_online_max_m": 5.004711783840321e-05,
+    "compact_vs_online_max_m": 5.004711783840321e-05
+  },
+  "source_hashes": {
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/stream.py": "1d6490610a47a8ad9fb30bcb7abf009704a57e5049be4c9c54c25833933ab10a",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/mgs_model.py": "0aa842df8e9dce5303e38f6e109d73fd368f5884516d5e02158b29f50728305e",
+    "MGS-Traj-HighD/runs/hd_causal_v1_s42/cache/cache_manifest.json": "62a39ac97d9d4c5691ddf03d126ee7fb577c51c65ad8395e7a3e8ddf724102b4",
+    "MGS-Traj-HighD/runs/hd_causal_v1_s42/cache/rebuild/train_loader.pkl": "f75ed7ed3c19506520777e038477f612f17fe63676b74a255df8d0077337fdd4",
+    "MGS-Traj-HighD/runs/hd_causal_v1_s42/cache/rebuild/train_meta.pkl": "8513b33d8f97fadb54e6bf0fb282189718a13ba19965bb0801687fcbdfde9ada",
+    "MGS-Traj-HighD/runs/hd_causal_v1_s42/cache/pred/train_loader.pkl": "136037c0bc391352cdb92ec9c3d9d21ff1d2b230d004773d3aba166d61c52f18",
+    "MGS-Traj-HighD/runs/hd_causal_v1_s42/cache/pred/train_meta.pkl": "8513b33d8f97fadb54e6bf0fb282189718a13ba19965bb0801687fcbdfde9ada",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/loop_runs.csv": "d000cce755ec775f374a7cb1c324dcecc1870421521650efc0a6e3d0bc491f70",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/runs/CI-7/1/joint_k2/traj/CH5_CI-7_joint_k2_run1.csv": "dbc89ab6ce267a234ae7937b98876c8e2af3e7150579043c0b547348a1fc74e0",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/runs/CI-7/1/joint_k2/carsim_tmp/CH5_CI-7_joint_k2_run1/out/LastRun_echo.par": "94a33ead9b01124b84b60156913d5df4c3c5dfd6a6d56a0eb6ba71b69c934878",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/runs/CI-7/1/joint_k2/raw5s.npz": "2ed864ff00ecdb272b849398c2d74ba9c6065a7b8fb88ccfbd93e500f99198ab",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/runs/CI-7/2/joint_k2/traj/CH5_CI-7_joint_k2_run2.csv": "80ba208fcc177690a595ac19a4795593f39fe598be0b66d6e7aefeb25ae34ffb",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/runs/CI-7/2/joint_k2/carsim_tmp/CH5_CI-7_joint_k2_run2/out/LastRun_echo.par": "e62fcd55379844a70149f98460be637ed81d3f0c5a9feae25e0f3f9c67dd6e44",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/runs/CI-7/2/joint_k2/raw5s.npz": "2d2e9981975152fe70190a1c046ec4157e115463b43a6c3d6ea5cc06dd654f30",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/runs/CI-7/3/joint_k2/traj/CH5_CI-7_joint_k2_run3.csv": "2745272957b5222253cd1cbb0628ed052bb5a5c6609e70910bcad027266d88da",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/runs/CI-7/3/joint_k2/carsim_tmp/CH5_CI-7_joint_k2_run3/out/LastRun_echo.par": "a69198604b04a6db122fbb01314314449530de831cb7aceffcfff339c493f715",
+    "final/experiments/results_cpp/mgs_hd_causal_v1_s42/runs/CI-7/3/joint_k2/raw5s.npz": "8bc442878d758167224843ed9688688242d92cd248e27ef03fe2d3f35c23fb36"
+  },
+  "network": "0e985307f7bcb2bca7fc48a338af2ef3b1c9ba5474b58d885860b7ad3d397dd4",
+  "norm": "6076b6634ce5195c980644a06d26dc4965d30e3fc1464bf59239e4c15cd6caeb",
+  "numpy": "1.20.1",
+  "torch": "1.10.0",
+  "python": "3.8.8 (default, Apr 13 2021, 15:08:03) [MSC v.1916 64 bit (AMD64)]"
+}

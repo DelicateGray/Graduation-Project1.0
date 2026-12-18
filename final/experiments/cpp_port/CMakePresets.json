@@ -1,0 +1,34 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "thesis",
+      "displayName": "Thesis 1.0.1 - NP40, MGS, six IDs",
+      "generator": "MinGW Makefiles",
+      "binaryDir": "${sourceDir}/../../../work/preset",
+      "environment": {
+        "RP_MINGW_BIN": "C:/ProgramData/MATLAB/SupportPackages/R2020b/3P.instrset/mingw_w64.instrset/bin",
+        "PATH": "$env{RP_MINGW_BIN};$penv{PATH}"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ACADOS_GEN_DIR": "${sourceDir}/../MCTS_risk-based-CBF_exp/c_generated_code_5obs_footprint_rotated_local_radius",
+        "CMAKE_C_COMPILER": "$env{RP_MINGW_BIN}/gcc.exe",
+        "CMAKE_CXX_COMPILER": "$env{RP_MINGW_BIN}/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "$env{RP_MINGW_BIN}/mingw32-make.exe",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "ACADOS_ROOT": "${sourceDir}/../../../vendor/acados"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "thesis",
+      "configurePreset": "thesis",
+      "targets": [
+        "rp_sim_runner"
+      ],
+      "jobs": 4
+    }
+  ]
+}

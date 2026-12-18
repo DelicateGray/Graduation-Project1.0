@@ -1,0 +1,33 @@
+{
+  "signature": "91194d0b8df339a1b30ba657dcf32abaadc71b79a790fa90d0ef95de9cab01e2",
+  "sha256": {
+    "G:\\risk\\final\\experiments\\out\\build\\ch3_defense30_release\\rp_sim_runner.exe": "5c9b013da616beb9018e6b6debd725d2600cd26fcecc47faa9e9ea095460d91f",
+    "G:\\risk\\final\\experiments\\MCTS_risk-based-CBF_exp\\simfile.sim": "f547d3e95477d336f893eb4eb3940c11bbc061b761977ee9d8f9ca0789afe179",
+    "G:\\risk\\final\\experiments\\MCTS_risk-based-CBF_exp\\carsim_input\\Run_all.par": "0c30df04de33e41f61bd5cfa5422760ac9b69ad8f18ab5bf674830e9a1f9ecac",
+    "G:\\risk\\final\\experiments\\MCTS_risk-based-CBF_exp\\c_generated_code_5obs_footprint\\acados_solver_cbf_mpc_model.h": "ebca381af8cb1c44ad6babe79dcc7c6cd90a1b6a22b44818f5c25ecf13aaaa33"
+  },
+  "plant": "CarSim 2020.0",
+  "assembly": "dongfeng",
+  "dynamics_step_s": 0.001,
+  "controller_step_s": 0.025,
+  "safety_stage": 3,
+  "scenario_scope": "engineering_typical",
+  "suite_counts": {
+    "v2ch3": 36,
+    "v2base": 120
+  },
+  "max_parallel_cases": 8,
+  "mcts_proof": {
+    "enabled": true,
+    "mode": "certified_feasible_sequence",
+    "iterations": 150,
+    "time_tau_s": 0.6,
+    "speed_weight": 20,
+    "node_reference_weight": 1,
+    "node_period_s": 0.5,
+    "legacy_mean_output": 0
+  },
+  "parameter_source": "Manually specified engineering constants (rp_sim_runner --typical)",
+  "paired_scene_seed": true,
+  "independent_of_dataset": true
+}

@@ -1,0 +1,60 @@
+{
+  "epoch": 70,
+  "lr": 2.6675629940689507e-08,
+  "steps": 68670,
+  "train": {
+    "loss": {
+      "RTR": 0.004105500001745061,
+      "STR": 0.004042047023481492,
+      "Total": 0.008147547025226553
+    },
+    "counts": {
+      "RTR": 3577553,
+      "STR": 4599711
+    },
+    "samples": 125566,
+    "unique_samples": 125566,
+    "batches": 981,
+    "first_key": [
+      30,
+      1837,
+      21595
+    ],
+    "mean_grad_norm": 0.7469508766095087,
+    "vehicles": 511079,
+    "kinematic_enabled": false,
+    "kinematic_loss": 0.0,
+    "mask_ratio": {
+      "RTR": 0.4666666666666667,
+      "STR": 0.6
+    }
+  },
+  "val": {
+    "loss": {
+      "RTR": 0.004564356661304254,
+      "STR": 0.0040014166286231325,
+      "Total": 0.008565773289927386
+    },
+    "counts": {
+      "RTR": 228627,
+      "STR": 293949
+    },
+    "samples": 9165,
+    "unique_samples": 9165,
+    "batches": 72,
+    "first_key": [
+      2,
+      4,
+      76
+    ],
+    "vehicles": 32661,
+    "kinematic_enabled": false,
+    "kinematic_loss": 0.0,
+    "mask_ratio": {
+      "RTR": 0.4666666666666667,
+      "STR": 0.6
+    }
+  },
+  "patience_count": 1,
+  "best_epoch": 69
+}

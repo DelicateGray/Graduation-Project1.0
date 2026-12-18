@@ -1,0 +1,710 @@
+{
+  "dataset": "highD",
+  "version": 2,
+  "definitions": {
+    "cut_in": "Subset of cut_in_following with observed longitudinal bounding-box overlap with the same follower in the entered lane within 3 s. The projections alone are tested, not lateral contact.",
+    "cut_in_following": "Crossing to an adjacent lane, with the changer becoming the direct leader of an observed target-lane follower at the crossing sample, at nonnegative bumper gap. No overlap requirement.",
+    "cut_out": "At the old leader's lane crossing, the original follower stays in the old lane and has a different, visible direct leader. Exposed gap and closing speed refer to this new pair.",
+    "hard_brake": "A vehicle's signed forward acceleration is below -3 m/s^2 continuously for >0.5 s from first to last sample. Each physical episode counts once, with or without a recorded follower.",
+    "fast_rear": "Adjacent follower is 10 to 20 km/h faster than ego with a positive bumper gap <40 m. One event per uninterrupted ego, follower and lane pair, sampled at its midpoint.",
+    "dense_following": "Three consecutive vehicles in one lane, both positive bumper headways <1.5 s. One event per uninterrupted ordered triple, sampled at its midpoint."
+  },
+  "source_files": {
+    "events": "highd_events.csv.gz",
+    "tracks": "{recording:02d}_tracks.csv",
+    "vehicle_metadata": "{recording:02d}_tracksMeta.csv",
+    "recording_metadata": "{recording:02d}_recordingMeta.csv"
+  },
+  "conventions": {
+    "gap": "Forward center separation minus both vehicle half-lengths. Direction 1 points toward decreasing X, direction 2 toward increasing X.",
+    "closing_speed": "Signed rear forward speed minus front forward speed; TTC only for positive closing.",
+    "lane_crossing": "First sample with new laneId, lane change by one lane.",
+    "crossing_duration": "Observed full duration of box straddling the lane marking. Left- and right-censored crossings omitted from duration statistics.",
+    "brake_jerk": "Peak absolute forward acceleration difference times recording frame rate, within episode.",
+    "dense": "Minimum of the two bumper gaps at midpoint; ego speed temporal population SD during the episode; density=2000/(first-to-third center span in metres).",
+    "locator": "1-based tracks CSV line, including header; points to ego at sample_frame for fast_rear and dense_following, actor for other families.",
+    "aggregation": "Every event has unit weight. Non-finite values omitted per metric. Quantiles use linear interpolation. cut_in is a subset of cut_in_following."
+  },
+  "recordings": [
+    {
+      "recording": 1,
+      "location": 2,
+      "frames_per_second": 25,
+      "rows": 348750,
+      "tracks": 1047,
+      "events": 700
+    },
+    {
+      "recording": 2,
+      "location": 2,
+      "frames_per_second": 25,
+      "rows": 378115,
+      "tracks": 1113,
+      "events": 603
+    },
+    {
+      "recording": 3,
+      "location": 2,
+      "frames_per_second": 25,
+      "rows": 303488,
+      "tracks": 914,
+      "events": 386
+    },
+    {
+      "recording": 4,
+      "location": 3,
+      "frames_per_second": 25,
+      "rows": 390687,
+      "tracks": 1163,
+      "events": 619
+    },
+    {
+      "recording": 5,
+      "location": 3,
+      "frames_per_second": 25,
+      "rows": 402538,
+      "tracks": 1216,
+      "events": 682
+    },
+    {
+      "recording": 6,
+      "location": 3,
+      "frames_per_second": 25,
+      "rows": 455823,
+      "tracks": 1368,
+      "events": 707
+    },
+    {
+      "recording": 7,
+      "location": 4,
+      "frames_per_second": 25,
+      "rows": 257031,
+      "tracks": 855,
+      "events": 528
+    },
+    {
+      "recording": 8,
+      "location": 4,
+      "frames_per_second": 25,
+      "rows": 482252,
+      "tracks": 1620,
+      "events": 951
+    },
+    {
+      "recording": 9,
+      "location": 4,
+      "frames_per_second": 25,
+      "rows": 436634,
+      "tracks": 1420,
+      "events": 756
+    },
+    {
+      "recording": 10,
+      "location": 4,
+      "frames_per_second": 25,
+      "rows": 258312,
+      "tracks": 856,
+      "events": 497
+    },
+    {
+      "recording": 11,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 658771,
+      "tracks": 1776,
+      "events": 2316
+    },
+    {
+      "recording": 12,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 1132881,
+      "tracks": 2728,
+      "events": 3740
+    },
+    {
+      "recording": 13,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 1044990,
+      "tracks": 2949,
+      "events": 3865
+    },
+    {
+      "recording": 14,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 981609,
+      "tracks": 2844,
+      "events": 3307
+    },
+    {
+      "recording": 15,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 311143,
+      "tracks": 922,
+      "events": 664
+    },
+    {
+      "recording": 16,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 338052,
+      "tracks": 998,
+      "events": 658
+    },
+    {
+      "recording": 17,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 323650,
+      "tracks": 977,
+      "events": 680
+    },
+    {
+      "recording": 18,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 190895,
+      "tracks": 607,
+      "events": 311
+    },
+    {
+      "recording": 19,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 328294,
+      "tracks": 999,
+      "events": 653
+    },
+    {
+      "recording": 20,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 405639,
+      "tracks": 1199,
+      "events": 764
+    },
+    {
+      "recording": 21,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 353430,
+      "tracks": 1077,
+      "events": 626
+    },
+    {
+      "recording": 22,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 236204,
+      "tracks": 689,
+      "events": 482
+    },
+    {
+      "recording": 23,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 467065,
+      "tracks": 1314,
+      "events": 1149
+    },
+    {
+      "recording": 24,
+      "location": 5,
+      "frames_per_second": 25,
+      "rows": 441012,
+      "tracks": 1297,
+      "events": 1001
+    },
+    {
+      "recording": 25,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 2019752,
+      "tracks": 2850,
+      "events": 5233
+    },
+    {
+      "recording": 26,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 1586031,
+      "tracks": 2708,
+      "events": 4598
+    },
+    {
+      "recording": 27,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 952640,
+      "tracks": 2599,
+      "events": 2507
+    },
+    {
+      "recording": 28,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 818651,
+      "tracks": 2372,
+      "events": 2047
+    },
+    {
+      "recording": 29,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 756828,
+      "tracks": 2152,
+      "events": 1924
+    },
+    {
+      "recording": 30,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 883030,
+      "tracks": 2479,
+      "events": 2641
+    },
+    {
+      "recording": 31,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 808891,
+      "tracks": 2254,
+      "events": 2303
+    },
+    {
+      "recording": 32,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 490536,
+      "tracks": 1410,
+      "events": 1258
+    },
+    {
+      "recording": 33,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 802434,
+      "tracks": 2252,
+      "events": 2187
+    },
+    {
+      "recording": 34,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 636161,
+      "tracks": 1773,
+      "events": 1815
+    },
+    {
+      "recording": 35,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 691465,
+      "tracks": 1992,
+      "events": 1716
+    },
+    {
+      "recording": 36,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 952136,
+      "tracks": 2543,
+      "events": 2712
+    },
+    {
+      "recording": 37,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 692115,
+      "tracks": 1984,
+      "events": 1631
+    },
+    {
+      "recording": 38,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 831446,
+      "tracks": 2380,
+      "events": 2086
+    },
+    {
+      "recording": 39,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 727555,
+      "tracks": 2191,
+      "events": 1886
+    },
+    {
+      "recording": 40,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 796159,
+      "tracks": 2399,
+      "events": 2204
+    },
+    {
+      "recording": 41,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 778660,
+      "tracks": 2363,
+      "events": 2289
+    },
+    {
+      "recording": 42,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 822853,
+      "tracks": 2444,
+      "events": 2626
+    },
+    {
+      "recording": 43,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 755628,
+      "tracks": 2271,
+      "events": 2375
+    },
+    {
+      "recording": 44,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 851925,
+      "tracks": 2549,
+      "events": 2562
+    },
+    {
+      "recording": 45,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 815693,
+      "tracks": 2449,
+      "events": 2505
+    },
+    {
+      "recording": 46,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 1090968,
+      "tracks": 2821,
+      "events": 2772
+    },
+    {
+      "recording": 47,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 855185,
+      "tracks": 2462,
+      "events": 2695
+    },
+    {
+      "recording": 48,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 870004,
+      "tracks": 2544,
+      "events": 2591
+    },
+    {
+      "recording": 49,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 708397,
+      "tracks": 2096,
+      "events": 1681
+    },
+    {
+      "recording": 50,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 755741,
+      "tracks": 2234,
+      "events": 1862
+    },
+    {
+      "recording": 51,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 769398,
+      "tracks": 2284,
+      "events": 2036
+    },
+    {
+      "recording": 52,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 712376,
+      "tracks": 2121,
+      "events": 2025
+    },
+    {
+      "recording": 53,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 839031,
+      "tracks": 2442,
+      "events": 2746
+    },
+    {
+      "recording": 54,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 774473,
+      "tracks": 2343,
+      "events": 2294
+    },
+    {
+      "recording": 55,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 737339,
+      "tracks": 2190,
+      "events": 2053
+    },
+    {
+      "recording": 56,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 610019,
+      "tracks": 1795,
+      "events": 1573
+    },
+    {
+      "recording": 57,
+      "location": 1,
+      "frames_per_second": 25,
+      "rows": 639970,
+      "tracks": 1919,
+      "events": 1491
+    },
+    {
+      "recording": 58,
+      "location": 6,
+      "frames_per_second": 25,
+      "rows": 233239,
+      "tracks": 714,
+      "events": 548
+    },
+    {
+      "recording": 59,
+      "location": 6,
+      "frames_per_second": 25,
+      "rows": 231220,
+      "tracks": 722,
+      "events": 466
+    },
+    {
+      "recording": 60,
+      "location": 6,
+      "frames_per_second": 25,
+      "rows": 500494,
+      "tracks": 1467,
+      "events": 1001
+    }
+  ],
+  "families": {
+    "cut_in": {
+      "events": 2,
+      "recordings": 1,
+      "locations": 1,
+      "metrics": {
+        "gap_m": {
+          "n": 2,
+          "p10": 10.077998924255372,
+          "p50": 12.710001945495605,
+          "p90": 15.34200496673584
+        },
+        "closing_speed_mps": {
+          "n": 2,
+          "p10": 3.5560001373291015,
+          "p50": 5.420000076293945,
+          "p90": 7.284000015258789
+        },
+        "ttc_s": {
+          "n": 2,
+          "p10": 2.1629194752452214,
+          "p50": 2.5565299067830627,
+          "p90": 2.950140338320904
+        },
+        "thw_s": {
+          "n": 2,
+          "p10": 0.7740534721272584,
+          "p50": 0.9651022179980142,
+          "p90": 1.1561509638687701
+        },
+        "lateral_speed_mps": {
+          "n": 2,
+          "p10": 0.29000000953674315,
+          "p50": 0.3700000047683716,
+          "p90": 0.45
+        },
+        "duration_s": {
+          "n": 2,
+          "p10": 4.684,
+          "p50": 6.140000000000001,
+          "p90": 7.596
+        }
+      }
+    },
+    "cut_out": {
+      "events": 7708,
+      "recordings": 60,
+      "locations": 6,
+      "metrics": {
+        "exposed_gap_m": {
+          "n": 7708,
+          "p10": 52.44797511100769,
+          "p50": 109.43498396873474,
+          "p90": 218.782003736496
+        },
+        "closing_speed_mps": {
+          "n": 7708,
+          "p10": -3.799999809265137,
+          "p50": 1.0699996948242188,
+          "p90": 6.772999954223635
+        },
+        "follower_decel_mps2": {
+          "n": 7708,
+          "p10": 0.0,
+          "p50": 0.0,
+          "p90": 0.3199999928474426
+        }
+      }
+    },
+    "hard_brake": {
+      "events": 138,
+      "recordings": 32,
+      "locations": 3,
+      "metrics": {
+        "decel_mps2": {
+          "n": 138,
+          "p10": 3.1500000953674316,
+          "p50": 3.4950000047683716,
+          "p90": 4.553000116348267
+        },
+        "peak_abs_jerk_mps3": {
+          "n": 138,
+          "p10": 0.4999995231628418,
+          "p50": 1.1250019073486328,
+          "p90": 2.2500038146972656
+        },
+        "initial_thw_s": {
+          "n": 114,
+          "p10": 0.7989823204779672,
+          "p50": 1.3422915207481,
+          "p90": 4.014664890214548
+        },
+        "min_ttc_s": {
+          "n": 110,
+          "p10": 3.519729828834534,
+          "p50": 7.7652974128723145,
+          "p90": 18.30566329956055
+        },
+        "duration_s": {
+          "n": 138,
+          "p10": 0.8280000000000001,
+          "p50": 1.52,
+          "p90": 2.5559999999999996
+        }
+      }
+    },
+    "fast_rear": {
+      "events": 49762,
+      "recordings": 60,
+      "locations": 6,
+      "metrics": {
+        "gap_m": {
+          "n": 49762,
+          "p10": 3.209997224807739,
+          "p50": 15.599984645843506,
+          "p90": 33.9600025177002
+        },
+        "closing_speed_mps": {
+          "n": 49762,
+          "p10": 2.970001220703125,
+          "p50": 4.1100006103515625,
+          "p90": 5.349999904632568
+        },
+        "ttc_s": {
+          "n": 49762,
+          "p10": 0.7981291353702545,
+          "p50": 3.7806743383407593,
+          "p90": 8.412394809722903
+        }
+      }
+    },
+    "dense_following": {
+      "events": 37147,
+      "recordings": 60,
+      "locations": 6,
+      "metrics": {
+        "min_gap_m": {
+          "n": 37147,
+          "p10": 12.659991836547851,
+          "p50": 22.660001754760742,
+          "p90": 35.66999969482422
+        },
+        "speed_std_mps": {
+          "n": 37147,
+          "p10": 0.03648344427347183,
+          "p50": 0.3760252594947815,
+          "p90": 1.2752913713455205
+        },
+        "density_veh_per_km": {
+          "n": 37147,
+          "p10": 22.106774682764144,
+          "p50": 29.18005020664156,
+          "p90": 43.261945830711404
+        }
+      }
+    },
+    "cut_in_following": {
+      "events": 10827,
+      "recordings": 60,
+      "locations": 6,
+      "metrics": {
+        "gap_m": {
+          "n": 10827,
+          "p10": 14.800001525878907,
+          "p50": 32.69000053405762,
+          "p90": 119.55398902893063
+        },
+        "closing_speed_mps": {
+          "n": 10827,
+          "p10": -9.150000381469727,
+          "p50": -2.759998321533203,
+          "p90": 4.75
+        },
+        "ttc_s": {
+          "n": 3635,
+          "p10": 7.3078765258604355,
+          "p50": 19.82893597584695,
+          "p90": 110.65199190989524
+        },
+        "thw_s": {
+          "n": 10827,
+          "p10": 0.5469100896472471,
+          "p50": 1.2064828941203212,
+          "p90": 3.7103925101911313
+        },
+        "lateral_speed_mps": {
+          "n": 10827,
+          "p10": 0.6200000047683716,
+          "p50": 0.8899999856948853,
+          "p90": 1.2100000381469727
+        },
+        "duration_s": {
+          "n": 9183,
+          "p10": 1.64,
+          "p50": 2.36,
+          "p90": 3.72
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "files": {
+    "stream.py": "1d6490610a47a8ad9fb30bcb7abf009704a57e5049be4c9c54c25833933ab10a",
+    "mgs_model.py": "0aa842df8e9dce5303e38f6e109d73fd368f5884516d5e02158b29f50728305e",
+    "runs/CI-7/1/joint_k2/raw5s.npz": "2ed864ff00ecdb272b849398c2d74ba9c6065a7b8fb88ccfbd93e500f99198ab",
+    "runs/CI-7/2/joint_k2/raw5s.npz": "2d2e9981975152fe70190a1c046ec4157e115463b43a6c3d6ea5cc06dd654f30",
+    "runs/CI-7/3/joint_k2/raw5s.npz": "8bc442878d758167224843ed9688688242d92cd248e27ef03fe2d3f35c23fb36"
+  },
+  "torch": "1.10.0",
+  "numpy": "1.20.1",
+  "cpu_threads": 1,
+  "alpha_step": 0.025,
+  "target_vx_mps": 11.11111111111111,
+  "anchor_z": -0.011543796921407572,
+  "true_02_z": 0.02286201972797114,
+  "pos_std_ratio": 22.558664054153304,
+  "checkpoint_sha256": "0e985307f7bcb2bca7fc48a338af2ef3b1c9ba5474b58d885860b7ad3d397dd4",
+  "stats_sha256": "6076b6634ce5195c980644a06d26dc4965d30e3fc1464bf59239e4c15cd6caeb",
+  "full_vs_saved_max_m": 5.0047117824192355e-05,
+  "compact_vs_saved_max_m": 5.389689611945414e-05,
+  "residual_sum_error_m": 8.157677456210877e-06,
+  "unit_sum_error_m": 4.740645657363984e-06,
+  "ig_endpoint_max_m": 0.0,
+  "quadrature": [
+    512,
+    2048
+  ],
+  "ig_max_channel_change_m": 0.006685811371583306,
+  "ig_max_sum_error_m": 0.0029038975835700143
+}

@@ -1,0 +1,158 @@
+{
+  "rule": "history_3s",
+  "parent": "481f2e04497769091eaf97aa6c04f42b68fb6d4f1dbdc1f3c442b6ed714c02e6",
+  "script": "50155ac30424208b742858d83f524128cffa48d0b11409b38d78049cbf935990",
+  "workers": 2,
+  "cases": [
+    {
+      "case": "CH5_BR-02_joint_k2_run1",
+      "seed": 1683151942,
+      "folder": "ablation/history_3s/1"
+    },
+    {
+      "case": "CH5_BR-02_joint_k2_run2",
+      "seed": 1666374323,
+      "folder": "ablation/history_3s/2"
+    },
+    {
+      "case": "CH5_BR-02_joint_k2_run3",
+      "seed": 1649596704,
+      "folder": "ablation/history_3s/3"
+    },
+    {
+      "case": "CH5_CI-7_joint_k2_run1",
+      "seed": 6401,
+      "folder": "confirm_3s/runs/CI-7/1/joint_k2"
+    },
+    {
+      "case": "CH5_CI-7_joint_k2_run2",
+      "seed": 6402,
+      "folder": "confirm_3s/runs/CI-7/2/joint_k2"
+    },
+    {
+      "case": "CH5_CI-7_joint_k2_run3",
+      "seed": 6403,
+      "folder": "confirm_3s/runs/CI-7/3/joint_k2"
+    },
+    {
+      "case": "CH5_CO-01_joint_k2_run1",
+      "seed": 3270111233,
+      "folder": "confirm_3s/runs/CO-01/1/joint_k2"
+    },
+    {
+      "case": "CH5_CO-01_joint_k2_run2",
+      "seed": 3219778376,
+      "folder": "confirm_3s/runs/CO-01/2/joint_k2"
+    },
+    {
+      "case": "CH5_CO-01_joint_k2_run3",
+      "seed": 3236555995,
+      "folder": "confirm_3s/runs/CO-01/3/joint_k2"
+    },
+    {
+      "case": "CH5_CI-01_joint_k2_run1",
+      "seed": 1787563899,
+      "folder": "confirm_3s/runs/CI-01/1/joint_k2"
+    },
+    {
+      "case": "CH5_CI-01_joint_k2_run2",
+      "seed": 1804341518,
+      "folder": "confirm_3s/runs/CI-01/2/joint_k2"
+    },
+    {
+      "case": "CH5_CI-01_joint_k2_run3",
+      "seed": 1821119137,
+      "folder": "confirm_3s/runs/CI-01/3/joint_k2"
+    },
+    {
+      "case": "CH5_LC-01_joint_k2_run1",
+      "seed": 237006448,
+      "folder": "confirm_3s/runs/LC-01/1/joint_k2"
+    },
+    {
+      "case": "CH5_LC-01_joint_k2_run2",
+      "seed": 287339305,
+      "folder": "confirm_3s/runs/LC-01/2/joint_k2"
+    },
+    {
+      "case": "CH5_LC-01_joint_k2_run3",
+      "seed": 270561686,
+      "folder": "confirm_3s/runs/LC-01/3/joint_k2"
+    },
+    {
+      "case": "CH5_DN-01_joint_k2_run1",
+      "seed": 2953972705,
+      "folder": "confirm_3s/runs/DN-01/1/joint_k2"
+    },
+    {
+      "case": "CH5_DN-01_joint_k2_run2",
+      "seed": 2903639848,
+      "folder": "confirm_3s/runs/DN-01/2/joint_k2"
+    },
+    {
+      "case": "CH5_DN-01_joint_k2_run3",
+      "seed": 2920417467,
+      "folder": "confirm_3s/runs/DN-01/3/joint_k2"
+    },
+    {
+      "case": "CH5_BS-01_joint_k2_run1",
+      "seed": 1979344322,
+      "folder": "confirm_3s/runs/BS-01/1/joint_k2"
+    },
+    {
+      "case": "CH5_BS-01_joint_k2_run2",
+      "seed": 1962566703,
+      "folder": "confirm_3s/runs/BS-01/2/joint_k2"
+    },
+    {
+      "case": "CH5_BS-01_joint_k2_run3",
+      "seed": 1945789084,
+      "folder": "confirm_3s/runs/BS-01/3/joint_k2"
+    },
+    {
+      "case": "CH5_CH-01_joint_k2_run1",
+      "seed": 778101606,
+      "folder": "confirm_3s/runs/CH-01/1/joint_k2"
+    },
+    {
+      "case": "CH5_CH-01_joint_k2_run2",
+      "seed": 761323987,
+      "folder": "confirm_3s/runs/CH-01/2/joint_k2"
+    },
+    {
+      "case": "CH5_CH-01_joint_k2_run3",
+      "seed": 744546368,
+      "folder": "confirm_3s/runs/CH-01/3/joint_k2"
+    },
+    {
+      "case": "CH5_S1-dense_joint_k2_run1",
+      "seed": 12041,
+      "folder": "confirm_3s/runs/S1-dense/1/joint_k2"
+    },
+    {
+      "case": "CH5_S1-dense_joint_k2_run2",
+      "seed": 12042,
+      "folder": "confirm_3s/runs/S1-dense/2/joint_k2"
+    },
+    {
+      "case": "CH5_S1-dense_joint_k2_run3",
+      "seed": 12043,
+      "folder": "confirm_3s/runs/S1-dense/3/joint_k2"
+    },
+    {
+      "case": "CH5_S5-mixed_joint_k2_run1",
+      "seed": 12161,
+      "folder": "confirm_3s/runs/S5-mixed/1/joint_k2"
+    },
+    {
+      "case": "CH5_S5-mixed_joint_k2_run2",
+      "seed": 12162,
+      "folder": "confirm_3s/runs/S5-mixed/2/joint_k2"
+    },
+    {
+      "case": "CH5_S5-mixed_joint_k2_run3",
+      "seed": 12163,
+      "folder": "confirm_3s/runs/S5-mixed/3/joint_k2"
+    }
+  ]
+}

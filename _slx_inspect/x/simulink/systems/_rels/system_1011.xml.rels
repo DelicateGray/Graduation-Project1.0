@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="system_1018" Target="system_1018.xml" Type="http://schemas.mathworks.com/simulink/2010/relationships/system"/>
-  <Relationship Id="system_1024" Target="system_1024.xml" Type="http://schemas.mathworks.com/simulink/2010/relationships/system"/>
-</Relationships>

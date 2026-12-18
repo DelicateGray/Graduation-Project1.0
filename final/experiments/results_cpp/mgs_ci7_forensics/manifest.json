@@ -1,0 +1,172 @@
+{
+  "parent": "a1e65ace1deb59ace82652f67cc281c3939540441ca15eb712079ed28ad88d5d",
+  "runner": "bbfecdf08c54722c1735de0ae50a189a0cedc68fd34271bf6a1d2060f4573518",
+  "checkpoint": "0e985307f7bcb2bca7fc48a338af2ef3b1c9ba5474b58d885860b7ad3d397dd4",
+  "stats": "6076b6634ce5195c980644a06d26dc4965d30e3fc1464bf59239e4c15cd6caeb",
+  "service": "1d6490610a47a8ad9fb30bcb7abf009704a57e5049be4c9c54c25833933ab10a",
+  "base": "a1e7d4bc242a56270e8e7d20d214e08214c216f9a194985519c964a1fc2d4ec1",
+  "adapter": "59bc4dae3f3e1b722ecfd68f8910a8585abff01419964f480a1531c06c77d0ca",
+  "project": "6f9583a7b3401b665621e92719ce0b41a4ab9c0e93eb053ed3af19aa6309e7d7",
+  "variants": {
+    "base": null,
+    "minus05": [
+      4.5,
+      36.4,
+      0.5
+    ],
+    "minus10": [
+      4.5,
+      32.8,
+      1.0
+    ]
+  },
+  "methods": [
+    "raw",
+    "mono",
+    "project"
+  ],
+  "cases": [
+    [
+      "base",
+      "raw",
+      1
+    ],
+    [
+      "base",
+      "raw",
+      2
+    ],
+    [
+      "base",
+      "raw",
+      3
+    ],
+    [
+      "base",
+      "mono",
+      1
+    ],
+    [
+      "base",
+      "mono",
+      2
+    ],
+    [
+      "base",
+      "mono",
+      3
+    ],
+    [
+      "base",
+      "project",
+      1
+    ],
+    [
+      "base",
+      "project",
+      2
+    ],
+    [
+      "base",
+      "project",
+      3
+    ],
+    [
+      "minus05",
+      "raw",
+      1
+    ],
+    [
+      "minus05",
+      "raw",
+      2
+    ],
+    [
+      "minus05",
+      "raw",
+      3
+    ],
+    [
+      "minus05",
+      "mono",
+      1
+    ],
+    [
+      "minus05",
+      "mono",
+      2
+    ],
+    [
+      "minus05",
+      "mono",
+      3
+    ],
+    [
+      "minus05",
+      "project",
+      1
+    ],
+    [
+      "minus05",
+      "project",
+      2
+    ],
+    [
+      "minus05",
+      "project",
+      3
+    ],
+    [
+      "minus10",
+      "raw",
+      1
+    ],
+    [
+      "minus10",
+      "raw",
+      2
+    ],
+    [
+      "minus10",
+      "raw",
+      3
+    ],
+    [
+      "minus10",
+      "mono",
+      1
+    ],
+    [
+      "minus10",
+      "mono",
+      2
+    ],
+    [
+      "minus10",
+      "mono",
+      3
+    ],
+    [
+      "minus10",
+      "project",
+      1
+    ],
+    [
+      "minus10",
+      "project",
+      2
+    ],
+    [
+      "minus10",
+      "project",
+      3
+    ]
+  ],
+  "unchanged_base": "linked archived raw MGS triplet",
+  "dt": 0.2,
+  "limits": [
+    -5.0,
+    3.0
+  ],
+  "regularization": 0.04
+}

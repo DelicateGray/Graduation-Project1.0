@@ -1,0 +1,89 @@
+{
+  "run_ids": [
+    70689,
+    54101,
+    23332
+  ],
+  "cmd": [
+    "C:\\ProgramData\\MATLAB\\SupportPackages\\R2020b\\3P.instrset\\mingw_w64.instrset\\bin\\g++.exe",
+    "-IG:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\sim\\scenarios",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++1z",
+    "-static",
+    "-static-libgcc",
+    "-static-libstdc++",
+    "-IG:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\src",
+    "-IG:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\sim",
+    "-IG:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\include",
+    "-IG:/CarsimDocuments/CarSim2020.0_Data/Extensions/User_Tire/Common",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_hd_causal_v1_s42\\runner\\rp_sim_runner.cpp",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\analysis\\viewer_trace.cpp.obj",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_newseed_s42\\runner\\scenario_engine.cpp",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_newseed_s42\\runner\\v2_scenarios.cpp",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\plants\\bicycle_plant.cpp.obj",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\plants\\carsim_plant.cpp.obj",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\analysis\\metrics.cpp.obj",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\carsim_vs_api.dir\\sim\\plants\\vs_api_shim.c.obj",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\librisk_planner.a",
+    "C:/Users/Lenovo/acados/lib/acados.lib",
+    "C:/Users/Lenovo/acados/lib/hpipm.lib",
+    "C:/Users/Lenovo/acados/lib/blasfeo.lib",
+    "-lkernel32",
+    "-luser32",
+    "-lgdi32",
+    "-lwinspool",
+    "-lshell32",
+    "-lole32",
+    "-loleaut32",
+    "-luuid",
+    "-lcomdlg32",
+    "-ladvapi32",
+    "-o",
+    "rp_sim_runner.exe"
+  ],
+  "changes": [
+    {
+      "file": "scenario_engine.cpp",
+      "line": 286,
+      "before": "for (int r = 1; r <= 3; ++r)",
+      "after": "for (int r : {1,2,3,70689,54101,23332})"
+    },
+    {
+      "file": "scenario_engine.cpp",
+      "line": 394,
+      "before": "for (int r = 1; r <= 3; ++r)",
+      "after": "for (int r : {1,2,3,70689,54101,23332})"
+    },
+    {
+      "file": "v2_scenarios.cpp",
+      "line": 322,
+      "before": "for (int seed = 1; seed <= (suite == \"v2base\" ? 5 : 3); ++seed) {",
+      "after": "for (int seed : {1,2,3,4,5,70689,54101,23332}) { if (suite==\"v2base\" ? seed>5 : (seed==4 || seed==5)) continue;"
+    }
+  ],
+  "inputs": {
+    "C:\\ProgramData\\MATLAB\\SupportPackages\\R2020b\\3P.instrset\\mingw_w64.instrset\\bin\\g++.exe": "684d6188b5d2d024469c31bcc0b960000fe516da8d9c218b7ebf06f95cc1215e",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\analysis\\viewer_trace.cpp.obj": "fd03ce057d9190b75eeb0f928c254169cc5f303f5bba634bdabc6f348f6ff7f3",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\scenarios\\scenario_engine.cpp.obj": "f1a3c2b25847fe052b35a4e51093ba01f0b8b35c80e678ef887097fb7b8a7f67",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\scenarios\\v2_scenarios.cpp.obj": "01d1f7edb4acc1bd0473ba70093d4d0b88b5f5cb11a44d8c08e2a94227a3dda4",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\plants\\bicycle_plant.cpp.obj": "1d56e05eb1a0cd64b9e2f97f84ad674e17af88756424b223ff531eb89b466b38",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\plants\\carsim_plant.cpp.obj": "e21433741616a6e1806bc33ecd44b921e4f1bbda0f65e37ad4148df6968b7bf5",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\rp_sim_runner.dir\\sim\\analysis\\metrics.cpp.obj": "e8564c7e7add8df845fb6e84c48466d08666560140023fcd9376910f210aa0c4",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\CMakeFiles\\carsim_vs_api.dir\\sim\\plants\\vs_api_shim.c.obj": "282b05e408faeccfed200552115807b78fca1de31fd54d23e83bc9bcd71da1b9",
+    "G:\\risk\\final\\experiments\\out\\build\\s1_s5_stages_np40\\librisk_planner.a": "683e978f7b752855f6abb6df0ef7ba5182593825a66e1bc327d2de4123b55235",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_hd_causal_v1_s42\\runner\\rp_sim_runner.cpp": "f1d40b956408109951c1b056c779671c8dc75208f3363e83f25fa0f231d7992c",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_hd_causal_v1_s42\\runner\\mgs_packet.hpp": "b81d62d5db53e69b5ba19747a503ce53d9b2f425c6196ed62b8f669f39901f18",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_hd_causal_v1_s42\\runner\\mgs_pipe.hpp": "ece4b084cee28398df7d61be98b85336616cfe439f6cc51262039aa725d528b5",
+    "C:\\Users\\Lenovo\\acados\\lib\\acados.lib": "5aa445c33458fe1c57b387279e8e40bc8bfb797438eb74042bc8f0661752fda3",
+    "C:\\Users\\Lenovo\\acados\\lib\\hpipm.lib": "75ebbc32832aef212f84bc487d96db17b35eb8457d796e56ec732659c052befb",
+    "C:\\Users\\Lenovo\\acados\\lib\\blasfeo.lib": "c12381b4aa11eea500cc826001fa164f6d4a4203330ca1b6f6368cf028d0a576",
+    "G:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\sim\\scenarios\\scenario_engine.cpp": "f0e7202a26d363e20bde58315e3495596e245a1fa18e6f4164911a8f2681a219",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_newseed_s42\\runner\\scenario_engine.cpp": "4888b9cbedbfe3ed808a3113119101d71acb44e974e45489b95efa9b5cf348dc",
+    "G:\\risk\\final\\experiments\\results_cpp\\p2_matrix_1216\\frozen\\cpp_port\\sim\\scenarios\\v2_scenarios.cpp": "0a2394c14a2ee00936f41c7414452f38562ee252e216b53cf42e3740583887c2",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_newseed_s42\\runner\\v2_scenarios.cpp": "5ffc039325e2e9ef3c086d98eebbfcabca61293977c37701db40a46da823b39b",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_newseed_s42\\build_new.py": "9e12f8316f4842c6f44e116f554df05e350731b73ad291f056e63d046e3178e1",
+    "G:\\risk\\final\\experiments\\results_cpp\\mgs_hd_causal_v1_s42\\runner\\build_manifest.json": "19b70404b5d9a83ab04f8c230033a471a693767e15c67c90857e7f95ea7e62a0"
+  },
+  "runner": "40fe0298a1ca7bdc14b3ec91032684ede4292a729004554c941d00174a824a50"
+}

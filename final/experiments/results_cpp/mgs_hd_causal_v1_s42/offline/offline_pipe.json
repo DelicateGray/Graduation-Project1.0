@@ -1,0 +1,113 @@
+{
+  "inputs": {
+    "split_sha256": "18520a725f2110bda80c88d7702aeb0028b5be4a7abf77715de094d6d0ba064f",
+    "norm_sha256": "6076b6634ce5195c980644a06d26dc4965d30e3fc1464bf59239e4c15cd6caeb",
+    "cache_sha256": "62a39ac97d9d4c5691ddf03d126ee7fb577c51c65ad8395e7a3e8ddf724102b4",
+    "source_sha256": "b4585dc4e9cb93e34ec97716270ce8d91274f5e9fcc8bab857eb70ac39b85876",
+    "smoke": false,
+    "feature_version": "hd_center_fd_v1",
+    "config_sha256": "5714ce92d0cfb6eed8cd2bec256b97c9358d0f3747a3cbe6c91afcda50746531",
+    "stage": "pred",
+    "pretrained_sha256": "c565041e770805beec9f7b4bb1a05c5e5e6dde12ac43305adeecff0fa0ac71b8",
+    "path": "/home/wyf/MGS-Traj-HighD/runs/hd_causal_v1_s42/logs/pred/best_state.pt",
+    "sha256": "0e985307f7bcb2bca7fc48a338af2ef3b1c9ba5474b58d885860b7ad3d397dd4",
+    "epoch": 147,
+    "val_metric": 0.13429773664216937,
+    "metric_name": "rmse_3s",
+    "selection": [
+      0.13429773664216937,
+      0.2166120569079544,
+      0.9069843172449674
+    ]
+  },
+  "reference": {
+    "dense": {
+      "seconds": 44.1346376,
+      "z_max": 2.7418136596679688e-06,
+      "world_max_m": 0.00013859201862942427,
+      "p2_max_m": 7.699556590523571e-05,
+      "rmse3_m": 0.1342977319264453,
+      "rmse5_m": 0.40902997889516873
+    },
+    "compact": {
+      "seconds": 21.776519,
+      "z_max": 2.7418136596679688e-06,
+      "world_max_m": 0.00013859201862942427,
+      "p2_max_m": 7.699556590523571e-05,
+      "rmse3_m": 0.13429773119194868,
+      "rmse5_m": 0.4090299635146556,
+      "dense_max_m": 6.159645272418857e-05
+    }
+  },
+  "offline_cases": {
+    "CI-7": {
+      "n_obs": 301,
+      "p2_error_m": 5.684341886080802e-14,
+      "p1_error_m": 8.527619659937549e-14,
+      "network_packets": 241,
+      "history_cv": 60,
+      "invalid_cv": 0,
+      "control_steps": 601,
+      "state": "26f3439aeef8107ea9fa772e2b5bd00a4058e221ca18bf5cf7d1116ce13b87d4",
+      "dense_max_m": 3.8497782952617854e-05,
+      "dense_n": 25
+    },
+    "BR-02": {
+      "n_obs": 401,
+      "p2_error_m": 5.684341886080802e-14,
+      "p1_error_m": 5.684515355781502e-14,
+      "network_packets": 1023,
+      "history_cv": 180,
+      "invalid_cv": 0,
+      "control_steps": 801,
+      "state": "ff5ad18df159a13cee572b55361aa487a1d576423c9cda1a8955fe42668bdd4b",
+      "dense_max_m": 6.929600931471214e-05,
+      "dense_n": 105
+    },
+    "S5-mixed": {
+      "n_obs": 401,
+      "p2_error_m": 1.1368683772161603e-13,
+      "p1_error_m": 5.684515355781502e-14,
+      "network_packets": 1023,
+      "history_cv": 180,
+      "invalid_cv": 0,
+      "control_steps": 801,
+      "state": "1e951cab26ea9f459d4913602eb3e7f45baa5821454dc222788c4af38172b183",
+      "dense_max_m": 3.464800465735607e-05,
+      "dense_n": 105
+    },
+    "CO-01": {
+      "n_obs": 601,
+      "p2_error_m": 1.1368683772161603e-13,
+      "p1_error_m": 1.1368683772161603e-13,
+      "network_packets": 1623,
+      "history_cv": 180,
+      "invalid_cv": 0,
+      "control_steps": 1201,
+      "state": "1226412d43133972df2cbbb9aa7387a702dc8588d973640968a1851f19911bf4",
+      "dense_max_m": 6.159645272418857e-05,
+      "dense_n": 165
+    },
+    "DN-01": {
+      "n_obs": 601,
+      "p2_error_m": 1.1368683772161603e-13,
+      "p1_error_m": 1.1368770508004532e-13,
+      "network_packets": 2705,
+      "history_cv": 300,
+      "invalid_cv": 0,
+      "control_steps": 1201,
+      "state": "5bffe5217cb080ed56aa191a030d4554f6383dc2c049e09baf4e0a030b98fc24",
+      "dense_max_m": 6.159645272418857e-05,
+      "dense_n": 275
+    }
+  },
+  "runner": "bbfecdf08c54722c1735de0ae50a189a0cedc68fd34271bf6a1d2060f4573518",
+  "model": "0e985307f7bcb2bca7fc48a338af2ef3b1c9ba5474b58d885860b7ad3d397dd4",
+  "runtime": "1d6490610a47a8ad9fb30bcb7abf009704a57e5049be4c9c54c25833933ab10a",
+  "model_loader": "0aa842df8e9dce5303e38f6e109d73fd368f5884516d5e02158b29f50728305e",
+  "alignment": "0a232347a11b8548ce3ddd43cad4a989fd80108c11161e656c6a4f47d1d2ce92",
+  "protocol": "e4f49912af10dca2cc854b67bd02985f196558113d14ed21c6f40d0433bc599b",
+  "gate_code": "88b3c2f2c5ae7cc8fc28596e3e9de993dceb07b13c5bd424934f718c2496b5eb",
+  "verified": true,
+  "date": "2026-12-16 19:34:49"
+}

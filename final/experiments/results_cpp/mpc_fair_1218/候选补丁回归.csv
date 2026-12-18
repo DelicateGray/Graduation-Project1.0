@@ -1,0 +1,9 @@
+﻿场景,编号,实际种子,组,成功,净距_m,最低TTC_s,控制帧,原生调用,自车及周车轨迹一致,控制记录一致,预测回读一致,QP调用记录一致,回归目录
+CI-7,1,6401,F,0,0.0,0.0,601,254,1,1,1,1,G:\risk\final\experiments\results_cpp\mpc_fair_1218\recheck\runs\CI-7\1\F
+CI-7,1,6401,J,1,0.58128,10.0,601,601,1,1,1,1,G:\risk\final\experiments\results_cpp\mpc_fair_1218\recheck\runs\CI-7\1\J
+BR-02,1,1683151942,F,0,1.63273,1.19354,801,197,1,1,1,1,G:\risk\final\experiments\results_cpp\mpc_fair_1218\recheck\runs\BR-02\1\F
+BR-02,1,1683151942,J,1,1.54197,2.28811,801,689,1,1,1,1,G:\risk\final\experiments\results_cpp\mpc_fair_1218\recheck\runs\BR-02\1\J
+S5-mixed,1,12161,F,0,0.0,0.0,801,321,1,1,1,1,G:\risk\final\experiments\results_cpp\mpc_fair_1218\recheck\runs\S5-mixed\1\F
+S5-mixed,1,12161,J,1,1.09365,1.70899,801,757,1,1,1,1,G:\risk\final\experiments\results_cpp\mpc_fair_1218\recheck\runs\S5-mixed\1\J
+LC-01,1,237006448,F,1,1.19846,1.10416,1201,1201,1,1,1,1,G:\risk\final\experiments\results_cpp\mpc_fair_1218\recheck\runs\LC-01\1\F
+LC-01,1,237006448,J,1,1.2121,1.14604,1201,1201,1,1,1,1,G:\risk\final\experiments\results_cpp\mpc_fair_1218\recheck\runs\LC-01\1\J

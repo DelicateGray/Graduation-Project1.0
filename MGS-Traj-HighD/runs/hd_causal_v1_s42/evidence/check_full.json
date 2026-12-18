@@ -1,0 +1,61 @@
+{
+  "split_sha256": "18520a725f2110bda80c88d7702aeb0028b5be4a7abf77715de094d6d0ba064f",
+  "norm_sha256": "6076b6634ce5195c980644a06d26dc4965d30e3fc1464bf59239e4c15cd6caeb",
+  "cache_sha256": "62a39ac97d9d4c5691ddf03d126ee7fb577c51c65ad8395e7a3e8ddf724102b4",
+  "source_sha256": "b4585dc4e9cb93e34ec97716270ce8d91274f5e9fcc8bab857eb70ac39b85876",
+  "smoke": false,
+  "feature_version": "hd_center_fd_v1",
+  "environment": {
+    "python": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+    "torch": "2.0.0+cu118",
+    "cuda": "11.8",
+    "device": "cpu",
+    "gpu": null,
+    "visible_devices": null,
+    "cudnn": 8700,
+    "deterministic_cudnn": true,
+    "benchmark": false,
+    "deterministic_algorithms": false,
+    "tf32": false,
+    "amp": false,
+    "argv": [
+      "check_highd.py"
+    ]
+  },
+  "initialized": "random, eval only",
+  "train": 125566,
+  "historical_dynamics": {
+    "low_speed": 5004,
+    "high_dynamic": 7250,
+    "abs_ax_ge_1p5": 964,
+    "abs_ay_ge_0p5": 1624,
+    "abs_vy_ge_0p5": 6090,
+    "upweight_candidates": 12075,
+    "factor": 1.0,
+    "n": 125566,
+    "effective_n": 125566.0,
+    "history_peak_vy_ax_ay": [
+      2.440000057220459,
+      5.25,
+      1.7999999523162842
+    ]
+  },
+  "val": 9165,
+  "val_batches": 72,
+  "val_tail": 77,
+  "RTR_shape": [
+    423,
+    7,
+    2
+  ],
+  "STR_shape": [
+    423,
+    9,
+    2
+  ],
+  "pred_shape": [
+    128,
+    25,
+    2
+  ]
+}

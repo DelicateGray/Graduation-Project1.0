@@ -1,0 +1,40 @@
+{
+  "P2_files_verified": 1800,
+  "ci7_replicated": [
+    6401,
+    6402,
+    6403
+  ],
+  "tire_warning_P2_MGS_project_adaptive": [
+    9,
+    12,
+    10,
+    9
+  ],
+  "max_readback": 1.1368683772161603e-13,
+  "max_p1": 1.1368770508004532e-13,
+  "max_p2": 0,
+  "cases": 30,
+  "totals": {
+    "control_steps": 31230,
+    "refreshes": 15630,
+    "active_packets": 52296,
+    "mgs_refreshes": 13830,
+    "mgs_packets": 46536,
+    "cv_history_packets": 5760,
+    "cv_invalid_packets": 0,
+    "passed_packets": 44229,
+    "lateral_packets": 2079,
+    "steady_packets": 228,
+    "projected_xy_knots": 57675
+  },
+  "files": {
+    "run_adaptive.py": "76bf71a1c0a90792136b6a04c5a10d7d7edc86c256d8619d77b132cb2445155d",
+    "manifest.json": "bcb1f5f3bff2efa5ff15dcf68732397f6334b97f66aaf4a887f27bd267fcfd3a",
+    "batch_check.py": "82137a8f9f7321f2dc896fddbe74d29cccbd3602f4ae929ab9c8c373d77ba94b",
+    "projection.py": "6f9583a7b3401b665621e92719ce0b41a4ab9c0e93eb053ed3af19aa6309e7d7",
+    "policy.py": "c2f8703d3f65fef6b58a1b34d89f3285541af53e01fd40664b648340d1b01da9",
+    "timing.csv": "e527344a084278fee2acdb2002186fdf0459cd9275d8ac86d1cc3d38e876a4e6",
+    "checks.csv": "9f67a85b690628bd4b1f9469d6123cb5c99c10ad37e82f700c7b7961366c6a7e"
+  }
+}

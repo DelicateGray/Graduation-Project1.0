@@ -1,0 +1,134 @@
+{
+  "smoke": {
+    "cache_manifest_sha256": "868054de0d2c31af2b97298dcc37acb41683ecf59df3428aa01830e379d19353",
+    "files_checked": [
+      "sample_index.csv",
+      "pred/norm_stats.json",
+      "pred/val_history.npy",
+      "pred/val_future.npy",
+      "pred/val_loader.pkl",
+      "pred/val_meta.pkl",
+      "rebuild/val_loader.pkl"
+    ],
+    "counts": {
+      "train": 513,
+      "val": 513
+    },
+    "locations": {
+      "train": [
+        2
+      ],
+      "val": [
+        2
+      ]
+    },
+    "recording_count": {
+      "train": 1,
+      "val": 1
+    },
+    "unique_target_count": {
+      "train": 410,
+      "val": 405
+    },
+    "unique_vehicle_count": {
+      "train": 421,
+      "val": 411
+    },
+    "overlaps": {
+      "records": 0,
+      "targets": 0,
+      "vehicles": 0,
+      "window_keys": 0
+    },
+    "val_history_max_abs_error": {
+      "x": 3.0412105843424797e-05,
+      "y": 3.321617896290263e-07,
+      "vx": 5.436699211713858e-06,
+      "vy": 6.239190497581149e-08,
+      "ax": 7.185424522049288e-08,
+      "ay": 3.116133484581951e-08
+    },
+    "val_label_max_abs_error_m": 1.1165182513650507e-05,
+    "val_anchor_zero": true,
+    "val_time_grid_correct": true,
+    "val_rebuild_history_equals_pred_history": true,
+    "test_labels_read": false
+  },
+  "full": {
+    "cache_manifest_sha256": "62a39ac97d9d4c5691ddf03d126ee7fb577c51c65ad8395e7a3e8ddf724102b4",
+    "files_checked": [
+      "sample_index.csv",
+      "pred/norm_stats.json",
+      "pred/val_history.npy",
+      "pred/val_future.npy",
+      "pred/val_loader.pkl",
+      "pred/val_meta.pkl",
+      "rebuild/val_loader.pkl"
+    ],
+    "counts": {
+      "train": 125566,
+      "val": 9165,
+      "test": 9440
+    },
+    "locations": {
+      "train": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "val": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "test": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "recording_count": {
+      "train": 48,
+      "val": 6,
+      "test": 6
+    },
+    "unique_target_count": {
+      "train": 93860,
+      "val": 7436,
+      "test": 7684
+    },
+    "unique_vehicle_count": {
+      "train": 94275,
+      "val": 7496,
+      "test": 7738
+    },
+    "overlaps": {
+      "records": 0,
+      "targets": 0,
+      "vehicles": 0,
+      "window_keys": 0
+    },
+    "val_history_max_abs_error": {
+      "x": 2.3617991246283054e-05,
+      "y": 4.498934913499397e-07,
+      "vx": 4.750274456455372e-06,
+      "vy": 1.455531730698567e-07,
+      "ax": 2.4813493837427814e-07,
+      "ay": 5.3507392294704914e-08
+    },
+    "val_label_max_abs_error_m": 1.4732839190401137e-05,
+    "val_anchor_zero": true,
+    "val_time_grid_correct": true,
+    "val_rebuild_history_equals_pred_history": true,
+    "test_labels_read": false
+  }
+}
