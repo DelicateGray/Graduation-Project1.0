@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[30, 30, 1010, 750]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="WheelL1_SteerPivot_Tesla_Model_3_1" SID="1106">
+    <P Name="Tag">inport/JointActuator</P>
+    <P Name="Position">[60, 42, 85, 58]</P>
+    <P Name="ZOrder">2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="BusOutputAsStruct">on</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="SubSystem" Name="Actuator" SID="1097">
+    <P Name="Tag">VisuJoint</P>
+    <P Name="Ports">[1]</P>
+    <P Name="Position">[300, 42, 325, 58]</P>
+    <P Name="ZOrder">1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">yellow</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Sink Block: VisuJoint</Type>
+      <Display>image(imread(&apos;Joint.png&apos;))</Display>
+      <Description>The VisuJoint block provides a way to adapt the location and orientation of a part of an object.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(223)&apos;)</Help>
+      <MaskParameter Name="UniqueID" Type="edit" Enabled="off">
+        <Prompt>Parent Unique ID</Prompt>
+        <Value>31</Value>
+      </MaskParameter>
+      <MaskParameter Name="Translate_ObjectID3D" Type="edit" Evaluate="off" Enabled="off">
+        <Prompt>Translate Object Name</Prompt>
+        <Value>Tesla_Model_3_1.WheelL1_SteerPivot</Value>
+      </MaskParameter>
+      <MaskParameter Name="Rotate_ObjectID3D" Type="edit" Evaluate="off" Enabled="off">
+        <Prompt>Rotate Object Name</Prompt>
+        <Value>Tesla_Model_3_1.WheelL1_SteerPivot</Value>
+      </MaskParameter>
+      <MaskParameter Name="TimeStep" Type="edit" Enabled="off">
+        <Prompt>Simulation Step</Prompt>
+        <Value>1/1000</Value>
+      </MaskParameter>
+      <MaskParameter Name="DisplayName" Type="edit" Internal="on" Visible="off">
+        <Prompt>Display Name</Prompt>
+        <Value>[]</Value>
+      </MaskParameter>
+    </Mask>
+    <System Ref="system_1097"/>
+  </Block>
+  <Line>
+    <P Name="Tag">L162</P>
+    <P Name="ZOrder">41</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">1106#out:1</P>
+    <P Name="Dst">1097#in:1</P>
+  </Line>
+</System>

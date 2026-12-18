@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[202, 71, 1116, 887]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="TyreInfo_in" SID="472">
+    <P Name="Position">[20, 383, 50, 397]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+  </Block>
+  <Block BlockType="BusSelector" Name="Bus&#xA;Selector3" SID="473">
+    <P Name="Ports">[1, 16]</P>
+    <P Name="Position">[90, 36, 95, 739]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="OutputSignals">TireFL.normal.x,TireFL.normal.y,TireFL.normal.z,TireFL.position.z,TireFR.normal.x,TireFR.normal.y,TireFR.normal.z,TireFR.position.z,TireRL.normal.x,TireRL.normal.y,TireRL.normal.z,TireRL.position.z,TireRR.normal.x,TireRR.normal.y,TireRR.normal.z,TireRR.position.z</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">&lt;x&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">2</P>
+      <P Name="Name">&lt;y&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">3</P>
+      <P Name="Name">&lt;z&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">4</P>
+      <P Name="Name">&lt;z&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">5</P>
+      <P Name="Name">&lt;x&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">6</P>
+      <P Name="Name">&lt;y&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">7</P>
+      <P Name="Name">&lt;z&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">8</P>
+      <P Name="Name">&lt;z&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">9</P>
+      <P Name="Name">&lt;x&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">10</P>
+      <P Name="Name">&lt;y&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">11</P>
+      <P Name="Name">&lt;z&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">12</P>
+      <P Name="Name">&lt;z&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">13</P>
+      <P Name="Name">&lt;x&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">14</P>
+      <P Name="Name">&lt;y&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">15</P>
+      <P Name="Name">&lt;z&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">16</P>
+      <P Name="Name">&lt;z&gt;</P>
+    </Port>
+  </Block>
+  <Block BlockType="SubSystem" Name="Contact To Road Information" SID="474">
+    <P Name="Ports">[16, 1]</P>
+    <P Name="Position">[215, 15, 550, 760]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_474"/>
+  </Block>
+  <Block BlockType="Outport" Name="RoadSlopeAndZ_[FL;FR;RL;RR]" SID="583">
+    <P Name="Position">[625, 383, 655, 397]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="Name">&lt;z&gt;</P>
+    <P Name="ZOrder">1</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:8</P>
+    <P Name="Dst">474#in:8</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;z&gt;</P>
+    <P Name="ZOrder">2</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:7</P>
+    <P Name="Dst">474#in:7</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">474#out:1</P>
+    <P Name="Dst">583#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;z&gt;</P>
+    <P Name="ZOrder">4</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:16</P>
+    <P Name="Dst">474#in:16</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;z&gt;</P>
+    <P Name="ZOrder">5</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:15</P>
+    <P Name="Dst">474#in:15</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;y&gt;</P>
+    <P Name="ZOrder">6</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:14</P>
+    <P Name="Dst">474#in:14</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;x&gt;</P>
+    <P Name="ZOrder">7</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:13</P>
+    <P Name="Dst">474#in:13</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;z&gt;</P>
+    <P Name="ZOrder">8</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:12</P>
+    <P Name="Dst">474#in:12</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;z&gt;</P>
+    <P Name="ZOrder">9</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:11</P>
+    <P Name="Dst">474#in:11</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;y&gt;</P>
+    <P Name="ZOrder">10</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:10</P>
+    <P Name="Dst">474#in:10</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;x&gt;</P>
+    <P Name="ZOrder">11</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:9</P>
+    <P Name="Dst">474#in:9</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;y&gt;</P>
+    <P Name="ZOrder">12</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:6</P>
+    <P Name="Dst">474#in:6</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;x&gt;</P>
+    <P Name="ZOrder">13</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:5</P>
+    <P Name="Dst">474#in:5</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;z&gt;</P>
+    <P Name="ZOrder">14</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:4</P>
+    <P Name="Dst">474#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;z&gt;</P>
+    <P Name="ZOrder">15</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:3</P>
+    <P Name="Dst">474#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;y&gt;</P>
+    <P Name="ZOrder">16</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:2</P>
+    <P Name="Dst">474#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;x&gt;</P>
+    <P Name="ZOrder">17</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">473#out:1</P>
+    <P Name="Dst">474#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">18</P>
+    <P Name="Src">472#out:1</P>
+    <P Name="Dst">473#in:1</P>
+  </Line>
+</System>

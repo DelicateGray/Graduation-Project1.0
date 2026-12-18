@@ -1,0 +1,31 @@
+求解器编译目录：G:\risk\final\experiments\MCTS_risk-based-CBF_exp\tpd73cf4cc_7abd_42c8_ae95_7b868d348c31
+compiling C:\Users\Lenovo\acados\interfaces\acados_matlab_octave\ocp_get_cost.c
+使用 'MinGW64 Compiler (C)' 编译。
+MEX 已成功完成。
+compiling C:\Users\Lenovo\acados\interfaces\acados_matlab_octave\ocp_get.c
+使用 'MinGW64 Compiler (C)' 编译。
+MEX 已成功完成。
+compiling C:\Users\Lenovo\acados\interfaces\acados_matlab_octave\ocp_eval_param_sens.c
+使用 'MinGW64 Compiler (C)' 编译。
+MEX 已成功完成。
+acados MEX interface compiled successfully
+Successfully rendered acados templates!
+compiling acados_mex_create_cbf_mpc_model.c
+使用 'MinGW64 Compiler (C)' 编译。
+MEX 已成功完成。
+compiling acados_mex_free_cbf_mpc_model.c
+使用 'MinGW64 Compiler (C)' 编译。
+MEX 已成功完成。
+compiling acados_mex_solve_cbf_mpc_model.c
+使用 'MinGW64 Compiler (C)' 编译。
+MEX 已成功完成。
+compiling acados_mex_set_cbf_mpc_model.c
+使用 'MinGW64 Compiler (C)' 编译。
+MEX 已成功完成。
+cbf_mpc_model_acados_create() -> success!
+自检：status = [0  0  0  0  0  0], sqp_iter = 1，冷启动 17.31 ms，后五次最大 22.17 ms
+delete template...
+done.
+{错误使用 exp_build_solver (第 149 行)
+冷启动或后五次单步求解超过验收限。
+} 

@@ -1,0 +1,809 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[335, 141, 1674, 1208]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="Steer Angle Front [deg]" SID="797">
+    <P Name="Position">[60, 98, 90, 112]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="SampleTime">TimeStep</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">rotz</P>
+    </Port>
+  </Block>
+  <Block BlockType="Inport" Name="Steer Angle Rear [deg]" SID="798">
+    <P Name="Position">[60, 233, 90, 247]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">2</P>
+    <P Name="SampleTime">TimeStep</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">rotz</P>
+    </Port>
+  </Block>
+  <Block BlockType="Inport" Name="Velocity [m/s]" SID="799">
+    <P Name="Position">[60, 178, 90, 192]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">3</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="Disp FL [m]" SID="800">
+    <P Name="Position">[540, 43, 570, 57]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">4</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="Disp FR [m]" SID="801">
+    <P Name="Position">[540, 113, 570, 127]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">5</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="Disp RL [m]" SID="802">
+    <P Name="Position">[540, 183, 570, 197]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">6</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="Disp RR [m]" SID="803">
+    <P Name="Position">[540, 253, 570, 267]</P>
+    <P Name="ZOrder">-7</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">7</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Constant" Name="Constant4" SID="804">
+    <P Name="Position">[390, 57, 410, 73]</P>
+    <P Name="ZOrder">-8</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Value">0</P>
+    <P Name="SampleTime">Inf</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">rotx</P>
+    </Port>
+  </Block>
+  <Block BlockType="Constant" Name="Constant5" SID="805">
+    <P Name="Position">[390, 132, 410, 148]</P>
+    <P Name="ZOrder">-9</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Value">0</P>
+    <P Name="SampleTime">Inf</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">rotx</P>
+    </Port>
+  </Block>
+  <Block BlockType="Constant" Name="Constant6" SID="806">
+    <P Name="Position">[390, 202, 410, 218]</P>
+    <P Name="ZOrder">-10</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Value">0</P>
+    <P Name="SampleTime">Inf</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">rotx</P>
+    </Port>
+  </Block>
+  <Block BlockType="Constant" Name="Constant7" SID="807">
+    <P Name="Position">[390, 267, 410, 283]</P>
+    <P Name="ZOrder">-11</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Value">0</P>
+    <P Name="SampleTime">Inf</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">rotx</P>
+    </Port>
+  </Block>
+  <Block BlockType="DiscreteIntegrator" Name="Discrete-Time&#xA;Integrator" SID="808">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[300, 169, 335, 201]</P>
+    <P Name="ZOrder">-12</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="SampleTime">TimeStep</P>
+    <P Name="ICPrevOutput">DiscIntNeverNeededParam</P>
+    <P Name="ICPrevScaledInput">DiscIntNeverNeededParam</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">roty</P>
+    </Port>
+  </Block>
+  <Block BlockType="Mux" Name="Mux" SID="809">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[470, 58, 475, 112]</P>
+    <P Name="ZOrder">-13</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">xyz rotation FL [deg]</P>
+    </Port>
+  </Block>
+  <Block BlockType="Mux" Name="Mux1" SID="810">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[470, 130, 475, 180]</P>
+    <P Name="ZOrder">-14</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">xyz rotation FR [deg]</P>
+    </Port>
+  </Block>
+  <Block BlockType="Mux" Name="Mux2" SID="811">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[470, 201, 475, 249]</P>
+    <P Name="ZOrder">-15</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">xyz rotation RL [deg]</P>
+    </Port>
+  </Block>
+  <Block BlockType="Mux" Name="Mux3" SID="812">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[470, 268, 475, 322]</P>
+    <P Name="ZOrder">-16</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">xyz rotation RR [deg]</P>
+    </Port>
+  </Block>
+  <Block BlockType="Mux" Name="Mux5" SID="813">
+    <P Name="Ports">[8, 1]</P>
+    <P Name="Position">[1160, 31, 1165, 314]</P>
+    <P Name="ZOrder">-17</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">[3 4 3 4 3 4 3 4]</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Reference" Name="Radians&#xA;to Degrees" SID="814">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[240, 170, 270, 200]</P>
+    <P Name="ZOrder">-18</P>
+    <P Name="DropShadow">on</P>
+    <P Name="LibraryVersion">8.0</P>
+    <P Name="SourceBlock">simulink_extras/Transformations/Radians
+to Degrees</P>
+    <P Name="SourceType">RadiansToDegrees</P>
+    <P Name="SourceProductBaseCode">SL</P>
+    <InstanceData>
+      <P Name="RTWMemSecFuncInitTerm">Inherit from model</P>
+      <P Name="RTWMemSecFuncExecute">Inherit from model</P>
+      <P Name="RTWMemSecDataConstants">Inherit from model</P>
+      <P Name="RTWMemSecDataInternal">Inherit from model</P>
+      <P Name="RTWMemSecDataParameters">Inherit from model</P>
+      <P Name="ContentPreviewEnabled">off</P>
+    </InstanceData>
+  </Block>
+  <Block BlockType="Saturate" Name="Saturation" SID="815">
+    <P Name="Position">[725, 39, 745, 61]</P>
+    <P Name="ZOrder">-19</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="UpperLimit">[0.2 0.2 0.5]</P>
+    <P Name="LowerLimit">[-0.2 -0.2 -0.5]</P>
+  </Block>
+  <Block BlockType="Saturate" Name="Saturation1" SID="816">
+    <P Name="Position">[725, 144, 745, 166]</P>
+    <P Name="ZOrder">-20</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="UpperLimit">[30 inf 30]</P>
+    <P Name="LowerLimit">[-30 -inf -30]</P>
+  </Block>
+  <Block BlockType="Saturate" Name="Saturation2" SID="817">
+    <P Name="Position">[725, 109, 745, 131]</P>
+    <P Name="ZOrder">-21</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="UpperLimit">[0.2 0.2 0.5]</P>
+    <P Name="LowerLimit">[-0.2 -0.2 -0.5]</P>
+  </Block>
+  <Block BlockType="Saturate" Name="Saturation3" SID="818">
+    <P Name="Position">[725, 214, 745, 236]</P>
+    <P Name="ZOrder">-22</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="UpperLimit">[30 inf 30]</P>
+    <P Name="LowerLimit">[-30 -inf -30]</P>
+  </Block>
+  <Block BlockType="Saturate" Name="Saturation4" SID="819">
+    <P Name="Position">[725, 179, 745, 201]</P>
+    <P Name="ZOrder">-23</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="UpperLimit">[0.2 0.2 0.5]</P>
+    <P Name="LowerLimit">[-0.2 -0.2 -0.5]</P>
+  </Block>
+  <Block BlockType="Saturate" Name="Saturation5" SID="820">
+    <P Name="Position">[725, 284, 745, 306]</P>
+    <P Name="ZOrder">-24</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="UpperLimit">[30 inf 30]</P>
+    <P Name="LowerLimit">[-30 -inf -30]</P>
+  </Block>
+  <Block BlockType="Saturate" Name="Saturation6" SID="821">
+    <P Name="Position">[725, 249, 745, 271]</P>
+    <P Name="ZOrder">-25</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="UpperLimit">[0.2 0.2 0.5]</P>
+    <P Name="LowerLimit">[-0.2 -0.2 -0.5]</P>
+  </Block>
+  <Block BlockType="Saturate" Name="Saturation8" SID="822">
+    <P Name="Position">[725, 74, 745, 96]</P>
+    <P Name="ZOrder">-26</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="UpperLimit">[30 inf 30]</P>
+    <P Name="LowerLimit">[-30 -inf -30]</P>
+  </Block>
+  <Block BlockType="SubSystem" Name="conv_RotWheelFL" SID="823">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[775, 73, 940, 97]</P>
+    <P Name="ZOrder">-27</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_823"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="conv_RotWheelFR" SID="855">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[775, 143, 940, 167]</P>
+    <P Name="ZOrder">-28</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_855"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="conv_RotWheelRL" SID="887">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[775, 213, 940, 237]</P>
+    <P Name="ZOrder">-29</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_887"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="conv_RotWheelRR" SID="919">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[775, 282, 940, 308]</P>
+    <P Name="ZOrder">-30</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_919"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="conv_TransWheelFL" SID="951">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[775, 37, 940, 63]</P>
+    <P Name="ZOrder">-31</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>Translation node configuration</Type>
+      <Display/>
+      <Initialization>x_ini_VRML = 2.678000; 
+y_ini_VRML = 0.793142; 
+z_ini_VRML = 0.336000;</Initialization>
+      <MaskParameter Name="tp" Type="popup" Tunable="off">
+        <Prompt>Type</Prompt>
+        <Value>Front-Left Wheel</Value>
+        <TypeOptions>
+          <Option>Front-Left Wheel</Option>
+          <Option>Front-Right Wheel</Option>
+          <Option>Rear-Left Wheel</Option>
+          <Option>Rear-Right Wheel</Option>
+          <Option>Left Seat</Option>
+          <Option>Right Seat</Option>
+        </TypeOptions>
+      </MaskParameter>
+      <MaskParameter Name="gains" Type="checkbox" Evaluate="off" Tunable="off">
+        <Prompt>Edit scaling factors?</Prompt>
+        <Value>off</Value>
+        <Callback>if strcmp(get_param(gcb, &apos;gains&apos;),&apos;on&apos;)
+    set_param(gcb,&apos;MaskVisibilities&apos;,{&apos;on&apos;,&apos;on&apos;,&apos;on&apos;,&apos;on&apos;,&apos;on&apos;})
+else
+    set_param(gcb,&apos;MaskVisibilities&apos;,{&apos;on&apos;,&apos;on&apos;,&apos;off&apos;,&apos;off&apos;,&apos;off&apos;})
+end</Callback>
+      </MaskParameter>
+      <MaskParameter Name="Gain_xISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in x-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+      <MaskParameter Name="Gain_yISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in y-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+      <MaskParameter Name="Gain_zISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in z-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+    </Mask>
+    <System Ref="system_951"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="conv_TransWheelFR" SID="971">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[775, 107, 940, 133]</P>
+    <P Name="ZOrder">-32</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>Translation node configuration</Type>
+      <Display/>
+      <Initialization>x_ini_VRML = 2.678000; 
+y_ini_VRML = -0.793000; 
+z_ini_VRML = 0.336000;</Initialization>
+      <MaskParameter Name="tp" Type="popup" Tunable="off">
+        <Prompt>Type</Prompt>
+        <Value>Front-Right Wheel</Value>
+        <TypeOptions>
+          <Option>Front-Left Wheel</Option>
+          <Option>Front-Right Wheel</Option>
+          <Option>Rear-Left Wheel</Option>
+          <Option>Rear-Right Wheel</Option>
+          <Option>Left Seat</Option>
+          <Option>Right Seat</Option>
+        </TypeOptions>
+      </MaskParameter>
+      <MaskParameter Name="gains" Type="checkbox" Evaluate="off" Tunable="off">
+        <Prompt>Edit scaling factors?</Prompt>
+        <Value>off</Value>
+        <Callback>if strcmp(get_param(gcb, &apos;gains&apos;),&apos;on&apos;)
+    set_param(gcb,&apos;MaskVisibilities&apos;,{&apos;on&apos;,&apos;on&apos;,&apos;on&apos;,&apos;on&apos;,&apos;on&apos;})
+else
+    set_param(gcb,&apos;MaskVisibilities&apos;,{&apos;on&apos;,&apos;on&apos;,&apos;off&apos;,&apos;off&apos;,&apos;off&apos;})
+end</Callback>
+      </MaskParameter>
+      <MaskParameter Name="Gain_xISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in x-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+      <MaskParameter Name="Gain_yISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in y-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+      <MaskParameter Name="Gain_zISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in z-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+    </Mask>
+    <System Ref="system_971"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="conv_TransWheelRL" SID="991">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[775, 179, 940, 201]</P>
+    <P Name="ZOrder">-33</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>Translation node configuration</Type>
+      <Display/>
+      <Initialization>x_ini_VRML = 0.000000; 
+y_ini_VRML = 0.791000; 
+z_ini_VRML = 0.336000;</Initialization>
+      <MaskParameter Name="tp" Type="popup" Tunable="off">
+        <Prompt>Type</Prompt>
+        <Value>Rear-Left Wheel</Value>
+        <TypeOptions>
+          <Option>Front-Left Wheel</Option>
+          <Option>Front-Right Wheel</Option>
+          <Option>Rear-Left Wheel</Option>
+          <Option>Rear-Right Wheel</Option>
+          <Option>Left Seat</Option>
+          <Option>Right Seat</Option>
+        </TypeOptions>
+      </MaskParameter>
+      <MaskParameter Name="gains" Type="checkbox" Evaluate="off" Tunable="off">
+        <Prompt>Edit scaling factors?</Prompt>
+        <Value>off</Value>
+        <Callback>if strcmp(get_param(gcb, &apos;gains&apos;),&apos;on&apos;)
+    set_param(gcb,&apos;MaskVisibilities&apos;,{&apos;on&apos;,&apos;on&apos;,&apos;on&apos;,&apos;on&apos;,&apos;on&apos;})
+else
+    set_param(gcb,&apos;MaskVisibilities&apos;,{&apos;on&apos;,&apos;on&apos;,&apos;off&apos;,&apos;off&apos;,&apos;off&apos;})
+end</Callback>
+      </MaskParameter>
+      <MaskParameter Name="Gain_xISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in x-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+      <MaskParameter Name="Gain_yISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in y-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+      <MaskParameter Name="Gain_zISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in z-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+    </Mask>
+    <System Ref="system_991"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="conv_TransWheelRR" SID="1011">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[775, 247, 940, 273]</P>
+    <P Name="ZOrder">-34</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>Translation node configuration</Type>
+      <Display/>
+      <Initialization>x_ini_VRML = 0.000000; 
+y_ini_VRML = -0.790950; 
+z_ini_VRML = 0.336000;</Initialization>
+      <MaskParameter Name="tp" Type="popup" Tunable="off">
+        <Prompt>Type</Prompt>
+        <Value>Rear-Right Wheel</Value>
+        <TypeOptions>
+          <Option>Front-Left Wheel</Option>
+          <Option>Front-Right Wheel</Option>
+          <Option>Rear-Left Wheel</Option>
+          <Option>Rear-Right Wheel</Option>
+          <Option>Left Seat</Option>
+          <Option>Right Seat</Option>
+        </TypeOptions>
+      </MaskParameter>
+      <MaskParameter Name="gains" Type="checkbox" Evaluate="off" Tunable="off">
+        <Prompt>Edit scaling factors?</Prompt>
+        <Value>off</Value>
+        <Callback>if strcmp(get_param(gcb, &apos;gains&apos;),&apos;on&apos;)
+    set_param(gcb,&apos;MaskVisibilities&apos;,{&apos;on&apos;,&apos;on&apos;,&apos;on&apos;,&apos;on&apos;,&apos;on&apos;})
+else
+    set_param(gcb,&apos;MaskVisibilities&apos;,{&apos;on&apos;,&apos;on&apos;,&apos;off&apos;,&apos;off&apos;,&apos;off&apos;})
+end</Callback>
+      </MaskParameter>
+      <MaskParameter Name="Gain_xISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in x-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+      <MaskParameter Name="Gain_yISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in y-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+      <MaskParameter Name="Gain_zISO" Type="edit" Tunable="off" Visible="off">
+        <Prompt>Scaling factor in z-direction (ISO-convention)</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+    </Mask>
+    <System Ref="system_1011"/>
+  </Block>
+  <Block BlockType="Gain" Name="omega=V/Rwheel" SID="1031">
+    <P Name="Position">[120, 168, 210, 202]</P>
+    <P Name="ZOrder">-35</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Gain">1/0.29</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">rotational
+speed [rad/s]</P>
+    </Port>
+  </Block>
+  <Block BlockType="Outport" Name="Wheel Poses" SID="1032">
+    <P Name="Position">[1185, 168, 1215, 182]</P>
+    <P Name="ZOrder">-36</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">919#out:1</P>
+    <P Name="Dst">813#in:8</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">2</P>
+    <P Name="Src">887#out:1</P>
+    <P Name="Dst">813#in:6</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">1011#out:1</P>
+    <P Name="Dst">813#in:7</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">991#out:1</P>
+    <P Name="Dst">813#in:5</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">5</P>
+    <P Name="Src">855#out:1</P>
+    <P Name="Dst">813#in:4</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">6</P>
+    <P Name="Src">971#out:1</P>
+    <P Name="Dst">813#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">7</P>
+    <P Name="Src">823#out:1</P>
+    <P Name="Dst">813#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">8</P>
+    <P Name="Src">951#out:1</P>
+    <P Name="Dst">813#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">9</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">815#out:1</P>
+    <P Name="Dst">951#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">10</P>
+    <P Name="Src">822#out:1</P>
+    <P Name="Dst">823#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">11</P>
+    <P Name="Src">817#out:1</P>
+    <P Name="Dst">971#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">12</P>
+    <P Name="Src">816#out:1</P>
+    <P Name="Dst">855#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">13</P>
+    <P Name="Src">819#out:1</P>
+    <P Name="Dst">991#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">14</P>
+    <P Name="Src">818#out:1</P>
+    <P Name="Dst">887#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">15</P>
+    <P Name="Src">821#out:1</P>
+    <P Name="Dst">1011#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">16</P>
+    <P Name="Src">820#out:1</P>
+    <P Name="Dst">919#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">17</P>
+    <P Name="Src">813#out:1</P>
+    <P Name="Dst">1032#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">xyz rotation RL [deg]</P>
+    <P Name="ZOrder">18</P>
+    <P Name="Labels">[0, 0; -1, 0]</P>
+    <P Name="Src">811#out:1</P>
+    <P Name="Dst">818#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">xyz rotation RR [deg]</P>
+    <P Name="ZOrder">19</P>
+    <P Name="Labels">[0, 0; -1, 0]</P>
+    <P Name="Src">812#out:1</P>
+    <P Name="Dst">820#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">xyz rotation FL [deg]</P>
+    <P Name="ZOrder">20</P>
+    <P Name="Labels">[0, 0; -1, 0]</P>
+    <P Name="Src">809#out:1</P>
+    <P Name="Dst">822#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">xyz rotation FR [deg]</P>
+    <P Name="ZOrder">21</P>
+    <P Name="Labels">[0, 0; -1, 0]</P>
+    <P Name="Src">810#out:1</P>
+    <P Name="Dst">816#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">22</P>
+    <P Name="Src">799#out:1</P>
+    <P Name="Dst">1031#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">rotational
+speed [rad/s]</P>
+    <P Name="ZOrder">23</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">1031#out:1</P>
+    <P Name="Dst">814#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">rotz</P>
+    <P Name="ZOrder">24</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">798#out:1</P>
+    <P Name="Points">[270, 0]</P>
+    <Branch>
+      <P Name="ZOrder">25</P>
+      <P Name="Labels">[-1, 0]</P>
+      <P Name="Dst">811#in:3</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">26</P>
+      <P Name="Labels">[-1, 0]</P>
+      <P Name="Points">[0, 75]</P>
+      <P Name="Dst">812#in:3</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Name">rotz</P>
+    <P Name="ZOrder">27</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">797#out:1</P>
+    <P Name="Points">[270, 0]</P>
+    <Branch>
+      <P Name="ZOrder">28</P>
+      <P Name="Labels">[-1, 0]</P>
+      <P Name="Dst">809#in:3</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">29</P>
+      <P Name="Labels">[-1, 0]</P>
+      <P Name="Points">[0, 65]</P>
+      <P Name="Dst">810#in:3</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Name">rotx</P>
+    <P Name="ZOrder">30</P>
+    <P Name="Labels">[0, 0; -1, 0]</P>
+    <P Name="Src">804#out:1</P>
+    <P Name="Dst">809#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">rotx</P>
+    <P Name="ZOrder">31</P>
+    <P Name="Labels">[0, 0; -1, 0]</P>
+    <P Name="Src">805#out:1</P>
+    <P Name="Dst">810#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">rotx</P>
+    <P Name="ZOrder">32</P>
+    <P Name="Labels">[0, 0; -1, 0]</P>
+    <P Name="Src">806#out:1</P>
+    <P Name="Dst">811#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">rotx</P>
+    <P Name="ZOrder">33</P>
+    <P Name="Labels">[0, 0; -1, 0]</P>
+    <P Name="Src">807#out:1</P>
+    <P Name="Dst">812#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">34</P>
+    <P Name="Src">814#out:1</P>
+    <P Name="Dst">808#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">roty</P>
+    <P Name="ZOrder">35</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">808#out:1</P>
+    <P Name="Points">[40, 0]</P>
+    <Branch>
+      <P Name="ZOrder">36</P>
+      <P Name="Labels">[-1, 0]</P>
+      <P Name="Points">[0, 110]</P>
+      <P Name="Dst">812#in:2</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">37</P>
+      <P Name="Points">[0, -30]</P>
+      <Branch>
+        <P Name="ZOrder">38</P>
+        <P Name="Labels">[-1, 0]</P>
+        <P Name="Points">[0, 70]</P>
+        <P Name="Dst">811#in:2</P>
+      </Branch>
+      <Branch>
+        <P Name="ZOrder">39</P>
+        <P Name="Points">[0, 0]</P>
+        <Branch>
+          <P Name="ZOrder">40</P>
+          <P Name="Labels">[-1, 0]</P>
+          <P Name="Dst">810#in:2</P>
+        </Branch>
+        <Branch>
+          <P Name="ZOrder">41</P>
+          <P Name="Labels">[-1, 0]</P>
+          <P Name="Points">[0, -70]</P>
+          <P Name="Dst">809#in:2</P>
+        </Branch>
+      </Branch>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">42</P>
+    <P Name="Src">800#out:1</P>
+    <P Name="Dst">815#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">43</P>
+    <P Name="Src">801#out:1</P>
+    <P Name="Dst">817#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">44</P>
+    <P Name="Src">802#out:1</P>
+    <P Name="Dst">819#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">45</P>
+    <P Name="Src">803#out:1</P>
+    <P Name="Dst">821#in:1</P>
+  </Line>
+</System>

@@ -1,0 +1,108 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "vscode-mingw",
+            "displayName": "Windows MinGW · VS Code",
+            "generator": "MinGW Makefiles",
+            "binaryDir": "${sourceDir}/../out/build/vscode",
+            "environment": {
+                "RP_MINGW_BIN": "C:/ProgramData/MATLAB/SupportPackages/R2020b/3P.instrset/mingw_w64.instrset/bin",
+                "PATH": "$env{RP_MINGW_BIN};$penv{PATH}"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "ACADOS_GEN_DIR": "${sourceDir}/../MCTS_risk-based-CBF_exp/c_generated_code_5obs_footprint",
+                "CMAKE_C_COMPILER": "$env{RP_MINGW_BIN}/gcc.exe",
+                "CMAKE_CXX_COMPILER": "$env{RP_MINGW_BIN}/g++.exe",
+                "CMAKE_MAKE_PROGRAM": "$env{RP_MINGW_BIN}/mingw32-make.exe",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "typical20",
+            "displayName": "20 s 典型工况 · Release",
+            "inherits": "vscode-mingw",
+            "binaryDir": "${sourceDir}/../out/build/typical20_release",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+        },
+        {
+            "name": "ch4-rotated",
+            "displayName": "第四章周车航向风险核 · Release",
+            "inherits": "typical20",
+            "binaryDir": "${sourceDir}/../out/build/ch4_rotated_release",
+            "cacheVariables": {
+                "ACADOS_GEN_DIR": "${sourceDir}/../MCTS_risk-based-CBF_exp/c_generated_code_5obs_footprint_rotated"
+            }
+        },
+        {
+            "name": "ch4-ci-radius",
+            "displayName": "切入车局部半径 · 25 ms × 50",
+            "inherits": "ch4-rotated",
+            "binaryDir": "${sourceDir}/../out/build/ch4_ci_local_radius_release",
+            "cacheVariables": {
+                "ACADOS_GEN_DIR": "${sourceDir}/../MCTS_risk-based-CBF_exp/c_generated_code_5obs_footprint_rotated_local_radius"
+            }
+        },
+        {
+            "name": "ch4-ci-tail",
+            "displayName": "切入收尾保护 · 25 ms × 50",
+            "inherits": "ch4-ci-radius",
+            "binaryDir": "${sourceDir}/../out/build/ch4_ci_tail_release"
+        },
+        {
+            "name": "ch4-preview-25ms",
+            "displayName": "第四章预测屏障 · 25 ms × 50",
+            "inherits": "typical20",
+            "binaryDir": "${sourceDir}/../out/build/ch4_preview_25ms_release",
+            "cacheVariables": {
+                "ACADOS_GEN_DIR": "${sourceDir}/../MCTS_risk-based-CBF_exp/c_generated_code_5obs_footprint_rotated_predictive"
+            }
+        },
+        {
+            "name": "ch4-preview-50ms",
+            "displayName": "第四章预测屏障 · 50 ms × 50",
+            "inherits": "typical20",
+            "binaryDir": "${sourceDir}/../out/build/ch4_preview_50ms_release",
+            "cacheVariables": {
+                "ACADOS_GEN_DIR": "${sourceDir}/../MCTS_risk-based-CBF_exp/c_generated_code_5obs_footprint_rotated_predictive_50ms"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "vscode-mingw", "configurePreset": "vscode-mingw", "jobs": 4 },
+        { "name": "typical20", "configurePreset": "typical20", "targets": ["rp_sim_runner"], "jobs": 4 },
+        { "name": "ch4-rotated", "configurePreset": "ch4-rotated", "jobs": 4 },
+        { "name": "ch4-ci-radius", "configurePreset": "ch4-ci-radius", "jobs": 4 },
+        { "name": "ch4-ci-tail", "configurePreset": "ch4-ci-tail", "targets": ["rp_sim_runner"], "jobs": 4 },
+        { "name": "ch4-preview-25ms", "configurePreset": "ch4-preview-25ms", "jobs": 4 },
+        { "name": "ch4-preview-50ms", "configurePreset": "ch4-preview-50ms", "jobs": 4 }
+    ],
+    "testPresets": [
+        {
+            "name": "vscode-mingw",
+            "configurePreset": "vscode-mingw",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "ch4-rotated",
+            "configurePreset": "ch4-rotated",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "ch4-ci-radius",
+            "configurePreset": "ch4-ci-radius",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "ch4-preview-25ms",
+            "configurePreset": "ch4-preview-25ms",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "ch4-preview-50ms",
+            "configurePreset": "ch4-preview-50ms",
+            "output": { "outputOnFailure": true }
+        }
+    ]
+}

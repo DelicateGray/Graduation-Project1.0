@@ -1,0 +1,92 @@
+Start testing: Nov 27 11:43 �й���׼ʱ��
+----------------------------------------------------------
+1/4 Testing: risk_map
+1/4 Test: risk_map
+Command: "G:/risk/final/experiments/cpp_port/build_cmake/test_risk_map.exe"
+Directory: G:/risk/final/experiments/cpp_port/build_cmake
+"risk_map" start time: Nov 27 11:43 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+== risk map port test ==
+risk_planner C++17 + external acados (cbf_mpc_model, Ts=25ms, N=50)
+[PASS] T2-1 起点幅值 = a_base + q*S^2
+[PASS] T2-2 横向 3.5 m 衰减到 < 5%
+[PASS] T2-3 静止车风险 > 0.5*a_base
+[PASS] T2-3b 静止车解析值 = a_base*exp(-d^2/(2*sigma^2))
+[PASS] EX-1 节点 k=10 处解析值
+[PASS] EX-1b 节点 k=40 处解析值
+[PASS] T2-4 网格构建返回 RP_OK
+[PASS] T2-4b x 轴起点 = ego_x - 10
+[PASS] T2-4c x 轴终点 = ego_x + 120
+[PASS] T2-4d y 轴下界 = -10
+[PASS] T2-4e y 轴上界 = +10
+[PASS] T2-4f 插值 vs 直接求值 < 15%
+[PASS] EX-2 网格外返回 NaN
+[PASS] EX-2b 网格边界上不返回 NaN
+[PASS] EX-3 双车叠加误差
+[PASS] EX-4 normalize_max 后峰值为 1
+[INFO] 风险网格 150x60 x 3 车：5.418 ms/次（MATLAB 版量级为数十 ms）
+[PASS] PERF-1 单次风险网格 < 20 ms
+
+==== 结果：17 PASS / 0 FAIL ====
+<end of output>
+Test time =   1.10 sec
+----------------------------------------------------------
+Test Passed.
+"risk_map" end time: Nov 27 11:43 �й���׼ʱ��
+"risk_map" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/4 Testing: port_parity
+2/4 Test: port_parity
+Command: "G:/risk/final/experiments/cpp_port/build_cmake/test_port_parity.exe"
+Directory: G:/risk/final/experiments/cpp_port/build_cmake
+"port_parity" start time: Nov 27 11:43 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+Build info: risk_planner C++17 + external acados (cbf_mpc_model, Ts=25ms, N=50) (ABI 100)
+Summary: 52 PASS, 0 FAIL
+<end of output>
+Test time =   0.66 sec
+----------------------------------------------------------
+Test Passed.
+"port_parity" end time: Nov 27 11:43 �й���׼ʱ��
+"port_parity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/4 Testing: sim_smoke_bicycle
+3/4 Test: sim_smoke_bicycle
+Command: "G:/risk/final/experiments/cpp_port/build_cmake/rp_sim_runner.exe" "--suite" "smoke" "--plant" "bicycle" "--case" "CH4_CI-7_full_run1" "--out" "G:/risk/final/experiments/cpp_port/build_cmake/smoke_test_out"
+Directory: G:/risk/final/experiments/cpp_port/build_cmake
+"sim_smoke_bicycle" start time: Nov 27 11:43 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+=== rp_sim_runner suite=smoke plant=bicycle matched=1 resumed=0 ===
+[1/1] CH4_CI-7_full_run1             succ=0 col=1 off=0 infeas=0.000 mpc=13.20ms min_gap=0.00m t_end=15.00s wall=8.05s
+=== Summary: 0 success, 1 non-success, 0 errors | CSV: G:/risk/final/experiments/cpp_port/build_cmake/smoke_test_out/metrics_smoke_bicycle.csv ===
+<end of output>
+Test time =   8.10 sec
+----------------------------------------------------------
+Test Passed.
+"sim_smoke_bicycle" end time: Nov 27 11:44 �й���׼ʱ��
+"sim_smoke_bicycle" time elapsed: 00:00:08
+----------------------------------------------------------
+
+4/4 Testing: ch5_python_dll
+4/4 Test: ch5_python_dll
+Command: "D:/anaconda/python.exe" "G:/risk/final/experiments/cpp_port/tests/test_ch5_python_dll.py" "G:/risk/final/experiments/cpp_port/build_cmake/risk_planner.dll"
+Directory: G:/risk/final/experiments/cpp_port/build_cmake
+"ch5_python_dll" start time: Nov 27 11:44 �й���׼ʱ��
+Output:
+----------------------------------------------------------
+Loaded DLL: risk_planner C++17 + external acados (cbf_mpc_model, Ts=25ms, N=50) ABI: 100
+Python DLL test PASSED: final ego=(16.42, 1.32), 40 external-pred + 10 LSTM steps OK
+<end of output>
+Test time =   0.78 sec
+----------------------------------------------------------
+Test Passed.
+"ch5_python_dll" end time: Nov 27 11:44 �й���׼ʱ��
+"ch5_python_dll" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 27 11:44 �й���׼ʱ��

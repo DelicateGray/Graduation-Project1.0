@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[235, 275, 1352, 867]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="POSvector_BODY_[m]" SID="695">
+    <P Name="Position">[775, 31, 805, 49]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="NameLocation">top</P>
+  </Block>
+  <Block BlockType="Inport" Name="angles_BODYwrtGLOB_[rad]" SID="696">
+    <P Name="Position">[65, 198, 95, 212]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="Port">2</P>
+  </Block>
+  <Block BlockType="DotProduct" Name="Dot Product" SID="697">
+    <P Name="Position">[830, 112, 860, 143]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="OutDataTypeStr">Inherit: Inherit via internal rule</P>
+  </Block>
+  <Block BlockType="DotProduct" Name="Dot Product1" SID="698">
+    <P Name="Position">[825, 182, 855, 213]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="OutDataTypeStr">Inherit: Inherit via internal rule</P>
+  </Block>
+  <Block BlockType="DotProduct" Name="Dot Product2" SID="699">
+    <P Name="Position">[825, 252, 855, 283]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="OutDataTypeStr">Inherit: Inherit via internal rule</P>
+  </Block>
+  <Block BlockType="Fcn" Name="Fcn10" SID="700">
+    <P Name="Position">[345, 73, 590, 97]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Expr">cos(u(1))*sin(u(2))*sin(u(3))-sin(u(1))*cos(u(3))</P>
+  </Block>
+  <Block BlockType="Fcn" Name="Fcn11" SID="701">
+    <P Name="Position">[345, 103, 590, 127]</P>
+    <P Name="ZOrder">-7</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Expr">cos(u(1))*sin(u(2))*cos(u(3))+sin(u(1))*sin(u(3))</P>
+  </Block>
+  <Block BlockType="Fcn" Name="Fcn12" SID="702">
+    <P Name="Position">[345, 163, 590, 187]</P>
+    <P Name="ZOrder">-8</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Expr">sin(u(1))*cos(u(2))</P>
+  </Block>
+  <Block BlockType="Fcn" Name="Fcn13" SID="703">
+    <P Name="Position">[345, 193, 590, 217]</P>
+    <P Name="ZOrder">-9</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Expr">sin(u(1))*sin(u(2))*sin(u(3))+cos(u(1))*cos(u(3))</P>
+  </Block>
+  <Block BlockType="Fcn" Name="Fcn14" SID="704">
+    <P Name="Position">[345, 223, 590, 247]</P>
+    <P Name="ZOrder">-10</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Expr">sin(u(1))*sin(u(2))*cos(u(3))-cos(u(1))*sin(u(3))</P>
+  </Block>
+  <Block BlockType="Fcn" Name="Fcn15" SID="705">
+    <P Name="Position">[345, 283, 590, 307]</P>
+    <P Name="ZOrder">-11</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Expr">-sin(u(2))</P>
+  </Block>
+  <Block BlockType="Fcn" Name="Fcn16" SID="706">
+    <P Name="Position">[345, 313, 590, 337]</P>
+    <P Name="ZOrder">-12</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Expr">cos(u(2))*sin(u(3))</P>
+  </Block>
+  <Block BlockType="Fcn" Name="Fcn17" SID="707">
+    <P Name="Position">[345, 343, 590, 367]</P>
+    <P Name="ZOrder">-13</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Expr">cos(u(2))*cos(u(3))</P>
+  </Block>
+  <Block BlockType="Fcn" Name="Fcn9" SID="708">
+    <P Name="Position">[345, 43, 590, 67]</P>
+    <P Name="ZOrder">-14</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Expr">cos(u(1))*cos(u(2))</P>
+  </Block>
+  <Block BlockType="Mux" Name="Mux1" SID="709">
+    <P Name="Ports">[9, 1]</P>
+    <P Name="Position">[620, 25, 625, 385]</P>
+    <P Name="ZOrder">-15</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">9</P>
+    <P Name="DisplayOption">bar</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">RotationMatrix</P>
+    </Port>
+  </Block>
+  <Block BlockType="Mux" Name="Mux3" SID="710">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[895, 91, 900, 309]</P>
+    <P Name="ZOrder">-16</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Selector" Name="Selector" SID="711">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[750, 116, 790, 154]</P>
+    <P Name="ZOrder">-17</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="InputPortWidth">9</P>
+    <P Name="IndexOptions">Index vector (dialog)</P>
+    <P Name="Indices">[1 2 3]</P>
+    <P Name="OutputSizes">1</P>
+  </Block>
+  <Block BlockType="Selector" Name="Selector1" SID="712">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[750, 186, 790, 224]</P>
+    <P Name="ZOrder">-18</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="InputPortWidth">9</P>
+    <P Name="IndexOptions">Index vector (dialog)</P>
+    <P Name="Indices">[4 5 6]</P>
+    <P Name="OutputSizes">1</P>
+  </Block>
+  <Block BlockType="Selector" Name="Selector2" SID="713">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[750, 256, 790, 294]</P>
+    <P Name="ZOrder">-19</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="InputPortWidth">9</P>
+    <P Name="IndexOptions">Index vector (dialog)</P>
+    <P Name="Indices">[7 8 9]</P>
+    <P Name="OutputSizes">1</P>
+  </Block>
+  <Block BlockType="Selector" Name="rot_xyz 2 rot_zyx" SID="714">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[185, 196, 215, 214]</P>
+    <P Name="ZOrder">-20</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="InputPortWidth">3</P>
+    <P Name="IndexOptions">Index vector (dialog)</P>
+    <P Name="Indices">[3 2 1]</P>
+    <P Name="OutputSizes">1</P>
+  </Block>
+  <Block BlockType="Outport" Name="POSvector_GLOBAL_[m]" SID="715">
+    <P Name="Position">[955, 193, 985, 207]</P>
+    <P Name="ZOrder">-21</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">696#out:1</P>
+    <P Name="Dst">714#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">2</P>
+    <P Name="Src">710#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">715#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">714#out:1</P>
+    <P Name="Points">[105, 0]</P>
+    <Branch>
+      <P Name="ZOrder">4</P>
+      <P Name="Points">[0, 0]</P>
+      <Branch>
+        <P Name="ZOrder">5</P>
+        <P Name="Points">[0, 30]</P>
+        <Branch>
+          <P Name="ZOrder">6</P>
+          <P Name="Points">[0, 60]</P>
+          <Branch>
+            <P Name="ZOrder">7</P>
+            <P Name="Points">[0, 30]</P>
+            <Branch>
+              <P Name="ZOrder">8</P>
+              <P Name="Points">[0, 30]</P>
+              <P Name="Dst">707#in:1</P>
+            </Branch>
+            <Branch>
+              <P Name="ZOrder">9</P>
+              <P Name="Dst">706#in:1</P>
+            </Branch>
+          </Branch>
+          <Branch>
+            <P Name="ZOrder">10</P>
+            <P Name="Dst">705#in:1</P>
+          </Branch>
+        </Branch>
+        <Branch>
+          <P Name="ZOrder">11</P>
+          <P Name="Dst">704#in:1</P>
+        </Branch>
+      </Branch>
+      <Branch>
+        <P Name="ZOrder">12</P>
+        <P Name="Dst">703#in:1</P>
+      </Branch>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">13</P>
+      <P Name="Points">[0, -30]</P>
+      <Branch>
+        <P Name="ZOrder">14</P>
+        <P Name="Dst">702#in:1</P>
+      </Branch>
+      <Branch>
+        <P Name="ZOrder">15</P>
+        <P Name="Points">[0, -60]</P>
+        <Branch>
+          <P Name="ZOrder">16</P>
+          <P Name="Dst">701#in:1</P>
+        </Branch>
+        <Branch>
+          <P Name="ZOrder">17</P>
+          <P Name="Points">[0, -30]</P>
+          <Branch>
+            <P Name="ZOrder">18</P>
+            <P Name="Dst">700#in:1</P>
+          </Branch>
+          <Branch>
+            <P Name="ZOrder">19</P>
+            <P Name="Points">[0, -30]</P>
+            <P Name="Dst">708#in:1</P>
+          </Branch>
+        </Branch>
+      </Branch>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">20</P>
+    <P Name="Src">698#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">710#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">21</P>
+    <P Name="Src">699#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">710#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">22</P>
+    <P Name="Src">713#out:1</P>
+    <P Name="Dst">699#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">23</P>
+    <P Name="Src">712#out:1</P>
+    <P Name="Dst">698#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">24</P>
+    <P Name="Src">697#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">710#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">25</P>
+    <P Name="Src">695#out:1</P>
+    <P Name="Points">[0, 0; 0, 80]</P>
+    <Branch>
+      <P Name="ZOrder">26</P>
+      <P Name="Dst">697#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">27</P>
+      <P Name="Points">[0, 70]</P>
+      <Branch>
+        <P Name="ZOrder">28</P>
+        <P Name="Dst">698#in:1</P>
+      </Branch>
+      <Branch>
+        <P Name="ZOrder">29</P>
+        <P Name="Dst">699#in:1</P>
+      </Branch>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">30</P>
+    <P Name="Src">711#out:1</P>
+    <P Name="Dst">697#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">RotationMatrix</P>
+    <P Name="ZOrder">31</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">709#out:1</P>
+    <P Name="Points">[0, 0; 105, 0]</P>
+    <Branch>
+      <P Name="ZOrder">32</P>
+      <P Name="Dst">713#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">33</P>
+      <P Name="Dst">712#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">34</P>
+      <P Name="Dst">711#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">35</P>
+    <P Name="Src">707#out:1</P>
+    <P Name="Points">[10, 0]</P>
+    <P Name="Dst">709#in:9</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">36</P>
+    <P Name="Src">706#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">709#in:8</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">37</P>
+    <P Name="Src">705#out:1</P>
+    <P Name="Points">[10, 0]</P>
+    <P Name="Dst">709#in:7</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">38</P>
+    <P Name="Src">704#out:1</P>
+    <P Name="Points">[10, 0]</P>
+    <P Name="Dst">709#in:6</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">39</P>
+    <P Name="Src">703#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">709#in:5</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">40</P>
+    <P Name="Src">702#out:1</P>
+    <P Name="Points">[10, 0]</P>
+    <P Name="Dst">709#in:4</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">41</P>
+    <P Name="Src">701#out:1</P>
+    <P Name="Points">[10, 0]</P>
+    <P Name="Dst">709#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">42</P>
+    <P Name="Src">700#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">709#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">43</P>
+    <P Name="Src">708#out:1</P>
+    <P Name="Points">[10, 0]</P>
+    <P Name="Dst">709#in:1</P>
+  </Line>
+</System>

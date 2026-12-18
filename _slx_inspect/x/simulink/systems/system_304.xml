@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[172, 52, 1704, 1161]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="SprungMass_Pos_Global[x;y;z][m]" SID="305">
+    <P Name="Position">[160, 83, 190, 97]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+  </Block>
+  <Block BlockType="Inport" Name="SprungMass_Angle_Global[x;y;z][deg]" SID="306">
+    <P Name="Position">[160, 118, 190, 132]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="Port">2</P>
+  </Block>
+  <Block BlockType="Inport" Name="CarSim_Pos_Wheel_[FL;FR;RL;RR][x;y;z][m]" SID="307">
+    <P Name="Position">[160, 208, 190, 222]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="Port">3</P>
+  </Block>
+  <Block BlockType="Inport" Name="CarSim_Angle_Wheel_[FL;FR;RL;RR][x;y;z][deg;rev;deg]" SID="308">
+    <P Name="Position">[160, 478, 190, 492]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="Port">4</P>
+  </Block>
+  <Block BlockType="BusCreator" Name="Bus&#xA;Creator3" SID="309">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[1005, 16, 1010, 669]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">2</P>
+    <P Name="DisplayOption">bar</P>
+    <P Name="InheritFromInputs">on</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">Position</P>
+    </Port>
+  </Block>
+  <Block BlockType="BusCreator" Name="Bus&#xA;Creator6" SID="310">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[1075, 326, 1080, 364]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">1</P>
+    <P Name="DisplayOption">bar</P>
+    <P Name="InheritFromInputs">on</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">Wheel</P>
+    </Port>
+  </Block>
+  <Block BlockType="SubSystem" Name="Convert CarSim to PreScan Wheel Position" SID="311">
+    <P Name="Ports">[6, 1]</P>
+    <P Name="Position">[555, 76, 880, 279]</P>
+    <P Name="ZOrder">-7</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_311"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="Convert CarSim to PreScan Wheel Rotation" SID="433">
+    <P Name="Ports">[5, 1]</P>
+    <P Name="Position">[555, 403, 880, 607]</P>
+    <P Name="ZOrder">-8</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_433"/>
+  </Block>
+  <Block BlockType="Demux" Name="Demux" SID="465">
+    <P Name="Ports">[1, 4]</P>
+    <P Name="Position">[320, 145, 325, 280]</P>
+    <P Name="ZOrder">-9</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Outputs">[3 3 3 3]</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">CarSim_Pos_FL_Wheel[x;y;z][m]</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">2</P>
+      <P Name="Name">CarSim_Pos_FR_Wheel[x;y;z][m]</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">3</P>
+      <P Name="Name">CarSim_Pos_RL_Wheel[x;y;z][m]</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">4</P>
+      <P Name="Name">CarSim_Pos_RR_Wheel[x;y;z][m]</P>
+    </Port>
+  </Block>
+  <Block BlockType="Demux" Name="Demux1" SID="466">
+    <P Name="Ports">[1, 4]</P>
+    <P Name="Position">[315, 403, 320, 567]</P>
+    <P Name="ZOrder">-10</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Outputs">[3 3 3 3]</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">CarSim_Angle_FL_Wheel_CoorSys_V[deg;rev;deg]</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">2</P>
+      <P Name="Name">CarSim_Angle_FR_Wheel_CoorSys_V[deg;rev;deg]</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">3</P>
+      <P Name="Name">CarSim_Angle_RL_Wheel_CoorSys_V[deg;rev;deg]</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">4</P>
+      <P Name="Name">CarSim_Angle_RR_Wheel_CoorSys_V[deg;rev;deg]</P>
+    </Port>
+  </Block>
+  <Block BlockType="Outport" Name="Wheel" SID="467">
+    <P Name="Position">[1155, 338, 1185, 352]</P>
+    <P Name="ZOrder">-11</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">306#out:1</P>
+    <P Name="Points">[90, 0]</P>
+    <Branch>
+      <P Name="ZOrder">2</P>
+      <P Name="Points">[0, 50; -260, 0; 0, 410]</P>
+      <P Name="Dst">433#in:5</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">3</P>
+      <P Name="Dst">311#in:2</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">305#out:1</P>
+    <P Name="Dst">311#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">5</P>
+    <P Name="Src">308#out:1</P>
+    <P Name="Dst">466#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">CarSim_Angle_RR_Wheel_CoorSys_V[deg;rev;deg]</P>
+    <P Name="ZOrder">6</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">466#out:4</P>
+    <P Name="Dst">433#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Name">CarSim_Angle_RL_Wheel_CoorSys_V[deg;rev;deg]</P>
+    <P Name="ZOrder">7</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">466#out:3</P>
+    <P Name="Dst">433#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Name">CarSim_Angle_FR_Wheel_CoorSys_V[deg;rev;deg]</P>
+    <P Name="ZOrder">8</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">466#out:2</P>
+    <P Name="Dst">433#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">CarSim_Angle_FL_Wheel_CoorSys_V[deg;rev;deg]</P>
+    <P Name="ZOrder">9</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">466#out:1</P>
+    <P Name="Dst">433#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">10</P>
+    <P Name="Src">307#out:1</P>
+    <P Name="Dst">465#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">CarSim_Pos_RR_Wheel[x;y;z][m]</P>
+    <P Name="ZOrder">11</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">465#out:4</P>
+    <P Name="Dst">311#in:6</P>
+  </Line>
+  <Line>
+    <P Name="Name">CarSim_Pos_RL_Wheel[x;y;z][m]</P>
+    <P Name="ZOrder">12</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">465#out:3</P>
+    <P Name="Dst">311#in:5</P>
+  </Line>
+  <Line>
+    <P Name="Name">CarSim_Pos_FR_Wheel[x;y;z][m]</P>
+    <P Name="ZOrder">13</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">465#out:2</P>
+    <P Name="Dst">311#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Name">CarSim_Pos_FL_Wheel[x;y;z][m]</P>
+    <P Name="ZOrder">14</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">465#out:1</P>
+    <P Name="Dst">311#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Name">Wheel</P>
+    <P Name="ZOrder">15</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">310#out:1</P>
+    <P Name="Dst">467#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">Position</P>
+    <P Name="ZOrder">16</P>
+    <P Name="Labels">[1, 0]</P>
+    <P Name="Src">309#out:1</P>
+    <P Name="Dst">310#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">17</P>
+    <P Name="Src">433#out:1</P>
+    <P Name="Dst">309#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">18</P>
+    <P Name="Src">311#out:1</P>
+    <P Name="Dst">309#in:1</P>
+  </Line>
+</System>

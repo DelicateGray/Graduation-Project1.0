@@ -1,0 +1,12 @@
+{
+  "name": "CH3_BS-01_MCTS_run2",
+  "suite": "v2ch3",
+  "signature": "172e944c9bfb48a8295201602939126212b4abc46d3d3361f8cee906caee3d9c",
+  "returncode": 0,
+  "verified": true,
+  "reason": "",
+  "samples": 801,
+  "replay_frames": 201,
+  "plant": "carsim",
+  "provenance": "fresh_closed_loop"
+}

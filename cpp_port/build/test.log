@@ -1,0 +1,22 @@
+== risk map port test ==
+risk_planner abi=1.00 compiler=6.3.0 built=Nov 27 2026
+[PASS] T2-1 起点幅值 = a_base + q*S^2
+[PASS] T2-2 横向 3.5 m 衰减到 < 5%
+[PASS] T2-3 静止车风险 > 0.5*a_base
+[PASS] T2-3b 静止车解析值 = a_base*exp(-d^2/(2*sigma^2))
+[PASS] EX-1 节点 k=10 处解析值
+[PASS] EX-1b 节点 k=40 处解析值
+[PASS] T2-4 网格构建返回 RP_OK
+[PASS] T2-4b x 轴起点 = ego_x - 10
+[PASS] T2-4c x 轴终点 = ego_x + 120
+[PASS] T2-4d y 轴下界 = -10
+[PASS] T2-4e y 轴上界 = +10
+[PASS] T2-4f 插值 vs 直接求值 < 15%
+[PASS] EX-2 网格外返回 NaN
+[PASS] EX-2b 网格边界上不返回 NaN
+[PASS] EX-3 双车叠加误差
+[PASS] EX-4 normalize_max 后峰值为 1
+[INFO] 风险网格 150x60 x 3 车：5.651 ms/次（MATLAB 版量级为数十 ms）
+[PASS] PERF-1 单次风险网格 < 20 ms
+
+==== 结果：17 PASS / 0 FAIL ====

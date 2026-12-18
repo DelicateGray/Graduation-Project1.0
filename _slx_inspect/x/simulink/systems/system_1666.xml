@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[62, 52, 1096, 774]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="LoopIndex" SID="1667">
+    <P Name="Position">[255, 98, 285, 112]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+  </Block>
+  <Block BlockType="Inport" Name="Element" SID="1668">
+    <P Name="Position">[255, 63, 285, 77]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="Port">2</P>
+  </Block>
+  <Block BlockType="Assignment" Name="Assignment" SID="1669">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[460, 15, 530, 125]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="IndexOptions">Index vector (port)</P>
+    <P Name="Indices">1</P>
+    <P Name="OutputSizes">1</P>
+  </Block>
+  <Block BlockType="Memory" Name="Previous vector" SID="1670">
+    <P Name="Position">[480, 145, 510, 175]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="BlockMirror">on</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="InitialCondition">zeros(VECTORLENGTH,1)</P>
+    <P Name="InheritSampleTime">on</P>
+  </Block>
+  <Block BlockType="Outport" Name="ArrayofElements" SID="1671">
+    <P Name="Position">[645, 63, 675, 77]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">1669#out:1</P>
+    <P Name="Points">[34, 0]</P>
+    <Branch>
+      <P Name="ZOrder">2</P>
+      <P Name="Points">[0, 90]</P>
+      <P Name="Dst">1670#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">3</P>
+      <P Name="Dst">1671#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">1670#out:1</P>
+    <P Name="Points">[-69, 0; 0, -125]</P>
+    <P Name="Dst">1669#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">5</P>
+    <P Name="Src">1667#out:1</P>
+    <P Name="Dst">1669#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">6</P>
+    <P Name="Src">1668#out:1</P>
+    <P Name="Dst">1669#in:2</P>
+  </Line>
+  <Annotation SID="1673">
+    <P Name="Name">Initial state of Previous vector block
+set to zeros(VECTORLENGTH,1)</P>
+    <P Name="Position">[416, 206, 574, 232]</P>
+    <P Name="InternalMargins">[0, 0, 0, 0]</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">yellow</P>
+    <P Name="ZOrder">-1</P>
+  </Annotation>
+  <Annotation SID="1672">
+    <P Name="Name">Set mask parameter VECTORLENGTH
+ to MAXMESSAGES</P>
+    <P Name="Position">[203, 206, 379, 232]</P>
+    <P Name="InternalMargins">[0, 0, 0, 0]</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">yellow</P>
+    <P Name="ZOrder">-2</P>
+  </Annotation>
+</System>

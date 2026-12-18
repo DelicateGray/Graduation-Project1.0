@@ -1,0 +1,172 @@
+{
+    "version": "2.0.0",
+    "options": { "cwd": "${workspaceFolder}/cpp_port" },
+    "tasks": [
+        {
+            "label": "CMake · 配置",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "vscode-mingw"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake · 构建",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "vscode-mingw"],
+            "dependsOn": "CMake · 配置",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "CMake · 配置 20 s 仿真器",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "typical20"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake · 构建 20 s 仿真器",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "typical20"],
+            "dependsOn": "CMake · 配置 20 s 仿真器",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "CMake · 配置第四章旋转核",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "ch4-rotated"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake · 构建第四章旋转核",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "ch4-rotated", "--target", "rp_sim_runner"],
+            "dependsOn": "CMake · 配置第四章旋转核",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "CMake · 配置第四章 25 ms 控制器",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "ch4-preview-25ms"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake · 构建第四章 25 ms 控制器",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "ch4-preview-25ms", "--target", "rp_sim_runner"],
+            "dependsOn": "CMake · 配置第四章 25 ms 控制器",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "CMake · 配置切入收尾控制器",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "ch4-ci-tail"],
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake · 构建切入收尾控制器",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "ch4-ci-tail"],
+            "dependsOn": "CMake · 配置切入收尾控制器",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "CMake · 构建可视化仿真器",
+            "dependsOn": ["CMake · 构建 20 s 仿真器", "CMake · 构建第四章旋转核", "CMake · 构建第四章 25 ms 控制器", "CMake · 构建切入收尾控制器"],
+            "problemMatcher": []
+        },
+        {
+            "label": "运行 · 可视化仿真",
+            "type": "process",
+            "command": "python",
+            "args": ["${workspaceFolder}/cpp_port/viewer/app.py"],
+            "dependsOn": "CMake · 构建可视化仿真器",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "运行 · Bicycle 单算例",
+            "type": "process",
+            "command": "${workspaceFolder}/out/build/typical20_release/rp_sim_runner.exe",
+            "args": [
+                "--plant", "bicycle", "--typical", "--suite", "v2ch4", "--case", "CH4_CI-7_full_run1",
+                "--out", "${workspaceFolder}/results_cpp/vscode/bicycle/typical20/quick"
+            ],
+            "options": { "env": { "RP_SAFETY_STAGE": "3", "RP_MCTS_TRACE": "1" } },
+            "dependsOn": "CMake · 构建 20 s 仿真器",
+            "problemMatcher": []
+        },
+        {
+            "label": "运行 · CarSim 单算例",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/cpp_port/scripts/run_carsim.ps1",
+                "-ExePath", "${workspaceFolder}/out/build/typical20_release/rp_sim_runner.exe",
+                "-Typical", "-Suite", "v2ch4", "-Case", "CH4_CI-7_full_run1",
+                "-OutDir", "${workspaceFolder}/results_cpp/vscode/carsim/typical20/quick"
+            ],
+            "dependsOn": "CMake · 构建 20 s 仿真器",
+            "problemMatcher": []
+        },
+        {
+            "label": "运行 · CarSim 批量（选择章节并续跑）",
+            "type": "process",
+            "command": "python",
+            "args": ["${workspaceFolder}/cpp_port/scripts/run_vscode_batch.py", "carsim", "${input:suite}"],
+            "dependsOn": "CMake · 构建可视化仿真器",
+            "problemMatcher": []
+        },
+        {
+            "label": "运行 · Bicycle 批量（选择章节并续跑）",
+            "type": "process",
+            "command": "python",
+            "args": ["${workspaceFolder}/cpp_port/scripts/run_vscode_batch.py", "bicycle", "${input:suite}"],
+            "options": { "env": { "RP_SAFETY_STAGE": "3", "RP_MCTS_TRACE": "1" } },
+            "dependsOn": "CMake · 构建可视化仿真器",
+            "problemMatcher": []
+        },
+        {
+            "label": "测试 · C++ 与 Python 全部用例",
+            "type": "process",
+            "command": "ctest",
+            "args": ["--preset", "vscode-mingw"],
+            "dependsOn": "CMake · 构建",
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "测试 · MATLAB 第三、四章离线自检",
+            "type": "process",
+            "command": "G:/MATLAB/R2021b/bin/matlab.exe",
+            "args": [
+                "-wait", "-sd", "${workspaceFolder}/MCTS_risk-based-CBF_exp",
+                "-batch", "acados_env_variables_windows; assert(exp_selftest); exp_selftest_ch4"
+            ],
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "suite",
+            "type": "pickString",
+            "description": "选择批量实验工况集",
+            "options": [
+                { "label": "第三章 · 六个典型工况", "value": "v2ch3" },
+                { "label": "第三章 · 六个典型工况外部对照", "value": "v2base" },
+                { "label": "第四章 · 三个紧急工况", "value": "v2ch4" },
+                { "label": "第四章 · CBF 核验证", "value": "ch4kernel" },
+                { "label": "第五章 · CBF 核 v2 联合与单章对照", "value": "ch5kernel" },
+                { "label": "第五章 · 六个典型工况联合验证", "value": "v2ch5" }
+            ],
+            "default": "v2ch3"
+        }
+    ]
+}

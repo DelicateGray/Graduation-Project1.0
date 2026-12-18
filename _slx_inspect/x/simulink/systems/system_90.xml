@@ -1,0 +1,989 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[30, 30, 1010, 750]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="Steering Angle Front [rad]" SID="195">
+    <P Name="Tag">inport/JointGroup</P>
+    <P Name="Position">[60, 27, 85, 43]</P>
+    <P Name="ZOrder">17</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="BusOutputAsStruct">on</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Inport" Name="Steering Angle Rear [rad]" SID="196">
+    <P Name="Tag">inport/JointGroup</P>
+    <P Name="Position">[60, 72, 85, 88]</P>
+    <P Name="ZOrder">18</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">2</P>
+    <P Name="BusOutputAsStruct">on</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Inport" Name="Rotation [rad]" SID="197">
+    <P Name="Tag">inport/JointGroup</P>
+    <P Name="Position">[60, 117, 85, 133]</P>
+    <P Name="ZOrder">19</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">3</P>
+    <P Name="BusOutputAsStruct">on</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Inport" Name="zDisp FL [m]" SID="198">
+    <P Name="Tag">inport/JointGroup</P>
+    <P Name="Position">[60, 162, 85, 178]</P>
+    <P Name="ZOrder">20</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">4</P>
+    <P Name="BusOutputAsStruct">on</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Inport" Name="zDisp FR [m]" SID="199">
+    <P Name="Tag">inport/JointGroup</P>
+    <P Name="Position">[60, 207, 85, 223]</P>
+    <P Name="ZOrder">21</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">5</P>
+    <P Name="BusOutputAsStruct">on</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Inport" Name="zDisp RL [m]" SID="200">
+    <P Name="Tag">inport/JointGroup</P>
+    <P Name="Position">[60, 252, 85, 268]</P>
+    <P Name="ZOrder">22</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">6</P>
+    <P Name="BusOutputAsStruct">on</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Inport" Name="zDisp RR [m]" SID="201">
+    <P Name="Tag">inport/JointGroup</P>
+    <P Name="Position">[60, 297, 85, 313]</P>
+    <P Name="ZOrder">23</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">7</P>
+    <P Name="BusOutputAsStruct">on</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_1" SID="12854">
+    <P Name="Position">[995, 160, 1005, 170]</P>
+    <P Name="ZOrder">1464</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_10" SID="12863">
+    <P Name="Position">[995, 410, 1005, 420]</P>
+    <P Name="ZOrder">1473</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_11" SID="12864">
+    <P Name="Position">[995, 425, 1005, 435]</P>
+    <P Name="ZOrder">1474</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_12" SID="12865">
+    <P Name="Position">[995, 455, 1005, 465]</P>
+    <P Name="ZOrder">1475</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_13" SID="12866">
+    <P Name="Position">[995, 485, 1005, 495]</P>
+    <P Name="ZOrder">1476</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_14" SID="12867">
+    <P Name="Position">[995, 285, 1005, 295]</P>
+    <P Name="ZOrder">1477</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_15" SID="12868">
+    <P Name="Position">[995, 300, 1005, 310]</P>
+    <P Name="ZOrder">1478</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_16" SID="12869">
+    <P Name="Position">[995, 315, 1005, 325]</P>
+    <P Name="ZOrder">1479</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_17" SID="12870">
+    <P Name="Position">[995, 330, 1005, 340]</P>
+    <P Name="ZOrder">1480</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_18" SID="12871">
+    <P Name="Position">[995, 345, 1005, 355]</P>
+    <P Name="ZOrder">1481</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_19" SID="12872">
+    <P Name="Position">[995, 660, 1005, 670]</P>
+    <P Name="ZOrder">1482</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_2" SID="12855">
+    <P Name="Position">[995, 175, 1005, 185]</P>
+    <P Name="ZOrder">1465</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_20" SID="12873">
+    <P Name="Position">[995, 675, 1005, 685]</P>
+    <P Name="ZOrder">1483</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_21" SID="12874">
+    <P Name="Position">[995, 705, 1005, 715]</P>
+    <P Name="ZOrder">1484</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_22" SID="12875">
+    <P Name="Position">[995, 735, 1005, 745]</P>
+    <P Name="ZOrder">1485</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_23" SID="12876">
+    <P Name="Position">[995, 535, 1005, 545]</P>
+    <P Name="ZOrder">1486</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_24" SID="12877">
+    <P Name="Position">[995, 550, 1005, 560]</P>
+    <P Name="ZOrder">1487</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_25" SID="12878">
+    <P Name="Position">[995, 565, 1005, 575]</P>
+    <P Name="ZOrder">1488</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_26" SID="12879">
+    <P Name="Position">[995, 580, 1005, 590]</P>
+    <P Name="ZOrder">1489</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_27" SID="12880">
+    <P Name="Position">[995, 595, 1005, 605]</P>
+    <P Name="ZOrder">1490</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_28" SID="12881">
+    <P Name="Position">[995, 910, 1005, 920]</P>
+    <P Name="ZOrder">1491</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_29" SID="12882">
+    <P Name="Position">[995, 925, 1005, 935]</P>
+    <P Name="ZOrder">1492</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_3" SID="12856">
+    <P Name="Position">[995, 205, 1005, 215]</P>
+    <P Name="ZOrder">1466</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_30" SID="12883">
+    <P Name="Position">[995, 955, 1005, 965]</P>
+    <P Name="ZOrder">1493</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_31" SID="12884">
+    <P Name="Position">[995, 985, 1005, 995]</P>
+    <P Name="ZOrder">1494</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_32" SID="12885">
+    <P Name="Position">[995, 785, 1005, 795]</P>
+    <P Name="ZOrder">1495</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_33" SID="12886">
+    <P Name="Position">[995, 800, 1005, 810]</P>
+    <P Name="ZOrder">1496</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_34" SID="12887">
+    <P Name="Position">[995, 815, 1005, 825]</P>
+    <P Name="ZOrder">1497</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_35" SID="12888">
+    <P Name="Position">[995, 830, 1005, 840]</P>
+    <P Name="ZOrder">1498</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_36" SID="12889">
+    <P Name="Position">[995, 845, 1005, 855]</P>
+    <P Name="ZOrder">1499</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_4" SID="12857">
+    <P Name="Position">[995, 235, 1005, 245]</P>
+    <P Name="ZOrder">1467</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_5" SID="12858">
+    <P Name="Position">[995, 35, 1005, 45]</P>
+    <P Name="ZOrder">1468</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_6" SID="12859">
+    <P Name="Position">[995, 50, 1005, 60]</P>
+    <P Name="ZOrder">1469</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_7" SID="12860">
+    <P Name="Position">[995, 65, 1005, 75]</P>
+    <P Name="ZOrder">1470</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_8" SID="12861">
+    <P Name="Position">[995, 80, 1005, 90]</P>
+    <P Name="ZOrder">1471</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Ground" Name="Ground_9" SID="12862">
+    <P Name="Position">[995, 95, 1005, 105]</P>
+    <P Name="ZOrder">1472</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="SubSystem" Name="WheelL0_Mux" SID="105">
+    <P Name="Tag">mux/Joint</P>
+    <P Name="Ports">[6, 1]</P>
+    <P Name="Position">[1020, 152, 1125, 253]</P>
+    <P Name="ZOrder">4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Mux Block</Type>
+      <Display/>
+      <Description>This block simulates a generic joint used for generic models. This joint can be enabled/disabled from the GUI.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(254)&apos;)</Help>
+      <MaskParameter Name="DisplayName" Type="edit" Internal="on" Visible="off">
+        <Prompt>Display Name</Prompt>
+        <Value>WheelL0</Value>
+      </MaskParameter>
+      <DialogControl Type="Group" Name="DescGroupVar">
+        <Prompt>%&lt;MaskType&gt;</Prompt>
+        <DialogControl Type="Text" Name="DescTextVar">
+          <Prompt>%&lt;MaskDescription&gt;</Prompt>
+        </DialogControl>
+        <DialogControl Type="Edit" Name="DisplayName">
+          <Prompt>Display Name</Prompt>
+        </DialogControl>
+      </DialogControl>
+    </Mask>
+    <System Ref="system_105"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="WheelL0_SteerPivot_Mux" SID="92">
+    <P Name="Tag">mux/Joint</P>
+    <P Name="Ports">[6, 1]</P>
+    <P Name="Position">[1020, 27, 1125, 128]</P>
+    <P Name="ZOrder">2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Mux Block</Type>
+      <Display/>
+      <Description>This block simulates a generic joint used for generic models. This joint can be enabled/disabled from the GUI.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(254)&apos;)</Help>
+      <MaskParameter Name="DisplayName" Type="edit" Internal="on" Visible="off">
+        <Prompt>Display Name</Prompt>
+        <Value>WheelL0_SteerPivot</Value>
+      </MaskParameter>
+      <DialogControl Type="Group" Name="DescGroupVar">
+        <Prompt>%&lt;MaskType&gt;</Prompt>
+        <DialogControl Type="Text" Name="DescTextVar">
+          <Prompt>%&lt;MaskDescription&gt;</Prompt>
+        </DialogControl>
+        <DialogControl Type="Edit" Name="DisplayName">
+          <Prompt>Display Name</Prompt>
+        </DialogControl>
+      </DialogControl>
+    </Mask>
+    <System Ref="system_92"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="WheelL1_Mux" SID="131">
+    <P Name="Tag">mux/Joint</P>
+    <P Name="Ports">[6, 1]</P>
+    <P Name="Position">[1020, 402, 1125, 503]</P>
+    <P Name="ZOrder">8</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Mux Block</Type>
+      <Display/>
+      <Description>This block simulates a generic joint used for generic models. This joint can be enabled/disabled from the GUI.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(254)&apos;)</Help>
+      <MaskParameter Name="DisplayName" Type="edit" Internal="on" Visible="off">
+        <Prompt>Display Name</Prompt>
+        <Value>WheelL1</Value>
+      </MaskParameter>
+      <DialogControl Type="Group" Name="DescGroupVar">
+        <Prompt>%&lt;MaskType&gt;</Prompt>
+        <DialogControl Type="Text" Name="DescTextVar">
+          <Prompt>%&lt;MaskDescription&gt;</Prompt>
+        </DialogControl>
+        <DialogControl Type="Edit" Name="DisplayName">
+          <Prompt>Display Name</Prompt>
+        </DialogControl>
+      </DialogControl>
+    </Mask>
+    <System Ref="system_131"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="WheelL1_SteerPivot_Mux" SID="118">
+    <P Name="Tag">mux/Joint</P>
+    <P Name="Ports">[6, 1]</P>
+    <P Name="Position">[1020, 277, 1125, 378]</P>
+    <P Name="ZOrder">6</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Mux Block</Type>
+      <Display/>
+      <Description>This block simulates a generic joint used for generic models. This joint can be enabled/disabled from the GUI.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(254)&apos;)</Help>
+      <MaskParameter Name="DisplayName" Type="edit" Internal="on" Visible="off">
+        <Prompt>Display Name</Prompt>
+        <Value>WheelL1_SteerPivot</Value>
+      </MaskParameter>
+      <DialogControl Type="Group" Name="DescGroupVar">
+        <Prompt>%&lt;MaskType&gt;</Prompt>
+        <DialogControl Type="Text" Name="DescTextVar">
+          <Prompt>%&lt;MaskDescription&gt;</Prompt>
+        </DialogControl>
+        <DialogControl Type="Edit" Name="DisplayName">
+          <Prompt>Display Name</Prompt>
+        </DialogControl>
+      </DialogControl>
+    </Mask>
+    <System Ref="system_118"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="WheelR0_Mux" SID="157">
+    <P Name="Tag">mux/Joint</P>
+    <P Name="Ports">[6, 1]</P>
+    <P Name="Position">[1020, 652, 1125, 753]</P>
+    <P Name="ZOrder">12</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Mux Block</Type>
+      <Display/>
+      <Description>This block simulates a generic joint used for generic models. This joint can be enabled/disabled from the GUI.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(254)&apos;)</Help>
+      <MaskParameter Name="DisplayName" Type="edit" Internal="on" Visible="off">
+        <Prompt>Display Name</Prompt>
+        <Value>WheelR0</Value>
+      </MaskParameter>
+      <DialogControl Type="Group" Name="DescGroupVar">
+        <Prompt>%&lt;MaskType&gt;</Prompt>
+        <DialogControl Type="Text" Name="DescTextVar">
+          <Prompt>%&lt;MaskDescription&gt;</Prompt>
+        </DialogControl>
+        <DialogControl Type="Edit" Name="DisplayName">
+          <Prompt>Display Name</Prompt>
+        </DialogControl>
+      </DialogControl>
+    </Mask>
+    <System Ref="system_157"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="WheelR0_SteerPivot_Mux" SID="144">
+    <P Name="Tag">mux/Joint</P>
+    <P Name="Ports">[6, 1]</P>
+    <P Name="Position">[1020, 527, 1125, 628]</P>
+    <P Name="ZOrder">10</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Mux Block</Type>
+      <Display/>
+      <Description>This block simulates a generic joint used for generic models. This joint can be enabled/disabled from the GUI.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(254)&apos;)</Help>
+      <MaskParameter Name="DisplayName" Type="edit" Internal="on" Visible="off">
+        <Prompt>Display Name</Prompt>
+        <Value>WheelR0_SteerPivot</Value>
+      </MaskParameter>
+      <DialogControl Type="Group" Name="DescGroupVar">
+        <Prompt>%&lt;MaskType&gt;</Prompt>
+        <DialogControl Type="Text" Name="DescTextVar">
+          <Prompt>%&lt;MaskDescription&gt;</Prompt>
+        </DialogControl>
+        <DialogControl Type="Edit" Name="DisplayName">
+          <Prompt>Display Name</Prompt>
+        </DialogControl>
+      </DialogControl>
+    </Mask>
+    <System Ref="system_144"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="WheelR1_Mux" SID="183">
+    <P Name="Tag">mux/Joint</P>
+    <P Name="Ports">[6, 1]</P>
+    <P Name="Position">[1020, 902, 1125, 1003]</P>
+    <P Name="ZOrder">16</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Mux Block</Type>
+      <Display/>
+      <Description>This block simulates a generic joint used for generic models. This joint can be enabled/disabled from the GUI.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(254)&apos;)</Help>
+      <MaskParameter Name="DisplayName" Type="edit" Internal="on" Visible="off">
+        <Prompt>Display Name</Prompt>
+        <Value>WheelR1</Value>
+      </MaskParameter>
+      <DialogControl Type="Group" Name="DescGroupVar">
+        <Prompt>%&lt;MaskType&gt;</Prompt>
+        <DialogControl Type="Text" Name="DescTextVar">
+          <Prompt>%&lt;MaskDescription&gt;</Prompt>
+        </DialogControl>
+        <DialogControl Type="Edit" Name="DisplayName">
+          <Prompt>Display Name</Prompt>
+        </DialogControl>
+      </DialogControl>
+    </Mask>
+    <System Ref="system_183"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="WheelR1_SteerPivot_Mux" SID="170">
+    <P Name="Tag">mux/Joint</P>
+    <P Name="Ports">[6, 1]</P>
+    <P Name="Position">[1020, 777, 1125, 878]</P>
+    <P Name="ZOrder">14</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Mux Block</Type>
+      <Display/>
+      <Description>This block simulates a generic joint used for generic models. This joint can be enabled/disabled from the GUI.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(254)&apos;)</Help>
+      <MaskParameter Name="DisplayName" Type="edit" Internal="on" Visible="off">
+        <Prompt>Display Name</Prompt>
+        <Value>WheelR1_SteerPivot</Value>
+      </MaskParameter>
+      <DialogControl Type="Group" Name="DescGroupVar">
+        <Prompt>%&lt;MaskType&gt;</Prompt>
+        <DialogControl Type="Text" Name="DescTextVar">
+          <Prompt>%&lt;MaskDescription&gt;</Prompt>
+        </DialogControl>
+        <DialogControl Type="Edit" Name="DisplayName">
+          <Prompt>Display Name</Prompt>
+        </DialogControl>
+      </DialogControl>
+    </Mask>
+    <System Ref="system_170"/>
+  </Block>
+  <Block BlockType="Outport" Name="WheelL0_SteerPivot_Tesla_Model_3_1" SID="91">
+    <P Name="Tag">outport/JointActuator</P>
+    <P Name="Position">[1195, 67, 1220, 83]</P>
+    <P Name="ZOrder">1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Outport" Name="WheelL0_Tesla_Model_3_1" SID="104">
+    <P Name="Tag">outport/JointActuator</P>
+    <P Name="Position">[1195, 192, 1220, 208]</P>
+    <P Name="ZOrder">3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">2</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Outport" Name="WheelL1_SteerPivot_Tesla_Model_3_1" SID="117">
+    <P Name="Tag">outport/JointActuator</P>
+    <P Name="Position">[1195, 317, 1220, 333]</P>
+    <P Name="ZOrder">5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">3</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Outport" Name="WheelL1_Tesla_Model_3_1" SID="130">
+    <P Name="Tag">outport/JointActuator</P>
+    <P Name="Position">[1195, 442, 1220, 458]</P>
+    <P Name="ZOrder">7</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">4</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Outport" Name="WheelR0_SteerPivot_Tesla_Model_3_1" SID="143">
+    <P Name="Tag">outport/JointActuator</P>
+    <P Name="Position">[1195, 567, 1220, 583]</P>
+    <P Name="ZOrder">9</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">5</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Outport" Name="WheelR0_Tesla_Model_3_1" SID="156">
+    <P Name="Tag">outport/JointActuator</P>
+    <P Name="Position">[1195, 692, 1220, 708]</P>
+    <P Name="ZOrder">11</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">6</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Outport" Name="WheelR1_SteerPivot_Tesla_Model_3_1" SID="169">
+    <P Name="Tag">outport/JointActuator</P>
+    <P Name="Position">[1195, 817, 1220, 833]</P>
+    <P Name="ZOrder">13</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">7</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="Outport" Name="WheelR1_Tesla_Model_3_1" SID="182">
+    <P Name="Tag">outport/JointActuator</P>
+    <P Name="Position">[1195, 942, 1220, 958]</P>
+    <P Name="ZOrder">15</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">8</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Line>
+    <P Name="Tag">L4</P>
+    <P Name="ZOrder">2494</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">92#out:1</P>
+    <P Name="Dst">91#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L6</P>
+    <P Name="ZOrder">2495</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">105#out:1</P>
+    <P Name="Dst">104#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L8</P>
+    <P Name="ZOrder">2496</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">118#out:1</P>
+    <P Name="Dst">117#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L10</P>
+    <P Name="ZOrder">2497</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">131#out:1</P>
+    <P Name="Dst">130#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L12</P>
+    <P Name="ZOrder">2498</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">144#out:1</P>
+    <P Name="Dst">143#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L14</P>
+    <P Name="ZOrder">2499</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">157#out:1</P>
+    <P Name="Dst">156#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L16</P>
+    <P Name="ZOrder">2500</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">170#out:1</P>
+    <P Name="Dst">169#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L18</P>
+    <P Name="ZOrder">2501</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">183#out:1</P>
+    <P Name="Dst">182#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L21</P>
+    <P Name="ZOrder">2503</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">195#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <Branch>
+      <P Name="ZOrder">2502</P>
+      <P Name="Dst">144#in:6</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">2504</P>
+      <P Name="Labels">[0, 0]</P>
+      <P Name="Dst">92#in:6</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Tag">L23</P>
+    <P Name="ZOrder">2506</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">196#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <Branch>
+      <P Name="ZOrder">2505</P>
+      <P Name="Dst">170#in:6</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">2507</P>
+      <P Name="Labels">[0, 0]</P>
+      <P Name="Dst">118#in:6</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Tag">L27</P>
+    <P Name="ZOrder">2509</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">197#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <Branch>
+      <P Name="ZOrder">2508</P>
+      <P Name="Dst">157#in:5</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">2510</P>
+      <P Name="Labels">[0, 0]</P>
+      <P Name="Dst">105#in:5</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">2511</P>
+      <P Name="Labels">[0, 0]</P>
+      <P Name="Dst">183#in:5</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">2512</P>
+      <P Name="Labels">[0, 0]</P>
+      <P Name="Dst">131#in:5</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Tag">L28</P>
+    <P Name="ZOrder">2513</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">198#out:1</P>
+    <P Name="Dst">105#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L29</P>
+    <P Name="ZOrder">2514</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">199#out:1</P>
+    <P Name="Dst">157#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L30</P>
+    <P Name="ZOrder">2515</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">200#out:1</P>
+    <P Name="Dst">131#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Tag">L31</P>
+    <P Name="ZOrder">2516</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">201#out:1</P>
+    <P Name="Dst">183#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l69</P>
+    <P Name="ZOrder">2517</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12854#out:1</P>
+    <P Name="Dst">105#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l70</P>
+    <P Name="ZOrder">2518</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12855#out:1</P>
+    <P Name="Dst">105#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l71</P>
+    <P Name="ZOrder">2519</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12856#out:1</P>
+    <P Name="Dst">105#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l72</P>
+    <P Name="ZOrder">2520</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12857#out:1</P>
+    <P Name="Dst">105#in:6</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l73</P>
+    <P Name="ZOrder">2521</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12858#out:1</P>
+    <P Name="Dst">92#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l74</P>
+    <P Name="ZOrder">2522</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12859#out:1</P>
+    <P Name="Dst">92#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l75</P>
+    <P Name="ZOrder">2523</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12860#out:1</P>
+    <P Name="Dst">92#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l76</P>
+    <P Name="ZOrder">2524</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12861#out:1</P>
+    <P Name="Dst">92#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l77</P>
+    <P Name="ZOrder">2525</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12862#out:1</P>
+    <P Name="Dst">92#in:5</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l78</P>
+    <P Name="ZOrder">2526</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12863#out:1</P>
+    <P Name="Dst">131#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l79</P>
+    <P Name="ZOrder">2527</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12864#out:1</P>
+    <P Name="Dst">131#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l80</P>
+    <P Name="ZOrder">2528</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12865#out:1</P>
+    <P Name="Dst">131#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l81</P>
+    <P Name="ZOrder">2529</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12866#out:1</P>
+    <P Name="Dst">131#in:6</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l82</P>
+    <P Name="ZOrder">2530</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12867#out:1</P>
+    <P Name="Dst">118#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l83</P>
+    <P Name="ZOrder">2531</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12868#out:1</P>
+    <P Name="Dst">118#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l84</P>
+    <P Name="ZOrder">2532</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12869#out:1</P>
+    <P Name="Dst">118#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l85</P>
+    <P Name="ZOrder">2533</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12870#out:1</P>
+    <P Name="Dst">118#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l86</P>
+    <P Name="ZOrder">2534</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12871#out:1</P>
+    <P Name="Dst">118#in:5</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l87</P>
+    <P Name="ZOrder">2535</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12872#out:1</P>
+    <P Name="Dst">157#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l88</P>
+    <P Name="ZOrder">2536</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12873#out:1</P>
+    <P Name="Dst">157#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l89</P>
+    <P Name="ZOrder">2537</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12874#out:1</P>
+    <P Name="Dst">157#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l90</P>
+    <P Name="ZOrder">2538</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12875#out:1</P>
+    <P Name="Dst">157#in:6</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l91</P>
+    <P Name="ZOrder">2539</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12876#out:1</P>
+    <P Name="Dst">144#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l92</P>
+    <P Name="ZOrder">2540</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12877#out:1</P>
+    <P Name="Dst">144#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l93</P>
+    <P Name="ZOrder">2541</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12878#out:1</P>
+    <P Name="Dst">144#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l94</P>
+    <P Name="ZOrder">2542</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12879#out:1</P>
+    <P Name="Dst">144#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l95</P>
+    <P Name="ZOrder">2543</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12880#out:1</P>
+    <P Name="Dst">144#in:5</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l96</P>
+    <P Name="ZOrder">2544</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12881#out:1</P>
+    <P Name="Dst">183#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l97</P>
+    <P Name="ZOrder">2545</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12882#out:1</P>
+    <P Name="Dst">183#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l98</P>
+    <P Name="ZOrder">2546</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12883#out:1</P>
+    <P Name="Dst">183#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l99</P>
+    <P Name="ZOrder">2547</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12884#out:1</P>
+    <P Name="Dst">183#in:6</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l100</P>
+    <P Name="ZOrder">2548</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12885#out:1</P>
+    <P Name="Dst">170#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l101</P>
+    <P Name="ZOrder">2549</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12886#out:1</P>
+    <P Name="Dst">170#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l102</P>
+    <P Name="ZOrder">2550</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12887#out:1</P>
+    <P Name="Dst">170#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l103</P>
+    <P Name="ZOrder">2551</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12888#out:1</P>
+    <P Name="Dst">170#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Tag">l104</P>
+    <P Name="ZOrder">2552</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">12889#out:1</P>
+    <P Name="Dst">170#in:5</P>
+  </Line>
+</System>

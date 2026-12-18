@@ -1,0 +1,695 @@
+#include "long_horizon_planner.hpp"
+
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
+namespace rp_core {
+
+namespace {
+constexpr double kPi = 3.14159265358979323846;
+
+/* Step 1 诊断开关：设置环境变量 RP_MCTS_TRACE=1 时，每次长时域规划向 stderr 打印
+ * 根节点每个动作的 N / mean / max / min 回报。只观测，不参与任何决策。 */
+bool mcts_trace_enabled() {
+    static const bool enabled = (std::getenv("RP_MCTS_TRACE") != nullptr);
+    return enabled;
+}
+
+
+/* 9 语义动作：AK(0), CK(1), DK(2), AL(3), CL(4), DL(5), AR(6), CR(7), DR(8) */
+constexpr int kNumActions = 9;
+constexpr int kLat[kNumActions] = {0, 0, 0, 1, 1, 1, -1, -1, -1};
+constexpr int kLon[kNumActions] = {1, 0, -1, 1, 0, -1, 1, 0, -1};
+
+inline double linear_interp_extrap(const double *xg, const double *yg, int n, double xq) {
+    if (n <= 0) return 0.0;
+    if (n == 1) return yg[0];
+    int i = 0;
+    if (xq <= xg[0]) {
+        i = 0;
+    } else if (xq >= xg[n - 1]) {
+        i = n - 2;
+    } else {
+        auto it = std::upper_bound(xg, xg + n, xq);
+        i = static_cast<int>(it - xg) - 1;
+        i = std::min(std::max(i, 0), n - 2);
+    }
+    const double dx = xg[i + 1] - xg[i];
+    if (std::fabs(dx) < 1e-12) return yg[i];
+    return yg[i] + (xq - xg[i]) / dx * (yg[i + 1] - yg[i]);
+}
+
+void unwrap_angles(double *arr, int n) {
+    for (int i = 1; i < n; ++i) {
+        double d = arr[i] - arr[i - 1];
+        while (d > kPi) { arr[i] -= 2.0 * kPi; d -= 2.0 * kPi; }
+        while (d < -kPi) { arr[i] += 2.0 * kPi; d += 2.0 * kPi; }
+    }
+}
+
+} // namespace
+
+void LongHorizonPlanner::init(const rp_config &cfg, const ReferenceLine *ref) {
+    cfg_ = cfg;
+    ref_ = ref;
+    nv_use_ = 3;
+    n_plan_ = std::min(std::max(cfg.plan.N, 2), RP_MAX_HORIZON);
+    const size_t ngrid = static_cast<size_t>(cfg.prisk.grid.nx) * static_cast<size_t>(cfg.prisk.grid.ny);
+    grid_.assign(ngrid, 0.0);
+    xs_.assign(static_cast<size_t>(cfg.prisk.grid.nx), 0.0);
+    ys_.assign(static_cast<size_t>(cfg.prisk.grid.ny), 0.0);
+    reset();
+}
+
+void LongHorizonPlanner::reset() {
+    has_last_lane_ = false;
+    last_lane_id_ = 0;
+    lane_is_changed_ = 0;
+    lane_change_reach_1s_ = 0;
+    semantic_control_seq_ = -1;
+    std::fill(grid_.begin(), grid_.end(), 0.0);
+    rng_.seed(cfg_.seed == 0 ? 1u : cfg_.seed);
+}
+
+double LongHorizonPlanner::query_risk(const double *grid, const double *xs, const double *ys,
+                                      double qx, double qy) const {
+    const double r = rp_risk_sample_bilinear(grid, cfg_.prisk.grid.ny, cfg_.prisk.grid.nx,
+                                             xs, ys, qx, qy);
+    return std::isfinite(r) ? r : 0.0;
+}
+
+rp_status LongHorizonPlanner::plan(const rp_observation &obs,
+                                   const std::array<double, RP_MAX_PRED * RP_MAX_AGENTS * 2> &p2_xy,
+                                   const std::array<double, RP_MAX_AGENTS * 2> &p2_cur,
+                                   double p2_time,
+                                   rp_plan_output &out,
+                                   double &t_risk_ms_out,
+                                   double &t_plan_ms_out,
+                                   int &nodes_out) {
+    const auto t0 = std::chrono::steady_clock::now();
+    std::memset(&out, 0, sizeof(out));
+    dbg_t_ = obs.t;
+
+    /* 判断各周车激活状态 */
+    std::vector<int> active(nv_use_, 0);
+    for (int i = 0; i < nv_use_; ++i) {
+        if (obs.agents[i].valid) {
+            active[i] = 1;
+            continue;
+        }
+        for (int j = 0; j < n_plan_; ++j) {
+            const double px = p2_xy[static_cast<size_t>(j * nv_use_ * 2 + 2 * i)];
+            const double py = p2_xy[static_cast<size_t>(j * nv_use_ * 2 + 2 * i + 1)];
+            if (px != 0.0 || py != 0.0) {
+                active[i] = 1;
+                break;
+            }
+        }
+    }
+
+    /* 自车 Frenet */
+    double es = 0.0, ed = 0.0;
+    ref_->xy2sd(obs.ego.x, obs.ego.y, es, ed);
+    const double ego_sd_xy[6] = {es, ed, obs.ego.yaw, obs.ego.vx, obs.ego.x, obs.ego.y};
+    int lane_raw = static_cast<int>(std::llround(ed / cfg_.lane_width));
+    lane_raw = std::max(-1, std::min(1, lane_raw));
+    /* R1：车道编号滞回。跨道过程中 |ed - last_lane*LW| 在半个车道宽附近抖动时，
+     * 保持上一周期判定的车道，避免 lane_is_changed 反复置位、冷却期反复重置。 */
+    int lane = lane_raw;
+    if (has_last_lane_) {
+        const double dev = std::fabs(ed - static_cast<double>(last_lane_id_) * cfg_.lane_width);
+        if (lane_raw != last_lane_id_ && dev < 0.7 * cfg_.lane_width) lane = last_lane_id_;
+    }
+
+    /* 换道冷却状态机（对齐 long_horizon_planner.m） */
+    int last_act = -1;
+    if (!has_last_lane_) {
+        last_act = -1;
+        lane_is_changed_ = 0;
+        lane_change_reach_1s_ = 0;
+        has_last_lane_ = true;
+    } else if (last_lane_id_ == lane) {
+        last_act = semantic_control_seq_;
+        if (lane_is_changed_ == 1) {
+            ++lane_change_reach_1s_;
+            if (lane_change_reach_1s_ >= cfg_.mcts.lc_cooldown) {
+                lane_is_changed_ = 0;
+                lane_change_reach_1s_ = 0;
+            }
+        }
+    } else {
+        last_act = 1; /* "CK" */
+        lane_is_changed_ = 1;
+        lane_change_reach_1s_ = 0;
+    }
+    last_lane_id_ = lane;
+
+    /* 重采样预测轨迹至当前时刻的 0..T (61 点) */
+    const double t_off = (std::isfinite(p2_time) && p2_time > -1e20) ? std::max(0.0, obs.t - p2_time) : 0.0;
+    std::vector<double> tg(static_cast<size_t>(n_plan_ + 1));
+    tg[0] = 0.0;
+    for (int j = 0; j < n_plan_; ++j) tg[j + 1] = cfg_.plan.dt * static_cast<double>(j + 1);
+
+    std::vector<double> vx_buf(static_cast<size_t>(n_plan_ + 1));
+    std::vector<double> vy_buf(static_cast<size_t>(n_plan_ + 1));
+    std::vector<rp_polyline> trajs(static_cast<size_t>(nv_use_));
+    std::vector<double> osx(static_cast<size_t>(n_plan_ * nv_use_), 0.0);
+    std::vector<double> osy(static_cast<size_t>(n_plan_ * nv_use_), 0.0);
+
+    for (int i = 0; i < nv_use_; ++i) {
+        trajs[i].n = n_plan_;
+        if (!active[i]) {
+            std::memset(trajs[i].x, 0, sizeof(trajs[i].x));
+            std::memset(trajs[i].y, 0, sizeof(trajs[i].y));
+            continue;
+        }
+        const double cur_x = obs.agents[i].valid ? obs.agents[i].x : 0.0;
+        const double cur_y = obs.agents[i].valid ? obs.agents[i].y : 0.0;
+        vx_buf[0] = (t_off > 0.0) ? p2_cur[2 * i] : cur_x;
+        vy_buf[0] = (t_off > 0.0) ? p2_cur[2 * i + 1] : cur_y;
+        for (int j = 0; j < n_plan_; ++j) {
+            vx_buf[j + 1] = p2_xy[static_cast<size_t>(j * nv_use_ * 2 + 2 * i)];
+            vy_buf[j + 1] = p2_xy[static_cast<size_t>(j * nv_use_ * 2 + 2 * i + 1)];
+        }
+        for (int k = 0; k < n_plan_; ++k) {
+            const double tau = cfg_.plan.dt * static_cast<double>(k);
+            double qx = (k == 0) ? cur_x : linear_interp_extrap(tg.data(), vx_buf.data(), n_plan_ + 1, tau + t_off);
+            double qy = (k == 0) ? cur_y : linear_interp_extrap(tg.data(), vy_buf.data(), n_plan_ + 1, tau + t_off);
+            trajs[i].x[k] = qx;
+            trajs[i].y[k] = qy;
+            osx[static_cast<size_t>(k * nv_use_ + i)] = qx;
+            osy[static_cast<size_t>(k * nv_use_ + i)] = qy;
+        }
+    }
+
+    /* 规划域风险场 */
+    const rp_status rst = rp_risk_build_grid(&cfg_.prisk, trajs.data(), nv_use_,
+                                             obs.ego.x, grid_.data(), xs_.data(), ys_.data());
+    if (rst != RP_OK) return rst;
+    const auto t1 = std::chrono::steady_clock::now();
+    t_risk_ms_out = std::chrono::duration<double, std::milli>(t1 - t0).count();
+
+    nodes_out = 0;
+    if (cfg_.planner_mode == RP_PLANNER_MCTS) {
+        std::vector<double> os(static_cast<size_t>(n_plan_ * nv_use_), 0.0);
+        std::vector<double> od(static_cast<size_t>(n_plan_ * nv_use_), 0.0);
+        for (int i = 0; i < nv_use_; ++i) {
+            if (!active[i]) continue;
+            for (int k = 0; k < n_plan_; ++k) {
+                double s_val = 0.0, d_val = 0.0;
+                ref_->xy2sd(osx[static_cast<size_t>(k * nv_use_ + i)],
+                            osy[static_cast<size_t>(k * nv_use_ + i)],
+                            s_val, d_val);
+                os[static_cast<size_t>(k * nv_use_ + i)] = s_val;
+                od[static_cast<size_t>(k * nv_use_ + i)] = d_val;
+            }
+        }
+        MctsCtx ctx{lane, last_act, lane_is_changed_ == 1};
+        run_mcts(ego_sd_xy, os, od, active, grid_.data(), xs_.data(), ys_.data(), ctx, out, nodes_out);
+        semantic_control_seq_ = (out.n_actions > 0) ? out.actions[0] : -1;
+    } else if (cfg_.planner_mode == RP_PLANNER_DP) {
+        run_dp(ego_sd_xy, grid_.data(), xs_.data(), ys_.data(), out, nodes_out);
+        semantic_control_seq_ = -1;
+    } else {
+        out.n = n_plan_;
+        out.n_actions = 0;
+        for (int k = 0; k < n_plan_; ++k) {
+            const double tau = cfg_.plan.dt * static_cast<double>(k);
+            out.plan[k] = {obs.ego.x + cfg_.v_des * tau, cfg_.ref_lane_y, 0.0, cfg_.v_des};
+        }
+        semantic_control_seq_ = -1;
+    }
+
+    /* 沿计划轨迹累计风险（诊断用） */
+    double risk_sum = 0.0;
+    for (int k = 0; k < out.n; ++k) {
+        risk_sum += query_risk(grid_.data(), xs_.data(), ys_.data(), out.plan[k].x, out.plan[k].y);
+    }
+    out.risk_cost = risk_sum;
+
+    const auto t2 = std::chrono::steady_clock::now();
+    t_plan_ms_out = std::chrono::duration<double, std::milli>(t2 - t1).count();
+    out.plan_time_ms = t_plan_ms_out;
+    return RP_OK;
+}
+
+void LongHorizonPlanner::run_mcts(const double ego_sd_xy[6],
+                                  const std::vector<double> &os,
+                                  const std::vector<double> &od,
+                                  const std::vector<int> &active,
+                                  const double *grid, const double *xs, const double *ys,
+                                  const MctsCtx &ctx,
+                                  rp_plan_output &out, int &nodes_out) {
+    const rp_mcts_params &C = cfg_.mcts;
+    const int H = static_cast<int>(std::llround(cfg_.plan.T / cfg_.plan.stage_T));
+    const int M = std::max(1, cfg_.plan.substeps);
+    const double dt = cfg_.plan.stage_T / static_cast<double>(M);
+    const double LW = cfg_.lane_width;
+    const double lf = cfg_.veh.lf;
+    const double lr = cfg_.veh.lr;
+    const double Lw = lf + lr;
+    const double road_lim = cfg_.road_half_w - cfg_.veh.width * 0.5;
+    const double uct_scale = (std::fabs(C.uct_scale) > 1e-12) ? C.uct_scale : 1.0;
+
+    /* 合法动作集 */
+    bool legal[kNumActions];
+    int legal_idx[kNumActions];
+    int n_legal = 0;
+    for (int a = 0; a < kNumActions; ++a) {
+        bool ok = true;
+        if (ctx.root_lane >= 1 && kLat[a] == 1) ok = false;
+        if (ctx.root_lane <= -1 && kLat[a] == -1) ok = false;
+        if (ctx.lane_locked && kLat[a] != 0) ok = false;
+        legal[a] = ok;
+        if (ok) legal_idx[n_legal++] = a;
+    }
+
+    auto edge = [&](const double x_in[4], int a, int parent_act, int depth,
+                    double x_out[4], bool &term_out) -> double {
+        double x[4] = {x_in[0], x_in[1], x_in[2], x_in[3]};
+        const double d_tgt = static_cast<double>(ctx.root_lane + kLat[a]) * LW;
+        const double v_cmd = std::min(std::max(x[3] + static_cast<double>(kLon[a]) * C.dv_cmd, 0.0), C.v_max);
+        double smp_s[32], smp_d[32];
+        bool col = false, out_b = false;
+        int mlast = M;
+
+        for (int m = 1; m <= M; ++m) {
+            double rx, ry, fr, kp;
+            ref_->sd2xy(x[0], x[1], rx, ry, fr, kp);
+            const double dd = d_tgt - x[1];
+            const double dsp = std::sqrt(std::max(C.preview * C.preview - dd * dd, 1.0));
+            const double alp = std::atan2(dd, dsp) - (x[2] - fr);
+            double dlt = std::atan2(2.0 * Lw * std::sin(alp), C.preview);
+            dlt = std::min(std::max(dlt, -C.delta_max), C.delta_max);
+            const double acc = std::min(std::max(C.kp * (v_cmd - x[3]), C.a_min), C.a_max);
+            const double bet = std::atan(lr / Lw * std::tan(dlt));
+            const double v = std::max(x[3] + acc * dt, 0.0);
+            const double al = x[2] - fr;
+            const double denom = std::max(1.0 - kp * x[1], 1e-3);
+            const double sd = v * std::cos(al + bet) / denom;
+            const double ddt = v * std::sin(al + bet);
+            const double pd = v / lr * std::sin(bet);
+            x[0] += sd * dt;
+            x[1] += ddt * dt;
+            x[2] += pd * dt;
+            x[3] = v;
+
+            smp_s[m - 1] = x[0];
+            smp_d[m - 1] = x[1];
+
+            const int g = (depth - 1) * M + m; /* 0-based index into n_plan_ */
+            if (g < n_plan_) {
+                for (int i = 0; i < nv_use_; ++i) {
+                    if (!active[i]) continue;
+                    const double ds_obs = (x[0] - os[static_cast<size_t>(g * nv_use_ + i)]) / C.col_s;
+                    const double dd_obs = (x[1] - od[static_cast<size_t>(g * nv_use_ + i)]) / C.col_d;
+                    if (ds_obs * ds_obs + dd_obs * dd_obs < 1.0) {
+                        col = true;
+                    }
+                }
+            }
+            if (std::fabs(x[1]) > road_lim) out_b = true;
+            if (col || out_b) {
+                mlast = m;
+                break;
+            }
+        }
+        term_out = col || out_b;
+        std::memcpy(x_out, x, sizeof(double) * 4);
+
+        double Rs = 0.0;
+        if (C.use_risk) {
+            double r_acc = 0.0;
+            if (depth == 1) {
+                double qx, qy, fr, kp;
+                ref_->sd2xy(ego_sd_xy[0], ego_sd_xy[1], qx, qy, fr, kp);
+                r_acc += query_risk(grid, xs, ys, qx, qy);
+            }
+            for (int m = 0; m < mlast; ++m) {
+                double qx, qy, fr, kp;
+                ref_->sd2xy(smp_s[m], smp_d[m], qx, qy, fr, kp);
+                r_acc += query_risk(grid, xs, ys, qx, qy);
+            }
+            Rs = -C.w_risk * r_acc;
+        }
+        const double Rc = term_out ? C.collision : 0.0;
+        const double dv = x[3] - cfg_.v_des;
+        const double Re = -C.w_speed * dv * dv;
+        double Rf = 0.0;
+        if (C.use_comfort && parent_act >= 0 && parent_act != a) {
+            const bool chLat = (kLat[parent_act] != kLat[a]);
+            const bool chLon = (kLon[parent_act] != kLon[a]);
+            if (chLat && chLon) Rf = C.comfort[0];
+            else if (chLon) Rf = C.comfort[1];
+            else if (chLat) Rf = C.comfort[2];
+        }
+        /* R1：参考车道吸引项。d 为参考线横向坐标（直道即世界 y），
+         * d_ref 取车道保持参考横坐标；每 50 ms 采样一次，与 DP 的 w_lat*l^2 同权。 */
+        double Rlane = 0.0;
+        if (C.use_lane) {
+            for (int m = 0; m < mlast; ++m) {
+                const double dd = smp_d[m] - cfg_.ref_lane_y;
+                Rlane -= C.w_lane * dd * dd;
+            }
+        }
+        return Rs + Rc + Re + Rf + Rlane;
+    };
+
+    auto rollout = [&](const double x_start[4], int a_start, int depth_start) -> double {
+        double x[4] = {x_start[0], x_start[1], x_start[2], x_start[3]};
+        int a = a_start;
+        int prv = a_start;
+        double G = 0.0;
+        double disc = 1.0;
+        for (int dd2 = depth_start + 1; dd2 <= H; ++dd2) {
+            if (a < 0 || !legal[a]) {
+                std::uniform_int_distribution<int> uni(0, n_legal - 1);
+                a = legal_idx[uni(rng_)];
+            }
+            double x_next[4];
+            bool term = false;
+            const double R = edge(x, a, prv, dd2, x_next, term);
+            std::memcpy(x, x_next, sizeof(double) * 4);
+            G += disc * R;
+            disc *= C.gamma;
+            if (term) break;
+            prv = a;
+        }
+        return G;
+    };
+
+    /* 节点内存池（下标 0 为根节点） */
+    const int maxN = std::max(2, C.iterations + 2);
+    struct Node {
+        int par = -1;
+        int dep = 0;
+        int act = -1;
+        double st[4]{};
+        double R = 0.0;
+        int N = 0;
+        double V = 0.0;
+        double Gmax = -1e300; /* Step 1 诊断：该节点所有访问中的最大回传值 */
+        double Gmin = 1e300;  /* Step 1 诊断：最小回传值 */
+        int ch[kNumActions]{-1, -1, -1, -1, -1, -1, -1, -1, -1};
+        bool term = false;
+    };
+    std::vector<Node> tree(static_cast<size_t>(maxN));
+    tree[0].dep = 0;
+    tree[0].act = ctx.last_action;
+    std::memcpy(tree[0].st, ego_sd_xy, sizeof(double) * 4);
+    int nn = 1;
+
+    std::vector<int> path;
+    path.reserve(static_cast<size_t>(H + 2));
+
+    for (int it = 0; it < C.iterations; ++it) {
+        int node = 0;
+        path.clear();
+        path.push_back(0);
+
+        while (!tree[node].term && tree[node].dep < H) {
+            int unexp[kNumActions];
+            int n_unexp = 0;
+            for (int k = 0; k < n_legal; ++k) {
+                const int a = legal_idx[k];
+                if (tree[node].ch[a] < 0) unexp[n_unexp++] = a;
+            }
+            if (n_unexp > 0) {
+                std::uniform_int_distribution<int> uni(0, n_unexp - 1);
+                const int a = unexp[uni(rng_)];
+                double st_next[4];
+                bool term = false;
+                const double R = edge(tree[node].st, a, tree[node].act, tree[node].dep + 1, st_next, term);
+                const int child = nn++;
+                tree[child].par = node;
+                tree[child].dep = tree[node].dep + 1;
+                tree[child].act = a;
+                std::memcpy(tree[child].st, st_next, sizeof(double) * 4);
+                tree[child].R = R;
+                tree[child].term = term;
+                tree[node].ch[a] = child;
+                node = child;
+                path.push_back(child);
+                break;
+            }
+            double best_ucb = -1e300;
+            int best_kid = -1;
+            const double logN = std::log(static_cast<double>(std::max(tree[node].N, 1)));
+            for (int k = 0; k < n_legal; ++k) {
+                const int kid = tree[node].ch[legal_idx[k]];
+                const double ucb = tree[kid].V / uct_scale +
+                                   C.c_uct * std::sqrt(logN / static_cast<double>(std::max(tree[kid].N, 1)));
+                if (ucb > best_ucb) {
+                    best_ucb = ucb;
+                    best_kid = kid;
+                }
+            }
+            node = best_kid;
+            path.push_back(node);
+        }
+
+        double G = 0.0;
+        if (!tree[node].term && tree[node].dep < H) {
+            G = rollout(tree[node].st, tree[node].act, tree[node].dep);
+        }
+        for (int p = static_cast<int>(path.size()) - 1; p >= 1; --p) {
+            const int c = path[p];
+            G = tree[c].R + C.gamma * G;
+            tree[c].N += 1;
+            tree[c].V += (G - tree[c].V) / static_cast<double>(tree[c].N);
+            if (G > tree[c].Gmax) tree[c].Gmax = G;
+            if (G < tree[c].Gmin) tree[c].Gmin = G;
+        }
+        tree[0].N += 1;
+    }
+
+    /* Step 1 诊断：打印根节点每个合法动作的访问次数与回报分布（只读）。 */
+    if (mcts_trace_enabled()) {
+        std::fprintf(stderr,
+                     "[MCTS] t=%.3f lane=%d last=%d H=%d legal=%d\n",
+                     dbg_t_, ctx.root_lane, ctx.last_action, H, n_legal);
+        for (int k = 0; k < n_legal; ++k) {
+            const int a = legal_idx[k];
+            const int kid = tree[0].ch[a];
+            if (kid < 0) {
+                std::fprintf(stderr, "  a=%d N=0\n", a);
+                continue;
+            }
+            std::fprintf(stderr, "  a=%d N=%d mean=%.3f max=%.3f min=%.3f\n",
+                         a, tree[kid].N, tree[kid].V, tree[kid].Gmax, tree[kid].Gmin);
+        }
+    }
+
+    /* 策略选择与粗轨迹提取 */
+    std::vector<double> cp_x(static_cast<size_t>(H + 1));
+    std::vector<double> cp_y(static_cast<size_t>(H + 1));
+    std::vector<double> cp_yaw(static_cast<size_t>(H + 1));
+    std::vector<double> cp_v(static_cast<size_t>(H + 1));
+    cp_x[0] = ego_sd_xy[4];
+    cp_y[0] = ego_sd_xy[5];
+    cp_yaw[0] = ego_sd_xy[2];
+    cp_v[0] = ego_sd_xy[3];
+
+    int node = 0;
+    double st[4] = {ego_sd_xy[0], ego_sd_xy[1], ego_sd_xy[2], ego_sd_xy[3]};
+    int prev = ctx.last_action;
+    out.n_actions = std::min(H, RP_MAX_ACTIONS);
+
+    for (int dpt = 1; dpt <= H; ++dpt) {
+        int kids[kNumActions];
+        int n_kids = 0;
+        if (node >= 0) {
+            for (int k = 0; k < n_legal; ++k) {
+                const int kid = tree[node].ch[legal_idx[k]];
+                if (kid >= 0 && tree[kid].N > 0) kids[n_kids++] = kid;
+            }
+        }
+        int chosen_a = legal_idx[0];
+        if (n_kids == 0) {
+            double best = -1e300;
+            double best_s[4]{};
+            for (int k = 0; k < n_legal; ++k) {
+                const int a = legal_idx[k];
+                double s2[4];
+                bool dummy = false;
+                const double R = edge(st, a, prev, dpt, s2, dummy);
+                if (R > best) {
+                    best = R;
+                    chosen_a = a;
+                    std::memcpy(best_s, s2, sizeof(double) * 4);
+                }
+            }
+            std::memcpy(st, best_s, sizeof(double) * 4);
+            node = -1;
+        } else {
+            double vmax = -1e300;
+            for (int k = 0; k < n_kids; ++k) vmax = std::max(vmax, tree[kids[k]].V);
+            int best_kid = kids[0];
+            int best_n = -1;
+            for (int k = 0; k < n_kids; ++k) {
+                const int kid = kids[k];
+                if (tree[kid].V >= vmax - 1e-9 && tree[kid].N > best_n) {
+                    best_n = tree[kid].N;
+                    best_kid = kid;
+                }
+            }
+            node = best_kid;
+            chosen_a = tree[node].act;
+            std::memcpy(st, tree[node].st, sizeof(double) * 4);
+        }
+        if (dpt - 1 < out.n_actions) out.actions[dpt - 1] = chosen_a;
+        prev = chosen_a;
+
+        double xw, yw, fr, kp;
+        ref_->sd2xy(st[0], st[1], xw, yw, fr, kp);
+        cp_x[dpt] = xw;
+        cp_y[dpt] = yw;
+        cp_yaw[dpt] = st[2];
+        cp_v[dpt] = st[3];
+    }
+
+    unwrap_angles(cp_yaw.data(), H + 1);
+    out.n = n_plan_;
+
+    if (C.shaping == 0 && H == 6) {
+        /* 7 控制点贝塞尔参考整形（n = 6） */
+        static constexpr double kBinom6[7] = {1.0, 6.0, 15.0, 20.0, 15.0, 6.0, 1.0};
+        for (int k = 0; k < n_plan_; ++k) {
+            const double tq = cfg_.plan.dt * static_cast<double>(k);
+            const double rho = tq / cfg_.plan.T;
+            const double om = 1.0 - rho;
+            double x = 0.0, y = 0.0, yaw = 0.0, v = 0.0;
+            for (int ib = 0; ib <= 6; ++ib) {
+                const double w = kBinom6[ib] * std::pow(om, 6 - ib) * std::pow(rho, ib);
+                x += w * cp_x[ib];
+                y += w * cp_y[ib];
+                yaw += w * cp_yaw[ib];
+                v += w * cp_v[ib];
+            }
+            out.plan[k] = {x, y, yaw, v};
+        }
+    } else {
+        std::vector<double> tc(static_cast<size_t>(H + 1));
+        for (int i = 0; i <= H; ++i) tc[i] = static_cast<double>(i) * cfg_.plan.stage_T;
+        for (int k = 0; k < n_plan_; ++k) {
+            const double tq = cfg_.plan.dt * static_cast<double>(k);
+            out.plan[k] = {
+                linear_interp_extrap(tc.data(), cp_x.data(), H + 1, tq),
+                linear_interp_extrap(tc.data(), cp_y.data(), H + 1, tq),
+                linear_interp_extrap(tc.data(), cp_yaw.data(), H + 1, tq),
+                linear_interp_extrap(tc.data(), cp_v.data(), H + 1, tq)
+            };
+        }
+    }
+    nodes_out = nn;
+
+    if (mcts_trace_enabled()) {
+        std::fprintf(stderr, "[MCTS] t=%.3f chosen=%d y_end=%.3f nodes=%d\n", dbg_t_,
+                     out.n_actions > 0 ? out.actions[0] : -1, out.plan[out.n - 1].y, nn);
+    }
+}
+
+void LongHorizonPlanner::run_dp(const double ego_sd_xy[6],
+                                const double *grid, const double *xs, const double *ys,
+                                rp_plan_output &out, int &nodes_out) const {
+    const rp_dp_params &D = cfg_.dp;
+    const int N = n_plan_;
+    constexpr int NL = 3;
+
+    std::vector<double> s_nodes(static_cast<size_t>(N));
+    std::vector<double> risk(static_cast<size_t>(N * NL), 0.0);
+    for (int k = 0; k < N; ++k) {
+        const double tq = cfg_.plan.dt * static_cast<double>(k);
+        s_nodes[k] = ego_sd_xy[0] + cfg_.v_des * tq;
+        for (int j = 0; j < NL; ++j) {
+            double qx, qy, fr, kp;
+            ref_->sd2xy(s_nodes[k], D.l_set[j], qx, qy, fr, kp);
+            risk[static_cast<size_t>(k * NL + j)] = query_risk(grid, xs, ys, qx, qy);
+        }
+    }
+
+    std::vector<double> cost(static_cast<size_t>(N * NL), 1e300);
+    std::vector<int> parent(static_cast<size_t>(N * NL), 0);
+    int j0 = 0;
+    double best_d = 1e300;
+    for (int j = 0; j < NL; ++j) {
+        const double d = std::fabs(D.l_set[j] - ego_sd_xy[1]);
+        if (d < best_d) { best_d = d; j0 = j; }
+    }
+    cost[j0] = 0.0;
+
+    for (int k = 1; k < N; ++k) {
+        for (int j = 0; j < NL; ++j) {
+            const double Jn = D.w_lat * D.l_set[j] * D.l_set[j] +
+                              D.w_risk * risk[static_cast<size_t>(k * NL + j)];
+            for (int jp = 0; jp < NL; ++jp) {
+                if (std::fabs(D.l_set[j] - D.l_set[jp]) > D.max_step) continue;
+                const double Jt = cost[static_cast<size_t>((k - 1) * NL + jp)] +
+                                  Jn + (j != jp ? D.w_change : 0.0);
+                if (Jt < cost[static_cast<size_t>(k * NL + j)]) {
+                    cost[static_cast<size_t>(k * NL + j)] = Jt;
+                    parent[static_cast<size_t>(k * NL + j)] = jp;
+                }
+            }
+        }
+    }
+
+    std::vector<int> seq(static_cast<size_t>(N), 0);
+    double cmin = 1e300;
+    for (int j = 0; j < NL; ++j) {
+        if (cost[static_cast<size_t>((N - 1) * NL + j)] < cmin) {
+            cmin = cost[static_cast<size_t>((N - 1) * NL + j)];
+            seq[N - 1] = j;
+        }
+    }
+    for (int k = N - 1; k >= 1; --k) {
+        seq[k - 1] = parent[static_cast<size_t>(k * NL + seq[k])];
+    }
+
+    const int kt = std::min(N - 1, static_cast<int>(std::llround(D.trigger_time / cfg_.plan.dt)));
+    const double target = D.l_set[seq[kt]];
+    const double dl = target - ego_sd_xy[1];
+
+    std::vector<double> X(static_cast<size_t>(N)), Y(static_cast<size_t>(N));
+    for (int k = 0; k < N; ++k) {
+        const double tq = cfg_.plan.dt * static_cast<double>(k);
+        double l_s = ego_sd_xy[1];
+        if (std::fabs(dl) >= 0.3) {
+            const double r = std::min(tq / D.Lc_time, 1.0);
+            l_s = ego_sd_xy[1] + dl * (10.0 * r * r * r - 15.0 * r * r * r * r + 6.0 * r * r * r * r * r);
+        }
+        double fr, kp;
+        ref_->sd2xy(s_nodes[k], l_s, X[k], Y[k], fr, kp);
+    }
+    X[0] = ego_sd_xy[4];
+    Y[0] = ego_sd_xy[5];
+
+    std::vector<double> yaw(static_cast<size_t>(N), 0.0);
+    for (int k = 0; k < N; ++k) {
+        double dx = 0.0, dy = 0.0;
+        if (k == 0) { dx = X[1] - X[0]; dy = Y[1] - Y[0]; }
+        else if (k == N - 1) { dx = X[N - 1] - X[N - 2]; dy = Y[N - 1] - Y[N - 2]; }
+        else { dx = 0.5 * (X[k + 1] - X[k - 1]); dy = 0.5 * (Y[k + 1] - Y[k - 1]); }
+        yaw[k] = std::atan2(dy, dx);
+    }
+    unwrap_angles(yaw.data(), N);
+
+    /* movmean(yaw, 5) */
+    out.n = N;
+    out.n_actions = 0;
+    for (int k = 0; k < N; ++k) {
+        const int i0 = std::max(0, k - 2);
+        const int i1 = std::min(N - 1, k + 2);
+        double ym = 0.0;
+        for (int i = i0; i <= i1; ++i) ym += yaw[i];
+        ym /= static_cast<double>(i1 - i0 + 1);
+        out.plan[k] = {X[k], Y[k], ym, cfg_.v_des};
+    }
+    nodes_out = N * NL;
+}
+
+} // namespace rp_core

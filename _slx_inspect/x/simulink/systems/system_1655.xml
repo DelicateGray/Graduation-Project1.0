@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[548, 54, 1079, 413]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="BeamID" SID="1656">
+    <P Name="Position">[25, 53, 55, 67]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+  </Block>
+  <Block BlockType="Inport" Name="Heading" SID="1657">
+    <P Name="Position">[25, 83, 55, 97]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="Port">2</P>
+  </Block>
+  <Block BlockType="Constant" Name="Constant" SID="1658">
+    <P Name="Position">[70, 35, 90, 55]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Value">0</P>
+  </Block>
+  <Block BlockType="Product" Name="Product1" SID="1659">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[170, 35, 180, 110]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="RndMeth">Zero</P>
+  </Block>
+  <Block BlockType="RelationalOperator" Name="Relational&#xA;Operator" SID="1660">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[105, 38, 120, 67]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Operator">~=</P>
+    <P Name="InputSameDT">off</P>
+    <P Name="OutDataTypeStr">boolean</P>
+  </Block>
+  <Block BlockType="Outport" Name="On/Off" SID="1661">
+    <P Name="Position">[205, 68, 235, 82]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">1657#out:1</P>
+    <P Name="Dst">1659#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">2</P>
+    <P Name="Src">1659#out:1</P>
+    <P Name="Dst">1661#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">1656#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">1660#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">1660#out:1</P>
+    <P Name="Dst">1659#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">5</P>
+    <P Name="Src">1658#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">1660#in:1</P>
+  </Line>
+</System>

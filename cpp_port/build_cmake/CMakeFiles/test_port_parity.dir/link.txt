@@ -1,0 +1,3 @@
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\test_port_parity.dir/objects.a
+C:\ProgramData\MATLAB\SupportPackages\R2020b\3P.instrset\mingw_w64.instrset\bin\ar.exe qc CMakeFiles\test_port_parity.dir/objects.a @CMakeFiles\test_port_parity.dir\objects1.rsp
+C:\ProgramData\MATLAB\SupportPackages\R2020b\3P.instrset\mingw_w64.instrset\bin\g++.exe -O3 -DNDEBUG -static -static-libgcc -static-libstdc++ -Wl,--whole-archive CMakeFiles\test_port_parity.dir/objects.a -Wl,--no-whole-archive -o test_port_parity.exe -Wl,--out-implib,libtest_port_parity.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\test_port_parity.dir\linkLibs.rsp

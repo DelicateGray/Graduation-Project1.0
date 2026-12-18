@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[84, 163, 861, 534]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="Angle [deg]" SID="2013">
+    <P Name="Position">[40, 93, 70, 107]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+  </Block>
+  <Block BlockType="Constant" Name="Constant" SID="2014">
+    <P Name="Position">[75, 35, 105, 65]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Value">90</P>
+  </Block>
+  <Block BlockType="Constant" Name="Constant1" SID="2015">
+    <P Name="Position">[510, 35, 540, 65]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Value">360</P>
+  </Block>
+  <Block BlockType="Gain" Name="Gain" SID="2016">
+    <P Name="Position">[205, 85, 280, 115]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Gain">1/360</P>
+  </Block>
+  <Block BlockType="Gain" Name="Gain1" SID="2017">
+    <P Name="Position">[350, 86, 400, 114]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Gain">360</P>
+  </Block>
+  <Block BlockType="Gain" Name="Gain2" SID="2018">
+    <P Name="Position">[475, 86, 505, 114]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Gain">-1</P>
+  </Block>
+  <Block BlockType="Rounding" Name="Rounding&#xA;Function" SID="2019">
+    <P Name="Position">[300, 85, 330, 115]</P>
+    <P Name="ZOrder">-7</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+  </Block>
+  <Block BlockType="Sum" Name="Sum" SID="2020">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[420, 90, 440, 110]</P>
+    <P Name="ZOrder">-8</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">|-+</P>
+  </Block>
+  <Block BlockType="Sum" Name="Sum1" SID="2021">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[115, 90, 135, 110]</P>
+    <P Name="ZOrder">-9</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">-+|</P>
+  </Block>
+  <Block BlockType="Sum" Name="Sum2" SID="2022">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[550, 90, 570, 110]</P>
+    <P Name="ZOrder">-10</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">++|</P>
+  </Block>
+  <Block BlockType="Outport" Name="heading [deg]" SID="2023">
+    <P Name="Position">[620, 93, 650, 107]</P>
+    <P Name="ZOrder">-11</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">2016#out:1</P>
+    <P Name="Dst">2019#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">2</P>
+    <P Name="Src">2019#out:1</P>
+    <P Name="Dst">2017#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">2017#out:1</P>
+    <P Name="Dst">2020#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">2013#out:1</P>
+    <P Name="Dst">2021#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">5</P>
+    <P Name="Src">2020#out:1</P>
+    <P Name="Dst">2018#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">6</P>
+    <P Name="Src">2021#out:1</P>
+    <P Name="Points">[20, 0]</P>
+    <Branch>
+      <P Name="ZOrder">7</P>
+      <P Name="Dst">2016#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">8</P>
+      <P Name="Points">[0, 65; 270, 0]</P>
+      <P Name="Dst">2020#in:2</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">9</P>
+    <P Name="Src">2014#out:1</P>
+    <P Name="Points">[15, 0]</P>
+    <P Name="Dst">2021#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">10</P>
+    <P Name="Src">2018#out:1</P>
+    <P Name="Dst">2022#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">11</P>
+    <P Name="Src">2015#out:1</P>
+    <P Name="Points">[15, 0]</P>
+    <P Name="Dst">2022#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">12</P>
+    <P Name="Src">2022#out:1</P>
+    <P Name="Dst">2023#in:1</P>
+  </Line>
+</System>

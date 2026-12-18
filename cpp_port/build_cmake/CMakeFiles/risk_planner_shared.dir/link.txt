@@ -1,0 +1,3 @@
+"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\risk_planner_shared.dir/objects.a
+C:\ProgramData\MATLAB\SupportPackages\R2020b\3P.instrset\mingw_w64.instrset\bin\ar.exe qc CMakeFiles\risk_planner_shared.dir/objects.a @CMakeFiles\risk_planner_shared.dir\objects1.rsp
+C:\ProgramData\MATLAB\SupportPackages\R2020b\3P.instrset\mingw_w64.instrset\bin\g++.exe -O3 -DNDEBUG -static -static-libgcc -static-libstdc++ -shared -o risk_planner.dll -Wl,--out-implib,librisk_planner.dll.a -Wl,--major-image-version,0,--minor-image-version,0 -Wl,--whole-archive CMakeFiles\risk_planner_shared.dir/objects.a -Wl,--no-whole-archive @CMakeFiles\risk_planner_shared.dir\linkLibs.rsp

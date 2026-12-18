@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[-11, 0, 3851, 1822]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="ZoomFactor">150</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="SELF" SID="2004">
+    <P Name="Position">[45, 248, 75, 262]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_SELFSENSORDATA</P>
+  </Block>
+  <Block BlockType="BusSelector" Name="Bus&#xA;Selector" SID="2005">
+    <P Name="Ports">[1, 12]</P>
+    <P Name="Position">[180, 101, 185, 414]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ShowName">off</P>
+    <P Name="OutputSignals">PositionX,PositionY,PositionZ,OrientationRoll,OrientationPitch,OrientationYaw,Velocity,Yaw_rate,Lat,Long,Alt,TimeStamp</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">&lt;PositionX&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">2</P>
+      <P Name="Name">&lt;PositionY&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">3</P>
+      <P Name="Name">&lt;PositionZ&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">4</P>
+      <P Name="Name">&lt;OrientationRoll&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">5</P>
+      <P Name="Name">&lt;OrientationPitch&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">6</P>
+      <P Name="Name">&lt;OrientationYaw&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">7</P>
+      <P Name="Name">&lt;Velocity&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">8</P>
+      <P Name="Name">&lt;Yaw_rate&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">9</P>
+      <P Name="Name">&lt;Lat&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">10</P>
+      <P Name="Name">&lt;Long&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">11</P>
+      <P Name="Name">&lt;Alt&gt;</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">12</P>
+      <P Name="Name">&lt;TimeStamp&gt;</P>
+    </Port>
+  </Block>
+  <Block BlockType="Demux" Name="Demux2" SID="2006">
+    <P Name="Ports">[1, 3]</P>
+    <P Name="Position">[920, 206, 925, 314]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">black</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Outputs">3</P>
+  </Block>
+  <Block BlockType="Gain" Name="Gain" SID="2007">
+    <P Name="Position">[805, 245, 880, 275]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Gain">180/pi</P>
+  </Block>
+  <Block BlockType="Gain" Name="Gain1" SID="2008">
+    <P Name="Position">[805, 485, 880, 515]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Gain">180/pi</P>
+  </Block>
+  <Block BlockType="Concatenate" Name="Vector&#xA;Concatenate1" SID="2009">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[730, 241, 735, 279]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ShowName">off</P>
+    <P Name="NumInputs">3</P>
+  </Block>
+  <Block BlockType="SubSystem" Name="compas converter" SID="2010">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[805, 364, 925, 406]</P>
+    <P Name="ZOrder">-7</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_2010"/>
+  </Block>
+  <Block BlockType="Outport" Name="x [m]" SID="2026">
+    <P Name="Position">[960, 98, 990, 112]</P>
+    <P Name="ZOrder">-8</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="y [m]" SID="2027">
+    <P Name="Position">[960, 128, 990, 142]</P>
+    <P Name="ZOrder">-9</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">2</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="z [m]" SID="2028">
+    <P Name="Position">[960, 158, 990, 172]</P>
+    <P Name="ZOrder">-10</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">3</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="rotx [deg]" SID="2029">
+    <P Name="Position">[965, 218, 995, 232]</P>
+    <P Name="ZOrder">-11</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">4</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="roty [deg]" SID="2030">
+    <P Name="Position">[965, 253, 995, 267]</P>
+    <P Name="ZOrder">-12</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">5</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="rotz [deg]" SID="2031">
+    <P Name="Position">[965, 288, 995, 302]</P>
+    <P Name="ZOrder">-13</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">6</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="GPS lat [deg]" SID="2032">
+    <P Name="Position">[960, 553, 990, 567]</P>
+    <P Name="ZOrder">-14</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">7</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="GPS long [deg]" SID="2033">
+    <P Name="Position">[960, 588, 990, 602]</P>
+    <P Name="ZOrder">-15</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">8</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="GPS alt [m]" SID="2034">
+    <P Name="Position">[960, 623, 990, 637]</P>
+    <P Name="ZOrder">-16</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">9</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="velocity [m/s]" SID="2035">
+    <P Name="Position">[960, 448, 990, 462]</P>
+    <P Name="ZOrder">-17</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">10</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="heading [deg]" SID="2036">
+    <P Name="Position">[960, 378, 990, 392]</P>
+    <P Name="ZOrder">-18</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">11</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="yaw rate [deg/s]" SID="2037">
+    <P Name="Position">[960, 493, 990, 507]</P>
+    <P Name="ZOrder">-19</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">12</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Block BlockType="Outport" Name="TimeStamp [s]" SID="2038">
+    <P Name="Position">[960, 683, 990, 697]</P>
+    <P Name="ZOrder">1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">13</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="Name">&lt;TimeStamp&gt;</P>
+    <P Name="ZOrder">1</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:12</P>
+    <P Name="Points">[28, 0; 0, 295]</P>
+    <P Name="Dst">2038#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;Alt&gt;</P>
+    <P Name="ZOrder">2</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:11</P>
+    <P Name="Points">[60, 0; 0, 260]</P>
+    <P Name="Dst">2034#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;Long&gt;</P>
+    <P Name="ZOrder">3</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:10</P>
+    <P Name="Points">[95, 0; 0, 250]</P>
+    <P Name="Dst">2033#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;Lat&gt;</P>
+    <P Name="ZOrder">4</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:9</P>
+    <P Name="Points">[115, 0; 0, 240]</P>
+    <P Name="Dst">2032#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;Yaw_rate&gt;</P>
+    <P Name="ZOrder">5</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:8</P>
+    <P Name="Points">[230, 0; 0, 205]</P>
+    <P Name="Dst">2008#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;Velocity&gt;</P>
+    <P Name="ZOrder">6</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:7</P>
+    <P Name="Points">[240, 0; 0, 185]</P>
+    <P Name="Dst">2035#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;OrientationYaw&gt;</P>
+    <P Name="ZOrder">7</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:6</P>
+    <P Name="Points">[245, 0; 0, 25; 270, 0]</P>
+    <Branch>
+      <P Name="ZOrder">8</P>
+      <P Name="Points">[0, 115]</P>
+      <P Name="Dst">2010#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">9</P>
+      <P Name="Dst">2009#in:3</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;OrientationPitch&gt;</P>
+    <P Name="ZOrder">10</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:5</P>
+    <P Name="Points">[255, 0; 0, 40]</P>
+    <P Name="Dst">2009#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;OrientationRoll&gt;</P>
+    <P Name="ZOrder">11</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:4</P>
+    <P Name="Points">[265, 0; 0, 55]</P>
+    <P Name="Dst">2009#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">12</P>
+    <P Name="Src">2009#out:1</P>
+    <P Name="Dst">2007#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;PositionZ&gt;</P>
+    <P Name="ZOrder">13</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:3</P>
+    <P Name="Points">[0, -5]</P>
+    <P Name="Dst">2028#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;PositionY&gt;</P>
+    <P Name="ZOrder">14</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:2</P>
+    <P Name="Points">[0, -10]</P>
+    <P Name="Dst">2027#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">&lt;PositionX&gt;</P>
+    <P Name="ZOrder">15</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2005#out:1</P>
+    <P Name="Points">[0, -15]</P>
+    <P Name="Dst">2026#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">16</P>
+    <P Name="Src">2004#out:1</P>
+    <P Name="Points">[85, 0]</P>
+    <P Name="Dst">2005#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">17</P>
+    <P Name="Src">2007#out:1</P>
+    <P Name="Dst">2006#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">18</P>
+    <P Name="Src">2006#out:1</P>
+    <P Name="Dst">2029#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">19</P>
+    <P Name="Src">2006#out:2</P>
+    <P Name="Dst">2030#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">20</P>
+    <P Name="Src">2006#out:3</P>
+    <P Name="Dst">2031#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">21</P>
+    <P Name="Src">2010#out:1</P>
+    <P Name="Dst">2036#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">22</P>
+    <P Name="Src">2008#out:1</P>
+    <P Name="Dst">2037#in:1</P>
+  </Line>
+</System>

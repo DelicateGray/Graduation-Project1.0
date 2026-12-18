@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[30, 30, 1010, 750]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="STATE_Lexus_LS_600h_F_Sport_1_bus" SID="2783">
+    <P Name="Tag">inport/StatePort</P>
+    <P Name="Position">[60, 42, 85, 58]</P>
+    <P Name="ZOrder">2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_STATEACTUATORDATA</P>
+    <P Name="BusOutputAsStruct">on</P>
+    <P Name="PortDimensions">1</P>
+    <P Name="SampleTime">1/1000</P>
+  </Block>
+  <Block BlockType="S-Function" Name="Actuator" SID="2782">
+    <P Name="Ports">[1]</P>
+    <P Name="Position">[300, 42, 325, 58]</P>
+    <P Name="ZOrder">1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="FunctionName">sfun_StateActuator</P>
+    <P Name="Parameters">mbxruntime.parameters.convert(UniqueID), mbxruntime.parameters.convert(TimeStep)</P>
+    <P Name="SFunctionDeploymentMode">off</P>
+    <P Name="EnableBusSupport">off</P>
+    <P Name="SFcnIsStateOwnerBlock">off</P>
+    <Mask>
+      <Type>PreScan Sink Block: State</Type>
+      <Display>image(imread(&apos;State.png&apos;))</Display>
+      <Description>The Actor State contains a vector signal of size (9x1), containing the following signals: 
+
+-  Position    	(x,y,z)             	[m]
+-  Velocity    	(vx,vy,vz)         	[m/s]
+-  Angles       	(Roll, Pitch, Yaw)	[rad]
+
+The Actor state is defined in the global axis system. 
+The state is superponed on the Initial position defined in the GUI.
+
+For more information, please click Help.</Description>
+      <Help>eval(&apos;openHelp(222)&apos;)</Help>
+      <MaskParameter Name="UniqueID" Type="edit" Enabled="off">
+        <Prompt>Auto-Assigned: Unique ID</Prompt>
+        <Value>232</Value>
+      </MaskParameter>
+      <MaskParameter Name="TimeStep" Type="edit" Enabled="off">
+        <Prompt>Auto-Assigned: Upload Period [s]</Prompt>
+        <Value>1/1000</Value>
+      </MaskParameter>
+    </Mask>
+  </Block>
+  <Line>
+    <P Name="Tag">L174</P>
+    <P Name="ZOrder">33</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">2783#out:1</P>
+    <P Name="Dst">2782#in:1</P>
+  </Line>
+</System>

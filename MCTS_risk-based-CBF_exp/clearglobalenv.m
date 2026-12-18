@@ -1,0 +1,3 @@
+clear global vehicle_history_trajectory
+clear global last_lane_id
+clear global planning_road_init

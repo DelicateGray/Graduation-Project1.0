@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[-8, -8, 1928, 1048]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="x [m]" SID="206">
+    <P Name="Position">[30, 73, 60, 87]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="y [m]" SID="207">
+    <P Name="Position">[30, 118, 60, 132]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">2</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="z [m]" SID="208">
+    <P Name="Position">[30, 163, 60, 177]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">3</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="dx [m/s]" SID="209">
+    <P Name="Position">[30, 208, 60, 222]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">4</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="dy [m/s]" SID="210">
+    <P Name="Position">[30, 253, 60, 267]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">5</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="dz [m/s]" SID="211">
+    <P Name="Position">[30, 298, 60, 312]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">6</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="R [rad]" SID="212">
+    <P Name="Position">[30, 343, 60, 357]</P>
+    <P Name="ZOrder">-7</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">7</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="P [rad]" SID="213">
+    <P Name="Position">[30, 388, 60, 402]</P>
+    <P Name="ZOrder">-8</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">8</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="Inport" Name="Y [rad]" SID="214">
+    <P Name="Position">[30, 433, 60, 447]</P>
+    <P Name="ZOrder">-9</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Port">9</P>
+    <P Name="SampleTime">TimeStep</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">yaw</P>
+    </Port>
+  </Block>
+  <Block BlockType="Constant" Name="Constant" SID="215">
+    <P Name="Position">[975, 175, 1015, 195]</P>
+    <P Name="ZOrder">-10</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DisableCoverage">on</P>
+    <P Name="Value">positioningmode</P>
+  </Block>
+  <Block BlockType="DiscreteIntegrator" Name="Discrete-Time&#xA;Integrator" SID="216">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[795, 179, 830, 211]</P>
+    <P Name="ZOrder">-11</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="SampleTime">TimeStep</P>
+    <P Name="ICPrevOutput">DiscIntNeverNeededParam</P>
+    <P Name="ICPrevScaledInput">DiscIntNeverNeededParam</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">PosVEH wrt  GLOB</P>
+    </Port>
+  </Block>
+  <Block BlockType="Ground" Name="Ground" SID="217">
+    <P Name="Position">[400, 630, 420, 650]</P>
+    <P Name="ZOrder">-12</P>
+    <P Name="ForegroundColor">gray</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">roll</P>
+    </Port>
+  </Block>
+  <Block BlockType="Ground" Name="Ground1" SID="218">
+    <P Name="Position">[400, 680, 420, 700]</P>
+    <P Name="ZOrder">-13</P>
+    <P Name="ForegroundColor">gray</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">pitch</P>
+    </Port>
+  </Block>
+  <Block BlockType="Mux" Name="Mux1" SID="219">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[350, 91, 360, 224]</P>
+    <P Name="ZOrder">-14</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">[3 3]</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Mux" Name="Mux2" SID="220">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[105, 194, 115, 326]</P>
+    <P Name="ZOrder">-15</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Mux" Name="Mux3" SID="221">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[105, 329, 115, 461]</P>
+    <P Name="ZOrder">-16</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Mux" Name="Mux4" SID="222">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[105, 59, 115, 191]</P>
+    <P Name="ZOrder">-17</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Mux" Name="Mux5" SID="223">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[930, 161, 940, 294]</P>
+    <P Name="ZOrder">-18</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">[3 3]</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Mux" Name="Mux6" SID="224">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[1210, 296, 1220, 429]</P>
+    <P Name="ZOrder">-19</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">[6 3]</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Switch" Name="Switch" SID="225">
+    <P Name="Position">[1065, 170, 1095, 200]</P>
+    <P Name="ZOrder">-20</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="Threshold">0.5</P>
+    <P Name="InputSameDT">off</P>
+    <P Name="SaturateOnIntegerOverflow">off</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">PosVeh wrt  GLOB</P>
+    </Port>
+  </Block>
+  <Block BlockType="Reference" Name="Transformation_BODY2GLOBAL" SID="226">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[560, 198, 730, 247]</P>
+    <P Name="ZOrder">-21</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="LibraryVersion">1.1967</P>
+    <P Name="SourceBlock">PreScanSimulinkLibrary/Simple_Vehicle_Dynamics/Chassis/MuxDynState/Transformation_BODY2GLOBAL</P>
+    <P Name="SourceType">SubSystem</P>
+    <InstanceData>
+      <P Name="ShowPortLabels">FromPortIcon</P>
+      <P Name="SystemSampleTime">-1</P>
+      <P Name="RTWMemSecFuncInitTerm">Inherit from model</P>
+      <P Name="RTWMemSecFuncExecute">Inherit from model</P>
+      <P Name="RTWMemSecDataConstants">Inherit from model</P>
+      <P Name="RTWMemSecDataInternal">Inherit from model</P>
+      <P Name="RTWMemSecDataParameters">Inherit from model</P>
+      <P Name="VariantActivationTime">update diagram</P>
+      <P Name="AllowZeroVariantControls">off</P>
+      <P Name="PropagateVariantConditions">off</P>
+      <P Name="ContentPreviewEnabled">off</P>
+      <P Name="Latency">0</P>
+      <P Name="AutoFrameSizeCalculation">off</P>
+    </InstanceData>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">VelVEH wrt  GLOB</P>
+    </Port>
+  </Block>
+  <Block BlockType="Mux" Name="mux3" SID="227">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[480, 617, 485, 763]</P>
+    <P Name="ZOrder">-22</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+  </Block>
+  <Block BlockType="Outport" Name="state" SID="228">
+    <P Name="Position">[1245, 358, 1275, 372]</P>
+    <P Name="ZOrder">-23</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">215#out:1</P>
+    <P Name="Dst">225#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">2</P>
+    <P Name="Src">224#out:1</P>
+    <P Name="Dst">228#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">222#out:1</P>
+    <P Name="Dst">219#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">223#out:1</P>
+    <P Name="Points">[105, 0]</P>
+    <P Name="Dst">225#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">5</P>
+    <P Name="Src">219#out:1</P>
+    <P Name="Points">[660, 0; 0, 15]</P>
+    <P Name="Dst">225#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">PosVeh wrt  GLOB</P>
+    <P Name="ZOrder">6</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">225#out:1</P>
+    <P Name="Points">[90, 0; 0, 145]</P>
+    <P Name="Dst">224#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">7</P>
+    <P Name="Src">213#out:1</P>
+    <P Name="Dst">221#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">8</P>
+    <P Name="Src">212#out:1</P>
+    <P Name="Dst">221#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">9</P>
+    <P Name="Src">211#out:1</P>
+    <P Name="Dst">220#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">10</P>
+    <P Name="Src">210#out:1</P>
+    <P Name="Dst">220#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">11</P>
+    <P Name="Src">209#out:1</P>
+    <P Name="Dst">220#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">12</P>
+    <P Name="Src">208#out:1</P>
+    <P Name="Dst">222#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">13</P>
+    <P Name="Src">207#out:1</P>
+    <P Name="Dst">222#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">14</P>
+    <P Name="Src">206#out:1</P>
+    <P Name="Dst">222#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">pitch</P>
+    <P Name="ZOrder">15</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">218#out:1</P>
+    <P Name="Dst">227#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">yaw</P>
+    <P Name="ZOrder">16</P>
+    <P Name="Labels">[0, 0; 1, 1]</P>
+    <P Name="Src">214#out:1</P>
+    <P Name="Points">[20, 0]</P>
+    <Branch>
+      <P Name="ZOrder">17</P>
+      <P Name="Labels">[2, 0]</P>
+      <P Name="Points">[0, 300]</P>
+      <P Name="Dst">227#in:3</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">18</P>
+      <P Name="Dst">221#in:3</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">19</P>
+    <P Name="Src">221#out:1</P>
+    <P Name="Dst">224#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">VelVEH wrt  GLOB</P>
+    <P Name="ZOrder">20</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">226#out:1</P>
+    <P Name="Points">[35, 0]</P>
+    <Branch>
+      <P Name="ZOrder">21</P>
+      <P Name="Points">[0, -30]</P>
+      <P Name="Dst">216#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">22</P>
+      <P Name="Labels">[2, 0]</P>
+      <P Name="Points">[0, 35]</P>
+      <P Name="Dst">223#in:2</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">23</P>
+    <P Name="Src">227#out:1</P>
+    <P Name="Points">[20, 0; 0, -455]</P>
+    <P Name="Dst">226#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">roll</P>
+    <P Name="ZOrder">24</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">217#out:1</P>
+    <P Name="Dst">227#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">25</P>
+    <P Name="Src">220#out:1</P>
+    <P Name="Points">[165, 0]</P>
+    <Branch>
+      <P Name="ZOrder">26</P>
+      <P Name="Points">[0, -70]</P>
+      <P Name="Dst">219#in:2</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">27</P>
+      <P Name="Points">[205, 0; 0, -50]</P>
+      <P Name="Dst">226#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="Name">PosVEH wrt  GLOB</P>
+    <P Name="ZOrder">28</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">216#out:1</P>
+    <P Name="Dst">223#in:1</P>
+  </Line>
+  <Annotation SID="233">
+    <P Name="Name">mode: Dynamics</P>
+    <P Name="Position">[1062, 209, 1138, 223]</P>
+    <P Name="InternalMargins">[0, 0, 0, 0]</P>
+    <P Name="ForegroundColor">white</P>
+    <P Name="BackgroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ZOrder">-1</P>
+  </Annotation>
+  <Annotation SID="232">
+    <P Name="Name">mode: Positioning</P>
+    <P Name="Position">[1058, 149, 1139, 163]</P>
+    <P Name="InternalMargins">[0, 0, 0, 0]</P>
+    <P Name="ForegroundColor">white</P>
+    <P Name="BackgroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ZOrder">-2</P>
+  </Annotation>
+  <Annotation SID="231">
+    <P Name="Name">mode: Dynamics
+VelVEHICLE
+wrt VEH</P>
+    <P Name="Position">[143, 198, 219, 236]</P>
+    <P Name="InternalMargins">[0, 0, 0, 0]</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ZOrder">-3</P>
+  </Annotation>
+  <Annotation SID="230">
+    <P Name="Name">AnglesVEHICLE
+wrtGLOB</P>
+    <P Name="Position">[538, 677, 613, 703]</P>
+    <P Name="InternalMargins">[0, 0, 0, 0]</P>
+    <P Name="ForegroundColor">white</P>
+    <P Name="BackgroundColor">yellow</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ZOrder">-4</P>
+  </Annotation>
+  <Annotation SID="229">
+    <P Name="Name">For state mode &apos;Dynamic&apos; positions
+are not taken into account, as they 
+are computed by integrating velocity.
+Click annotation for Help.</P>
+    <P Name="Position">[629, 22, 792, 72]</P>
+    <P Name="InternalMargins">[0, 0, 0, 0]</P>
+    <P Name="HorizontalAlignment">left</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">yellow</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ClickFcn">eval(&apos;openHelp(228)&apos;)</P>
+  </Annotation>
+</System>

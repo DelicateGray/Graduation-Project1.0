@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[223, 338, 826, 833]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SIDHighWatermark">34</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="pred_traj" SID="10560::1">
+    <P Name="Position">[20, 101, 40, 119]</P>
+    <P Name="ZOrder">-1</P>
+  </Block>
+  <Block BlockType="Inport" Name="ego_state" SID="10560::22">
+    <P Name="Position">[20, 136, 40, 154]</P>
+    <P Name="ZOrder">13</P>
+    <P Name="Port">2</P>
+  </Block>
+  <Block BlockType="Demux" Name=" Demux " SID="10560::33">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[270, 315, 320, 355]</P>
+    <P Name="ZOrder">24</P>
+    <P Name="Outputs">1</P>
+  </Block>
+  <Block BlockType="S-Function" Name=" SFunction " SID="10560::32">
+    <P Name="Tag">Stateflow S-Function 5</P>
+    <P Name="Ports">[2, 6]</P>
+    <P Name="Position">[180, 102, 230, 243]</P>
+    <P Name="ZOrder">23</P>
+    <P Name="FunctionName">sf_sfun</P>
+    <P Name="PortCounts">[2 6]</P>
+    <P Name="SFunctionDeploymentMode">off</P>
+    <P Name="EnableBusSupport">on</P>
+    <P Name="SFcnIsStateOwnerBlock">off</P>
+    <Port>
+      <P Name="PortNumber">2</P>
+      <P Name="Name">riskGrid_out</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">3</P>
+      <P Name="Name">lbx_vec</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">4</P>
+      <P Name="Name">ubx_vec</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">5</P>
+      <P Name="Name">ymin_arr_out</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">6</P>
+      <P Name="Name">ymax_arr_out</P>
+    </Port>
+  </Block>
+  <Block BlockType="Terminator" Name=" Terminator " SID="10560::34">
+    <P Name="Position">[460, 326, 480, 344]</P>
+    <P Name="ZOrder">25</P>
+  </Block>
+  <Block BlockType="Outport" Name="riskGrid_out" SID="10560::28">
+    <P Name="Position">[460, 101, 480, 119]</P>
+    <P Name="ZOrder">19</P>
+  </Block>
+  <Block BlockType="Outport" Name="lbx_vec" SID="10560::5">
+    <P Name="Position">[460, 136, 480, 154]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="Port">2</P>
+  </Block>
+  <Block BlockType="Outport" Name="ubx_vec" SID="10560::23">
+    <P Name="Position">[460, 171, 480, 189]</P>
+    <P Name="ZOrder">14</P>
+    <P Name="Port">3</P>
+  </Block>
+  <Block BlockType="Outport" Name="ymin_arr_out" SID="10560::24">
+    <P Name="Position">[460, 206, 480, 224]</P>
+    <P Name="ZOrder">15</P>
+    <P Name="Port">4</P>
+  </Block>
+  <Block BlockType="Outport" Name="ymax_arr_out" SID="10560::25">
+    <P Name="Position">[460, 246, 480, 264]</P>
+    <P Name="ZOrder">16</P>
+    <P Name="Port">5</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">142</P>
+    <P Name="Src">10560::1#out:1</P>
+    <P Name="Dst">10560::32#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">143</P>
+    <P Name="Src">10560::22#out:1</P>
+    <P Name="Dst">10560::32#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">riskGrid_out</P>
+    <P Name="ZOrder">144</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">10560::32#out:2</P>
+    <P Name="Dst">10560::28#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">lbx_vec</P>
+    <P Name="ZOrder">145</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">10560::32#out:3</P>
+    <P Name="Dst">10560::5#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">ubx_vec</P>
+    <P Name="ZOrder">146</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">10560::32#out:4</P>
+    <P Name="Dst">10560::23#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">ymin_arr_out</P>
+    <P Name="ZOrder">147</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">10560::32#out:5</P>
+    <P Name="Dst">10560::24#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">ymax_arr_out</P>
+    <P Name="ZOrder">148</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">10560::32#out:6</P>
+    <P Name="Dst">10560::25#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">149</P>
+    <P Name="Src">10560::33#out:1</P>
+    <P Name="Dst">10560::34#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">150</P>
+    <P Name="Src">10560::32#out:1</P>
+    <P Name="Dst">10560::33#in:1</P>
+  </Line>
+</System>

@@ -1,0 +1,414 @@
+function [model,constraint] = pathtracking_model()
+
+import casadi.*
+model = struct();
+model_name = 'pathtracking_model';
+
+global Ts;
+
+model.name = model_name;
+%% Vehicle Parameter
+Re                  = 0.325;                  % 轮胎半径(单位:米)
+M                   = 1430;                   % 汽车总质量(单位:千克)
+Lf                  = 1.05;                   % 汽车质心到前轴的距离(单位:米)
+Lr                  = 1.61;                   % 汽车质心到后轴的距离(单位:米)
+Iz                  = 2059.2;                 % 整车绕车辆坐标系z轴的转动惯量(单位:)
+Cf                  = 72000;                  % 汽车前轴的侧倾角刚度(单位:)
+Cr                  = 57662;                  % 汽车后轴的侧倾角刚度(单位:)
+% Cf                  = 25000;                  % 汽车前轴的侧倾角刚度(单位:)
+% Cr                  = 19662;                  % 汽车后轴的侧倾角刚度(单位:)
+dr                  = 1.55;                   % 左右轮距
+Iw                  = 22.5;                   % 轮胎转动惯量
+
+%% Controller Parameter
+Control_dimension   = 5;                      % 控制变量维度
+state_dimension     = 6;                      % 状态变量维度
+parameter_dimension = 14;                     % 2*N N为障碍车的个数
+Tire_number         = 4;                      % 轮胎数量
+Normalize_T         = 100;                    % 力矩归一化系数
+Normalize_u         = 0.1;                    % 转角归一化系数
+Ts                  = 0.05;
+
+
+%% define CasADI varible
+x_tmp               = SX.sym('SV_tmp',state_dimension+Control_dimension);
+u_tmp               = SX.sym('CV_tmp',Control_dimension);
+dxdt                = SX.sym('dxdt',state_dimension+Control_dimension);
+CV                  = SX.sym('control variable',Control_dimension);
+SV                  = SX.sym('state variable',state_dimension+Control_dimension);
+SV_dot              = SX.sym('state variable dot',state_dimension+Control_dimension);
+p                   = SX.sym('controller parameter',parameter_dimension);
+
+
+%% 侧偏角计算
+alphaf    = (x_tmp(5)+Lf*x_tmp(6))/x_tmp(4)-(x_tmp(7)+Ts*u_tmp(1))*Normalize_u;
+alphar    = (x_tmp(5)-Lr*x_tmp(6))/x_tmp(4);
+
+%% 侧向力计算
+Fy_F      = -2*Cf*alphaf;
+Fy_R      = -2*Cr*alphar;
+
+%% 纵向力计算
+Fx_fl     = (x_tmp(8)+Ts*u_tmp(2))*Normalize_T/Re;
+Fx_fr     = (x_tmp(9)+Ts*u_tmp(3))*Normalize_T/Re;
+Fx_rl     = (x_tmp(10)+Ts*u_tmp(4))*Normalize_T/Re;
+Fx_rr     = (x_tmp(11)+Ts*u_tmp(5))*Normalize_T/Re;
+
+
+%% 状态空间方程函数建立
+dxdt(1)    = x_tmp(4)*cos(x_tmp(3))-x_tmp(5)*sin(x_tmp(3)); %纵向位移
+dxdt(2)    = x_tmp(4)*sin(x_tmp(3))+x_tmp(5)*cos(x_tmp(3)); %横向位移
+dxdt(3)    = x_tmp(6);                                      %横摆角
+dxdt(4)    = (Fx_fl+Fx_fr+Fx_rl+Fx_rr-Fy_F*sin((x_tmp(7)+Ts*u_tmp(1))*Normalize_u)+M*x_tmp(5)*x_tmp(6))/M;%纵向速度
+dxdt(5)    = (Fy_R+Fy_F*cos((x_tmp(7)+Ts*u_tmp(1))*Normalize_u)-M*x_tmp(4)*x_tmp(6))/M;   %横向向速度 
+dxdt(6)    = (Lf*Fy_F-Lr*Fy_R)/Iz;        %横摆角速度+dr*(-Fx_fr-Fx_rr+Fx_fl+Fx_rl)/2
+dxdt(7)    = u_tmp(1);
+dxdt(8)    = u_tmp(2);
+dxdt(9)    = u_tmp(3);
+dxdt(10)   = u_tmp(4);
+dxdt(11)   = u_tmp(5);
+
+F_dxdt      = Function('dxdt',{x_tmp,u_tmp},{dxdt});
+
+expr_f_expl = vertcat(F_dxdt(SV,CV));
+
+expr_f_impl = expr_f_expl - SV_dot;
+%% 约束初始化
+%侧偏角约束
+alpha_f    = (SV(5)+Lf*SV(6))/SV(4)-(SV(7)+Ts*CV(1))*Normalize_u;
+alpha_r    = (SV(5)-Lr*SV(6))/SV(4);
+
+constraint.alpha_f = Function('alpha_f', {SV, CV}, {alpha_f});
+constraint.alpha_r = Function('alpha_r', {SV, CV}, {alpha_r});
+
+% nonlinear constraint
+constraint.alpha_f_min = -0.12;  % 最小前轮侧偏角 摩擦系数为0.3对应为0.06
+constraint.alpha_f_max = 0.12;  % 最大前轮侧偏角
+
+constraint.alpha_r_min = -0.12;  % 最小后轮侧偏角
+constraint.alpha_r_max = 0.12;  % 最大后轮侧偏角
+
+%避障约束
+X                   = SV(1);
+Y                   = SV(2);
+
+radius              = 1.5;
+obs_1_height        = 4;
+obs_1_width         = 2;
+CBF_coefficient     = 0.4; %和不确定性对比：0.4 不能超过0.85
+
+X_next              = X+Ts*(SV(4)*cos(SV(3))-SV(5)*sin(SV(3)));
+Y_next              = Y+Ts*(SV(4)*sin(SV(3))+SV(5)*cos(SV(3)));
+
+%障碍物1约束
+X_obs_1             = p(1);
+Y_obs_1             = p(2);
+
+obs1_avoid         = sqrt(((X-X_obs_1)/obs_1_height)^2+((Y-Y_obs_1)/obs_1_width)^2)-radius;
+
+% 避障CBF
+
+H_next_obs1        = sqrt(((X_next-X_obs_1)/obs_1_height)^2+((Y_next-Y_obs_1)/obs_1_width)^2)-radius;
+H_obs1             = sqrt(((X-X_obs_1)/obs_1_height)^2+((Y-Y_obs_1)/obs_1_width)^2)-radius;
+obs1_avoid_cbf     = H_next_obs1-(1-CBF_coefficient)*H_obs1;
+
+%障碍物2约束
+obs_2_height       = 4;
+obs_2_width        = 2;
+
+X_obs_2            = p(3);
+Y_obs_2            = p(4);
+
+obs2_avoid         = sqrt(((X-X_obs_2)/obs_2_height)^2+((Y-Y_obs_2)/obs_2_width)^2)-radius;
+
+% 避障CBF
+H_next_obs2        = sqrt(((X_next-X_obs_2)/obs_2_height)^2+((Y_next-Y_obs_2)/obs_2_width)^2)-radius;
+H_obs2             = sqrt(((X-X_obs_2)/obs_2_height)^2+((Y-Y_obs_2)/obs_2_width)^2)-radius;
+obs2_avoid_cbf     = H_next_obs2-(1-CBF_coefficient)*H_obs2;
+
+%障碍物3约束
+obs_3_height       = 4;
+obs_3_width        = 2;
+
+X_obs_3            = p(5);
+Y_obs_3            = p(6);
+
+obs3_avoid         = sqrt(((X-X_obs_3)/obs_3_height)^2+((Y-Y_obs_3)/obs_3_width)^2)-radius;
+
+% 避障CBF
+H_next_obs3        = sqrt(((X_next-X_obs_3)/obs_3_height)^2+((Y_next-Y_obs_3)/obs_3_width)^2)-radius;
+H_obs3             = sqrt(((X-X_obs_3)/obs_3_height)^2+((Y-Y_obs_3)/obs_3_width)^2)-radius;
+obs3_avoid_cbf     = H_next_obs3-(1-CBF_coefficient)*H_obs3;
+
+%障碍物4约束
+obs_4_height       = 4;
+obs_4_width        = 2;
+
+X_obs_4            = p(7);
+Y_obs_4            = p(8);
+
+obs4_avoid         = sqrt(((X-X_obs_4)/obs_4_height)^2+((Y-Y_obs_4)/obs_4_width)^2)-radius;
+
+% 避障CBF
+H_next_obs4        = sqrt(((X_next-X_obs_4)/obs_4_height)^2+((Y_next-Y_obs_4)/obs_4_width)^2)-radius;
+H_obs4             = sqrt(((X-X_obs_4)/obs_4_height)^2+((Y-Y_obs_4)/obs_4_width)^2)-radius;
+obs4_avoid_cbf     = H_next_obs4-(1-CBF_coefficient)*H_obs4;
+
+%障碍物5约束
+obs_5_height       = 4;
+obs_5_width        = 2;
+
+X_obs_5            = p(9);
+Y_obs_5            = p(10);
+
+obs5_avoid         = sqrt(((X-X_obs_5)/obs_5_height)^2+((Y-Y_obs_5)/obs_5_width)^2)-radius;
+
+% 避障CBF
+H_next_obs5        = sqrt(((X_next-X_obs_5)/obs_5_height)^2+((Y_next-Y_obs_5)/obs_5_width)^2)-radius;
+H_obs5             = sqrt(((X-X_obs_5)/obs_5_height)^2+((Y-Y_obs_5)/obs_5_width)^2)-radius;
+obs5_avoid_cbf     = H_next_obs5-(1-CBF_coefficient)*H_obs5;
+
+%障碍物6约束
+obs_6_height       = 4;
+obs_6_width        = 2;
+
+X_obs_6            = p(11);
+Y_obs_6            = p(12);
+
+obs6_avoid         = sqrt(((X-X_obs_6)/obs_6_height)^2+((Y-Y_obs_6)/obs_6_width)^2)-radius;
+
+% 避障CBF
+H_next_obs6        = sqrt(((X_next-X_obs_6)/obs_6_height)^2+((Y_next-Y_obs_6)/obs_6_width)^2)-radius;
+H_obs6             = sqrt(((X-X_obs_6)/obs_6_height)^2+((Y-Y_obs_6)/obs_6_width)^2)-radius;
+obs6_avoid_cbf     = H_next_obs6-(1-CBF_coefficient)*H_obs6;
+
+%障碍物7约束
+obs_7_height       = 4;
+obs_7_width        = 2;
+
+X_obs_7            = p(13);
+Y_obs_7            = p(14);
+
+obs7_avoid         = sqrt(((X-X_obs_7)/obs_7_height)^2+((Y-Y_obs_7)/obs_7_width)^2)-radius;
+
+% 避障CBF
+H_next_obs7        = sqrt(((X_next-X_obs_7)/obs_7_height)^2+((Y_next-Y_obs_7)/obs_7_width)^2)-radius;
+H_obs7             = sqrt(((X-X_obs_7)/obs_7_height)^2+((Y-Y_obs_7)/obs_7_width)^2)-radius;
+obs7_avoid_cbf     = H_next_obs7-(1-CBF_coefficient)*H_obs7;
+
+
+constraint.expr          = vertcat(alpha_f, alpha_r,obs1_avoid_cbf,obs2_avoid_cbf,...
+                                    obs3_avoid_cbf,obs4_avoid_cbf,obs5_avoid_cbf,...
+                                                    obs6_avoid_cbf,obs7_avoid_cbf);
+
+
+constraint.obs_avoid_min = 0;        % 障碍物间距
+constraint.obs_avoid_max = 1E15;     % 障碍物间距
+
+
+model.nx             = state_dimension+Control_dimension;
+model.nu             = Control_dimension;
+model.np             = parameter_dimension;
+model.sym_x          = SV;
+model.sym_xdot       = SV_dot;
+model.sym_u          = CV;
+model.sym_p          = p;
+model.expr_f_expl    = expr_f_expl;
+model.expr_f_impl    = expr_f_impl;
+
+end
+
+
+
+
+import casadi.*
+
+global Predictive_Horizon;
+global Control_Horizon;
+global Ts;
+
+
+Predictive_Horizon  = 50;                     % 预测时域
+Control_Horizon     = 50;                     % 控制时域
+
+%% Solver parameters
+compile_interface = 'auto';
+codgen_model = 'true';
+nlp_solver = 'sqp_rti'; % sqp, sqp_rti
+qp_solver = 'partial_condensing_hpipm';
+    % full_condensing_hpipm, partial_condensing_hpipm, full_condensing_qpoases
+nlp_solver_exact_hessian = 'false'; % false=gauss_newton, true=exact    
+qp_solver_cond_N = 5; % for partial condensing
+regularize_method = 'no_regularize';
+%regularize_method = 'project';
+%regularize_method = 'mirror';
+%regularize_method = 'convexify';
+% integrator type
+sim_method = 'irk'; % erk, irk, irk_gnsf
+
+%% model dynamics
+[model,constraint] = pathtracking_model;
+
+%% horizon parameters
+N = Predictive_Horizon;
+T = Predictive_Horizon*Ts; % time horizon length
+%% model to create the solver
+ocp_model = acados_ocp_model();
+ocp_model.set('name', model.name);
+ocp_model.set('T', T);
+%% symbolics
+ocp_model.set('sym_x', model.sym_x);
+ocp_model.set('sym_u', model.sym_u);
+ocp_model.set('sym_p', model.sym_p);
+ocp_model.set('sym_xdot', model.sym_xdot);
+
+%% dynamics
+if (strcmp(sim_method, 'erk'))
+    ocp_model.set('dyn_type', 'explicit');
+    ocp_model.set('dyn_expr_f', model.expr_f_expl);
+else % irk irk_gnsf
+    ocp_model.set('dyn_type', 'implicit');
+    ocp_model.set('dyn_expr_f', model.expr_f_impl);
+end
+
+%% cost function
+weight_X            = 10;                      % 纵向位移权重系数
+weight_Y            = 10;                      % 横向位移权重系数
+weight_YAW          = 1;                     % 横摆角权重系数
+weight_Vx           = 10;                      % 纵向速度权重系数
+weight_Du           = 50;                     % 转角变化率权重系数
+weight_DT           = 1;                      % 力矩变化率权重系数
+weight_track        = 50;                     % 跟踪性能权重系数
+weight_smooth       = 50;                      % 舒适性能权重系数
+% number of outputs is the concatenation of x and u
+nx = model.nx;
+nu = model.nu;
+np = model.np;
+ny = nx + nu;
+ny_e = nx;
+
+
+% The linear cost contributions is defined through Vx, Vu and Vz
+Vx               = zeros(ny, nx);
+Vx_e             = zeros(ny_e, nx);
+Vu               = zeros(ny, nu);
+
+cost_type        = 'linear_ls';
+Vx(1:nx,:)       = eye(nx);
+Vx_e(1:nx,:)     = eye(nx);
+Vu(nx+1:nx+nu,:) = eye(nu);
+
+% Define cost on states and input
+Q                = diag([ weight_X, weight_Y, weight_YAW, weight_Vx, 0, 0, 0, 0, 0, 0, 0]);
+R                = eye(nu);
+R(1, 1)          = weight_Du;
+R(2, 2)          = weight_DT;
+R(3, 3)          = weight_DT;
+R(4, 4)          = weight_DT;
+R(5, 5)          = weight_DT;
+
+Qe               = diag([ weight_X, weight_Y, weight_YAW, weight_Vx, 0, 0, 0, 0, 0, 0, 0 ]);
+
+ocp_model.set('cost_type', cost_type);
+ocp_model.set('cost_type_e', cost_type);
+
+ocp_model.set('cost_Vx', Vx);
+ocp_model.set('cost_Vx_e', Vx_e);
+ocp_model.set('cost_Vu', Vu);
+
+W                = blkdiag(weight_track.*Q, weight_smooth.*R);
+W_e              = Qe;
+ocp_model.set('cost_W', W);
+ocp_model.set('cost_W_e', W_e);
+
+
+y_ref            = [0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];  
+y_ref_e          = [2.24, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0];
+% 
+% y_ref(1) = 1; % set reference on 's' to 1 to push the car forward (progress)
+ocp_model.set('cost_y_ref', y_ref);
+ocp_model.set('cost_y_ref_e', y_ref_e);
+%% 定义约束边界
+% 初值约束
+x1=[0,-1.75,0,10,0,0,0,0,0,0,0];
+ocp_model.set('constr_x0', x1);
+
+% 状态和控制动作边界约束
+Jbx=eye(nx);
+lbx=[-100000,-5,-100000,-100000,-100000,-100000,-7,-3.05,-3.05,-3.05,-3.05];
+ubx=[100000,5,100000,100000,100000,100000,7,3.05,3.05,3.05,3.05];
+ 
+ocp_model.set('constr_Jbx', Jbx);
+ocp_model.set('constr_lbx', lbx);
+ocp_model.set('constr_ubx', ubx);
+
+% 非线性约束边界
+lbh=[constraint.alpha_f_min,constraint.alpha_r_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min];
+ubh=[constraint.alpha_f_max,constraint.alpha_r_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max];
+
+ocp_model.set('constr_expr_h', constraint.expr);
+ocp_model.set('constr_lh', lbh);
+ocp_model.set('constr_uh', ubh);
+
+
+lbh0=[constraint.alpha_f_min,constraint.alpha_r_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min,constraint.obs_avoid_min];
+ubh0=[constraint.alpha_f_max,constraint.alpha_r_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max,constraint.obs_avoid_max];
+ocp_model.set('constr_expr_h_0', constraint.expr);
+ocp_model.set('constr_lh_0', lbh0);
+ocp_model.set('constr_uh_0', ubh0);
+
+
+nh       = 9;
+nsh      = 7;
+Jsh      = zeros(nh,nsh);
+Jsh(3,1) = 1;
+Jsh(4,2) = 1;
+Jsh(5,3) = 1;
+Jsh(6,4) = 1;
+Jsh(7,5) = 1;
+Jsh(8,6) = 1;
+Jsh(9,7) = 1;
+
+ocp_model.set('constr_Jsh_0', Jsh);
+% L1 slack (linear term)
+ocp_model.set('cost_zl_0', 1000 * ones(nsh,1));
+ocp_model.set('cost_zu_0', 1000 * ones(nsh,1));
+% L2 slack (squared term)
+ocp_model.set('cost_Zl_0', 0 * ones(nsh,nsh));
+ocp_model.set('cost_Zu_0', 0 * ones(nsh,nsh));
+
+% ocp_model.set('constr_Jsh', Jsh);
+% % L1 slack (linear term)
+% ocp_model.set('cost_zl', 150000 * ones(nsh,1));%100000
+% ocp_model.set('cost_zu', 150000 * ones(nsh,1));
+% % L2 slack (squared term)
+% ocp_model.set('cost_Zl', 0 * ones(nsh,nsh));
+% ocp_model.set('cost_Zu', 0 * ones(nsh,nsh));
+
+ocp_model.model_struct
+
+%% acados ocp set opts
+ocp_opts = acados_ocp_opts();
+%ocp_opts.set('compile_interface', compile_interface);
+%ocp_opts.set('codgen_model', codgen_model);
+ocp_opts.set('parameter_values', zeros(np,1));
+ocp_opts.set('param_scheme_N', N);
+ocp_opts.set('nlp_solver', nlp_solver);
+ocp_opts.set('nlp_solver_exact_hessian', nlp_solver_exact_hessian); 
+ocp_opts.set('sim_method', sim_method);
+ocp_opts.set('sim_method_num_stages', 4);
+ocp_opts.set('sim_method_num_steps', 3);
+ocp_opts.set('qp_solver', qp_solver);
+%ocp_opts.set('regularize_method', regularize_method);
+ocp_opts.set('qp_solver_cond_N', qp_solver_cond_N);
+ocp_opts.set('nlp_solver_tol_stat', 1e-4);
+ocp_opts.set('nlp_solver_tol_eq', 1e-4);
+ocp_opts.set('nlp_solver_tol_ineq', 1e-4);
+ocp_opts.set('nlp_solver_tol_comp', 1e-4);
+ocp_opts.set('print_level', 0);
+
+ocp_opts.opts_struct
+
+%% 建立优化问题
+ocp = acados_ocp(ocp_model, ocp_opts);
+

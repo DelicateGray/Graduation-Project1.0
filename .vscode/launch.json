@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "运行 · 按章节选择工况",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "python cpp_port/viewer/app.py",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "CMake · 构建可视化仿真器"
+        },
+        {
+            "name": "调试 · Bicycle 单算例",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/out/build/vscode/rp_sim_runner.exe",
+            "args": [
+                "--plant", "bicycle", "--typical", "--suite", "v2ch4", "--case", "CH4_CI-7_full_run1",
+                "--out", "${workspaceFolder}/results_cpp/vscode/bicycle/typical20/debug"
+            ],
+            "cwd": "${workspaceFolder}/cpp_port",
+            "MIMode": "gdb",
+            "environment": [
+                { "name": "RP_SAFETY_STAGE", "value": "3" },
+                { "name": "RP_MCTS_TRACE", "value": "1" }
+            ],
+            "miDebuggerPath": "C:/ProgramData/MATLAB/SupportPackages/R2020b/3P.instrset/mingw_w64.instrset/bin/gdb.exe",
+            "externalConsole": false,
+            "preLaunchTask": "CMake · 构建"
+        }
+    ]
+}

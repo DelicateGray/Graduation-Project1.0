@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[530, 52, 1580, 1119]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="transISO [m]" SID="972">
+    <P Name="Position">[70, 83, 100, 97]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+  </Block>
+  <Block BlockType="Gain" Name="Gain1" SID="973">
+    <P Name="Position">[290, 46, 410, 74]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Gain">Gain_xISO</P>
+  </Block>
+  <Block BlockType="Gain" Name="Gain2" SID="974">
+    <P Name="Position">[290, 76, 410, 104]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Gain">Gain_yISO</P>
+  </Block>
+  <Block BlockType="Gain" Name="Gain3" SID="975">
+    <P Name="Position">[290, 106, 410, 134]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Gain">Gain_zISO</P>
+  </Block>
+  <Block BlockType="Mux" Name="Mux2" SID="976">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[430, 47, 435, 133]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="Sum" Name="Sum" SID="977">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[465, 80, 485, 100]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">|++</P>
+  </Block>
+  <Block BlockType="SubSystem" Name="pos_ini_Visu" SID="978">
+    <P Name="Ports">[0, 1]</P>
+    <P Name="Position">[140, 160, 270, 200]</P>
+    <P Name="ZOrder">-7</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_978"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="transISO2Visu" SID="984">
+    <P Name="Ports">[1, 3]</P>
+    <P Name="Position">[140, 45, 270, 135]</P>
+    <P Name="ZOrder">-8</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_984"/>
+  </Block>
+  <Block BlockType="Outport" Name="transVisu [m]" SID="990">
+    <P Name="Position">[520, 83, 550, 97]</P>
+    <P Name="ZOrder">-9</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">984#out:3</P>
+    <P Name="Dst">975#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">2</P>
+    <P Name="Src">984#out:2</P>
+    <P Name="Dst">974#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">984#out:1</P>
+    <P Name="Dst">973#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">972#out:1</P>
+    <P Name="Dst">984#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">5</P>
+    <P Name="Src">976#out:1</P>
+    <P Name="Dst">977#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">6</P>
+    <P Name="Src">978#out:1</P>
+    <P Name="Points">[200, 0]</P>
+    <P Name="Dst">977#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">7</P>
+    <P Name="Src">977#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">990#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">8</P>
+    <P Name="Src">973#out:1</P>
+    <P Name="Dst">976#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">9</P>
+    <P Name="Src">974#out:1</P>
+    <P Name="Dst">976#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">10</P>
+    <P Name="Src">975#out:1</P>
+    <P Name="Dst">976#in:3</P>
+  </Line>
+</System>

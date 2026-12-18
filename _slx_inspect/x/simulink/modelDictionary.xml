@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MF0 version="1.1" defaultPackage="slid" packageUris="http://schema.mathworks.com/mf0/slid/R2020b_20191110">
+  <System type="System" uuid="3e8e1c63-b654-45df-af84-722014260912">
+    <Parameter type="Parameter" uuid="d2cbc4f4-8856-475c-9c35-5585783659d1">
+      <Identifier>model_closed</Identifier>
+      <Name>model_closed</Name>
+    </Parameter>
+    <Parameter type="Parameter" uuid="e37fd36c-b527-40aa-b86f-de22b3f077d1">
+      <Identifier>sim_status</Identifier>
+      <Name>sim_status</Name>
+    </Parameter>
+    <Interface type="Interface" uuid="3231547c-fe7d-4fbf-ae53-14eb9d41bce8"/>
+  </System>
+</MF0>

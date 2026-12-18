@@ -1,0 +1,30 @@
+Line 8: event (such as collision) will occur and the consequence of
+Line 67: the consequence of that event [7]. However, the probabilities
+Line 113: examples. Finally, section V draws the conclusions.
+Line 207: ADE (m)
+Line 208: FDE (m)
+Line 245: vehicle’s steering angle and velocity. We expand the model
+Line 341: requires accounting for the consequences of that event.
+Line 342: Generally, the consequences of an event are directly related
+Line 343: to parameters such as the vehicle’s mass, type, and velocity.
+Line 344: According to [22], the consequence can be modelled by
+Line 345: virtual mass of the vehicle, which is define as:
+Line 346: M = m·T ·(α ·vβ +γ)
+Line 349: the DRP and the virtual mass M:
+Line 350: EDRF(x,y) = DRPC(x,y)·M
+Line 366: parameters such as mass, type and velocity. To evaluate the
+Line 434: orientation, steering angle and velocity) over a look-ahead
+Line 459: aego(s) = qego|s−v·tla|
+Line 509: / maintaining velocity / deceleration. Figure 12 shows the
+Line 515: V. CONCLUSION
+Line 529: probability of an event occurring, and virtual mass, which
+Line 530: stands for the consequence of the event. We also propose the
+Line 556: [3] M. R. Endsley, “Toward a theory of situation awareness in dynamic
+Line 558: [4] M. Wang, L. Zhang, Z. Zhang, and Z. Wang, “An enabling decision-
+Line 566: agent trajectory prediction model based on virtual interaction force
+Line 584: [12] A. Berthelot, A. Tamke, T. Dang, and G. Breuel, “Handling uncer-
+Line 588: [13] H. Gao, J. Zhu, T. Zhang, G. Xie, Z. Kan, Z. Hao, and K. Liu,
+Line 593: [14] M. Althoff and A. Mergel, “Comparison of markov chain abstrac-
+Line 597: [15] M.-F. Chang, J. Lambert, P. Sangkloy, J. Singh, S. Bak, A. Hartnett,
+Line 628: [24] S. Worrall, D. Orchansky, F. Masson, and E. Nebot, “Improving vehi-
+Line 632: [25] H. Deng, Y. Zhao, Q. Wang, and A.-T. Nguyen, “Deep reinforce-

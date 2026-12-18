@@ -1,0 +1,49 @@
+实验工程：G:\risk\final\experiments\MCTS_risk-based-CBF_exp
+Prescan Warning: 
+Using this model requires that MATLAB is configured for Prescan. The model may not display correctly.
+
+ ==> Please open MATLAB with the dedicated buttons provided with Prescan
+[error] SMOKE_GUI_CHECK
+错误使用 calllib
+未找到库
+
+出错 prescan.internal.callReturnPointer (第 6 行)
+    prescan.internal.checkErrorCode(calllib(libname, funcname, varargin{:}, ptr));
+
+出错 prescan.api.experiment.createExperiment (第 12 行)
+    ptr = prescan.internal.callReturnPointer('prescan_api_experiment', 'prescan_experiment_create');
+
+出错 prescan.api.experiment.loadExperimentFromFile (第 16 行)
+    experiment = prescan.api.experiment.createExperiment();
+
+出错 disable_prescan_viewer (第 7 行)
+experiment = prescan.api.experiment.loadExperimentFromFile(experiment_file);
+
+出错 exp_prepare_run (第 36 行)
+disable_prescan_viewer(proj);
+
+出错 exp_run_one (第 18 行)
+    mdl = exp_prepare_run(EXP);
+[done] SMOKE_GUI_CHECK  t_end=NaN s  wall=13 s
+{错误使用 calllib
+未找到库
+
+出错 prescan.internal.callReturnPointer (第 6 行)
+    prescan.internal.checkErrorCode(calllib(libname, funcname, varargin{:}, ptr));
+
+出错 prescan.api.experiment.createExperiment (第 12 行)
+    ptr = prescan.internal.callReturnPointer('prescan_api_experiment', 'prescan_experiment_create');
+
+出错 prescan.api.experiment.loadExperimentFromFile (第 16 行)
+    experiment = prescan.api.experiment.createExperiment();
+
+出错 disable_prescan_viewer (第 7 行)
+experiment = prescan.api.experiment.loadExperimentFromFile(experiment_file);
+
+出错 exp_prepare_run (第 36 行)
+disable_prescan_viewer(proj);
+
+出错 exp_run_one (第 18 行)
+    mdl = exp_prepare_run(EXP);
+} 
+[警告: Cannot close the model 'automatic_driving_cs' because it has been changed. Use the command 'save_system' to first save the model] 

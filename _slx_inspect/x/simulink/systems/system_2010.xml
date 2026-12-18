@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[267, 444, 854, 806]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="rotz [rad]" SID="2011">
+    <P Name="Position">[35, 52, 65, 68]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">darkGreen</P>
+    <P Name="DropShadow">on</P>
+  </Block>
+  <Block BlockType="SubSystem" Name="cart2compas" SID="2012">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[220, 36, 355, 84]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_2012"/>
+  </Block>
+  <Block BlockType="Gain" Name="rad2deg" SID="2024">
+    <P Name="Position">[115, 43, 180, 77]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="Gain">180/pi</P>
+  </Block>
+  <Block BlockType="Outport" Name="heading [deg]" SID="2025">
+    <P Name="Position">[415, 53, 445, 67]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="BackgroundColor">orange</P>
+    <P Name="DropShadow">on</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">2024#out:1</P>
+    <P Name="Dst">2012#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">2</P>
+    <P Name="Src">2011#out:1</P>
+    <P Name="Dst">2024#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">2012#out:1</P>
+    <P Name="Points">[0, 0]</P>
+    <P Name="Dst">2025#in:1</P>
+  </Line>
+</System>

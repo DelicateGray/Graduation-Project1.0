@@ -1,0 +1,9 @@
+{
+  "type": "module",
+  "scripts": {
+    "deepseek": "node scripts/deepseek-chat.mjs"
+  },
+  "dependencies": {
+    "openai": "^5.0.0"
+  }
+}

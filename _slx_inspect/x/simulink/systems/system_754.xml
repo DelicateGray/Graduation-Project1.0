@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[732, 90, 2335, 1030]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="Vehicle wrt World" SID="755">
+    <P Name="Position">[55, 98, 85, 112]</P>
+    <P Name="ZOrder">-1</P>
+  </Block>
+  <Block BlockType="Inport" Name="Wheels wrt World" SID="756">
+    <P Name="Position">[55, 463, 85, 477]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="Port">2</P>
+  </Block>
+  <Block BlockType="BusCreator" Name="Bus&#xA;Creator" SID="757">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[260, 25, 265, 95]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_XYZ_DATA</P>
+    <P Name="NonVirtualBus">on</P>
+    <P Name="InheritFromInputs">on</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">POSITION</P>
+    </Port>
+  </Block>
+  <Block BlockType="BusCreator" Name="Bus&#xA;Creator1" SID="758">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[260, 115, 265, 185]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">3</P>
+    <P Name="DisplayOption">bar</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_RPY_DATA</P>
+    <P Name="NonVirtualBus">on</P>
+    <P Name="InheritFromInputs">on</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">ORIENTATION</P>
+    </Port>
+  </Block>
+  <Block BlockType="BusCreator" Name="Bus&#xA;Creator3" SID="759">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[345, 81, 350, 119]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">2</P>
+    <P Name="DisplayOption">bar</P>
+    <P Name="OutDataTypeStr">Bus: PRESCAN_POSE_DATA</P>
+    <P Name="NonVirtualBus">on</P>
+    <P Name="InheritFromInputs">on</P>
+  </Block>
+  <Block BlockType="Demux" Name="Demux3" SID="760">
+    <P Name="Ports">[1, 6]</P>
+    <P Name="Position">[170, 17, 175, 193]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ShowName">off</P>
+    <P Name="Outputs">6</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">X</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">2</P>
+      <P Name="Name">Y</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">3</P>
+      <P Name="Name">Z</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">4</P>
+      <P Name="Name">Roll</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">5</P>
+      <P Name="Name">Pitch</P>
+    </Port>
+    <Port>
+      <P Name="PortNumber">6</P>
+      <P Name="Name">Yaw</P>
+    </Port>
+  </Block>
+  <Block BlockType="Selector" Name="FL" SID="761">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[260, 286, 300, 324]</P>
+    <P Name="ZOrder">-7</P>
+    <P Name="InputPortWidth">28</P>
+    <P Name="IndexOptions">Index vector (dialog)</P>
+    <P Name="Indices">[(1:7)]</P>
+    <P Name="OutputSizes">1</P>
+  </Block>
+  <Block BlockType="Selector" Name="FR" SID="762">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[260, 381, 300, 419]</P>
+    <P Name="ZOrder">-8</P>
+    <P Name="InputPortWidth">28</P>
+    <P Name="IndexOptions">Index vector (dialog)</P>
+    <P Name="Indices">[(8:14)]</P>
+    <P Name="OutputSizes">1</P>
+  </Block>
+  <Block BlockType="Selector" Name="RL" SID="763">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[260, 471, 300, 509]</P>
+    <P Name="ZOrder">-9</P>
+    <P Name="InputPortWidth">28</P>
+    <P Name="IndexOptions">Index vector (dialog)</P>
+    <P Name="Indices">[(15:21)]</P>
+    <P Name="OutputSizes">1</P>
+  </Block>
+  <Block BlockType="Selector" Name="RR" SID="764">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[260, 566, 300, 604]</P>
+    <P Name="ZOrder">-10</P>
+    <P Name="InputPortWidth">28</P>
+    <P Name="IndexOptions">Index vector (dialog)</P>
+    <P Name="Indices">[(22:28)]</P>
+    <P Name="OutputSizes">1</P>
+  </Block>
+  <Block BlockType="Concatenate" Name="Vector&#xA;Concatenate1" SID="765">
+    <P Name="Ports">[4, 1]</P>
+    <P Name="Position">[535, 397, 540, 523]</P>
+    <P Name="ZOrder">-11</P>
+    <P Name="ShowName">off</P>
+    <P Name="NumInputs">4</P>
+  </Block>
+  <Block BlockType="S-Function" Name="sfun_Wheels2World" SID="766">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[650, 189, 1420, 351]</P>
+    <P Name="ZOrder">-12</P>
+    <P Name="FunctionName">sfun_Wheels2World</P>
+    <P Name="Parameters">SParameter1, SParameter2, SParameter3, SampleTime</P>
+    <P Name="SFunctionDeploymentMode">off</P>
+    <P Name="EnableBusSupport">off</P>
+    <P Name="SFcnIsStateOwnerBlock">off</P>
+    <Mask SelfModifiable="on">
+      <Type>Legacy Function</Type>
+      <Display IconRotate="port" IconUnits="normalized">fprintf(&apos;void prescan_outputFcn(void ** work1,  PRESCAN_POSE_DATA u1[1], PRESCAN_POSEA_DATA u2[p1], PRESCAN_POSEQ_DATA y1[p1])&apos;);</Display>
+      <Description>This block allows you to call the legacy functions specified by the following Legacy Code Tool definition:
+def.SFunctionName = &apos;sfun_Wheels2World&apos;;
+def.OutputFcnSpec = &apos;void prescan_outputFcn(void ** work1,  PRESCAN_POSE_DATA u1[1], PRESCAN_POSEA_DATA u2[p1], PRESCAN_POSEQ_DATA y1[p1])&apos;;
+def.StartFcnSpec = &apos;void prescan_startFcn(void ** work1, double p1, double p2, double p3)&apos;;
+def.TerminateFcnSpec = &apos;void prescan_terminateFcn(void ** work1)&apos;;
+def.HeaderFiles = {&apos;prescan_wheels2world_data.h&apos;, &apos;prescan_header_data.h&apos;, &apos;prescan_SFunLibrary.h&apos;, &apos;prescan_CreateLogHandler.h&apos;, &apos;prescan_CreateErrorHandler.h&apos;};
+def.SourceFiles = {&apos;prescan_MexLogHandler.cpp&apos;, &apos;prescan_SimStructErrorHandler.cpp&apos;, &apos;prescan_ConcurrentLogHandler.cpp&apos;, &apos;prescan_ConcurrentErrorHandler.cpp&apos;};
+def.HostLibFiles = {&apos;sensorinterfaced.lib&apos;};
+def.TargetLibFiles = {&apos;sensorinterfaced.so&apos;};
+def.IncPaths = {&apos;.&apos;, &apos;C:\prescandev\vislibrary\vis\..\pimp\include\sensors\InterfaceRTW&apos;};
+def.SrcPaths = {&apos;.&apos;};
+def.LibPaths = {&apos;C:\\prescandev\\vislibrary_build\lib&apos;};
+def.SampleTime = &apos;parameterized&apos;;
+</Description>
+      <Help>&lt;p&gt;This block was generated automatically by the Legacy Code Tool. For detailed help on this tool, call&lt;a href=&quot;matlab:legacy_code(&apos;help&apos;)&quot;&gt; legacy_code(&apos;help&apos;)&lt;/a&gt;.&lt;/p&gt;</Help>
+      <MaskParameter Name="SFunctionSpec" Type="edit" Evaluate="off" Tunable="off" Visible="off">
+        <Prompt>SFunctionSpec</Prompt>
+        <Value>void prescan_outputFcn(void ** work1,  PRESCAN_POSE_DATA u1[1], PRESCAN_POSEA_DATA u2[p1], PRESCAN_POSEQ_DATA y1[p1])</Value>
+      </MaskParameter>
+      <MaskParameter Name="SParameter1" Type="edit" Tunable="off">
+        <Prompt>P1:</Prompt>
+        <Value>NumberOfWheels</Value>
+      </MaskParameter>
+      <MaskParameter Name="SParameter2" Type="edit">
+        <Prompt>P2:</Prompt>
+        <Value>hcog</Value>
+      </MaskParameter>
+      <MaskParameter Name="SParameter3" Type="edit">
+        <Prompt>P3:</Prompt>
+        <Value>b</Value>
+      </MaskParameter>
+      <MaskParameter Name="SampleTime" Type="edit" Tunable="off">
+        <Prompt>Sample time (-1 for inherited):</Prompt>
+        <Value>-1</Value>
+      </MaskParameter>
+      <MaskParameter Name="ShowSpec" Type="checkbox">
+        <Prompt>Display function specification</Prompt>
+        <Value>on</Value>
+        <Callback>if strcmp(get_param(gcbh, &apos;ShowSpec&apos;), &apos;on&apos;)
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;SFunctionSpec&apos;)));
+else
+  set_param(gcbh, &apos;MaskDisplay&apos;, sprintf(&apos;fprintf(&apos;&apos;%s&apos;&apos;);&apos;, get_param(gcbh, &apos;FunctionName&apos;)));
+end</Callback>
+      </MaskParameter>
+    </Mask>
+  </Block>
+  <Block BlockType="SubSystem" Name="wheelposeFL" SID="767">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[350, 284, 445, 326]</P>
+    <P Name="ZOrder">-13</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_767"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="wheelposeFR" SID="774">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[350, 379, 445, 421]</P>
+    <P Name="ZOrder">-14</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_774"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="wheelposeRL" SID="781">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[350, 469, 445, 511]</P>
+    <P Name="ZOrder">-15</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_781"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="wheelposeRR" SID="788">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[350, 564, 445, 606]</P>
+    <P Name="ZOrder">-16</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_788"/>
+  </Block>
+  <Block BlockType="Outport" Name="WheelPoses" SID="795">
+    <P Name="Position">[1465, 263, 1495, 277]</P>
+    <P Name="ZOrder">-17</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">761#out:1</P>
+    <P Name="Dst">767#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">2</P>
+    <P Name="Src">762#out:1</P>
+    <P Name="Dst">774#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">763#out:1</P>
+    <P Name="Dst">781#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">764#out:1</P>
+    <P Name="Dst">788#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">5</P>
+    <P Name="Src">767#out:1</P>
+    <P Name="Points">[70, 0]</P>
+    <P Name="Dst">765#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">X</P>
+    <P Name="ZOrder">6</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">760#out:1</P>
+    <P Name="Points">[65, 0]</P>
+    <P Name="Dst">757#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">Y</P>
+    <P Name="ZOrder">7</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">760#out:2</P>
+    <P Name="Dst">757#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">Z</P>
+    <P Name="ZOrder">8</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">760#out:3</P>
+    <P Name="Points">[50, 0; 0, -5]</P>
+    <P Name="Dst">757#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Name">Roll</P>
+    <P Name="ZOrder">9</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">760#out:4</P>
+    <P Name="Points">[65, 0]</P>
+    <P Name="Dst">758#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">Pitch</P>
+    <P Name="ZOrder">10</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">760#out:5</P>
+    <P Name="Dst">758#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">Yaw</P>
+    <P Name="ZOrder">11</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">760#out:6</P>
+    <P Name="Points">[65, 0]</P>
+    <P Name="Dst">758#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Name">POSITION</P>
+    <P Name="ZOrder">12</P>
+    <P Name="Labels">[3, 0]</P>
+    <P Name="Src">757#out:1</P>
+    <P Name="Points">[15, 0; 0, 30]</P>
+    <P Name="Dst">759#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">ORIENTATION</P>
+    <P Name="ZOrder">13</P>
+    <P Name="Labels">[3, 0]</P>
+    <P Name="Src">758#out:1</P>
+    <P Name="Points">[15, 0; 0, -40]</P>
+    <P Name="Dst">759#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">14</P>
+    <P Name="Src">755#out:1</P>
+    <P Name="Dst">760#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">15</P>
+    <P Name="Src">756#out:1</P>
+    <P Name="Points">[75, 0; 0, -5]</P>
+    <Branch>
+      <P Name="ZOrder">16</P>
+      <P Name="Points">[0, -70]</P>
+      <Branch>
+        <P Name="ZOrder">17</P>
+        <P Name="Points">[0, -90]</P>
+        <P Name="Dst">761#in:1</P>
+      </Branch>
+      <Branch>
+        <P Name="ZOrder">18</P>
+        <P Name="Points">[0, 5]</P>
+        <P Name="Dst">762#in:1</P>
+      </Branch>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">19</P>
+      <P Name="Points">[0, 25]</P>
+      <Branch>
+        <P Name="ZOrder">20</P>
+        <P Name="Dst">763#in:1</P>
+      </Branch>
+      <Branch>
+        <P Name="ZOrder">21</P>
+        <P Name="Points">[0, 95]</P>
+        <P Name="Dst">764#in:1</P>
+      </Branch>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">22</P>
+    <P Name="Src">766#out:1</P>
+    <P Name="Dst">795#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">23</P>
+    <P Name="Src">774#out:1</P>
+    <P Name="Points">[40, 0; 0, 45]</P>
+    <P Name="Dst">765#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">24</P>
+    <P Name="Src">781#out:1</P>
+    <P Name="Points">[25, 0; 0, -15]</P>
+    <P Name="Dst">765#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">25</P>
+    <P Name="Src">788#out:1</P>
+    <P Name="Points">[70, 0]</P>
+    <P Name="Dst">765#in:4</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">26</P>
+    <P Name="Src">759#out:1</P>
+    <P Name="Points">[130, 0; 0, 130]</P>
+    <P Name="Dst">766#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">27</P>
+    <P Name="Src">765#out:1</P>
+    <P Name="Points">[45, 0; 0, -150]</P>
+    <P Name="Dst">766#in:2</P>
+  </Line>
+</System>

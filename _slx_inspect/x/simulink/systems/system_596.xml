@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <P Name="Location">[-8, 0, 1928, 1056]</P>
+  <P Name="SystemRect">[0.000000, 0.000000, 0.000000, 0.000000]</P>
+  <P Name="SetExecutionDomain">off</P>
+  <P Name="ExecutionDomainType">Deduce</P>
+  <P Name="PaperType">usletter</P>
+  <P Name="PaperUnits">inches</P>
+  <P Name="TiledPaperMargins">[0.500000, 0.500000, 0.500000, 0.500000]</P>
+  <P Name="SimulinkSubDomain">Simulink</P>
+  <Block BlockType="Inport" Name="ContactParams" SID="597">
+    <P Name="Position">[45, 253, 75, 267]</P>
+    <P Name="ZOrder">-1</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="SampleTime">TimeStep</P>
+  </Block>
+  <Block BlockType="BusCreator" Name="Bus&#xA;Creator2" SID="598">
+    <P Name="Ports">[4, 1]</P>
+    <P Name="Position">[1425, 156, 1430, 379]</P>
+    <P Name="ZOrder">-2</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">4</P>
+    <P Name="DisplayOption">bar</P>
+    <P Name="InheritFromInputs">on</P>
+  </Block>
+  <Block BlockType="Constant" Name="Constant" SID="599">
+    <P Name="Position">[170, 200, 200, 230]</P>
+    <P Name="ZOrder">-3</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="Value">0</P>
+  </Block>
+  <Block BlockType="SubSystem" Name="Contact Point Bus Creator" SID="600">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[1285, 170, 1385, 200]</P>
+    <P Name="ZOrder">-4</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">TireFL</P>
+    </Port>
+    <System Ref="system_600"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="Contact Point Bus Creator1" SID="610">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[1285, 225, 1385, 255]</P>
+    <P Name="ZOrder">-5</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">TireFR</P>
+    </Port>
+    <System Ref="system_610"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="Contact Point Bus Creator2" SID="620">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[1285, 280, 1385, 310]</P>
+    <P Name="ZOrder">-6</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">TireRL</P>
+    </Port>
+    <System Ref="system_620"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="Contact Point Bus Creator3" SID="630">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[1285, 335, 1385, 365]</P>
+    <P Name="ZOrder">-7</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Port>
+      <P Name="PortNumber">1</P>
+      <P Name="Name">TireRR</P>
+    </Port>
+    <System Ref="system_630"/>
+  </Block>
+  <Block BlockType="Demux" Name="Demux" SID="640">
+    <P Name="Ports">[1, 4]</P>
+    <P Name="Position">[1245, 156, 1255, 379]</P>
+    <P Name="ZOrder">-8</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="Demux" Name="Demux1" SID="641">
+    <P Name="Ports">[1, 4]</P>
+    <P Name="Position">[105, 37, 110, 483]</P>
+    <P Name="ZOrder">-9</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+    <P Name="Outputs">[9 1 12 4]</P>
+  </Block>
+  <Block BlockType="Demux" Name="Demux2" SID="642">
+    <P Name="Ports">[1, 4]</P>
+    <P Name="Position">[150, 277, 155, 393]</P>
+    <P Name="ZOrder">-10</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="ShowName">off</P>
+  </Block>
+  <Block BlockType="SubSystem" Name="For All&#xA;Wheel Contacts" SID="643">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[1090, 242, 1160, 298]</P>
+    <P Name="ZOrder">-11</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="LibraryVersion">1.225</P>
+    <P Name="TreatAsAtomicUnit">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_643"/>
+  </Block>
+  <Block BlockType="Mux" Name="Mux6" SID="649">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[435, 44, 440, 146]</P>
+    <P Name="ZOrder">-12</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="Inputs">2</P>
+    <P Name="DisplayOption">bar</P>
+  </Block>
+  <Block BlockType="RateTransition" Name="Rate Transition" SID="650">
+    <P Name="Position">[1480, 249, 1520, 291]</P>
+    <P Name="ZOrder">-13</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="OutPortSampleTimeOpt">Inherit</P>
+  </Block>
+  <Block BlockType="SubSystem" Name="Subsystem1" SID="651">
+    <P Name="Ports">[1, 1]</P>
+    <P Name="Position">[910, 239, 1045, 301]</P>
+    <P Name="ZOrder">-14</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Display>disp(&apos;RayCast Contact Sensor&apos;)</Display>
+      <MaskParameter Name="NumberOfWheels" Type="edit">
+        <Prompt>Number of Wheels</Prompt>
+        <Value>4</Value>
+      </MaskParameter>
+      <MaskParameter Name="MaxContactPoints" Type="edit">
+        <Prompt>Maximum number of Contact Points</Prompt>
+        <Value>1</Value>
+      </MaskParameter>
+      <MaskParameter Name="Range" Type="edit">
+        <Prompt>Range</Prompt>
+        <Value>4</Value>
+      </MaskParameter>
+    </Mask>
+    <System Ref="system_651"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="Subsystem2" SID="655">
+    <P Name="Ports">[3, 1]</P>
+    <P Name="Position">[680, 232, 890, 308]</P>
+    <P Name="ZOrder">-15</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="ShowName">off</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Display>port_label(&apos;input&apos;, 1,&apos;Wheel poses&apos;)
+port_label(&apos;input&apos;, 2,&apos;Wheel radius&apos;)
+port_label(&apos;input&apos;, 3,&apos;Vehicle orientation&apos;)
+
+port_label(&apos;output&apos;, 1,&apos;Virtual poses&apos;)</Display>
+      <MaskParameter Name="nrOfWheels" Type="edit">
+        <Prompt>Number of Wheels:</Prompt>
+        <Value>4</Value>
+      </MaskParameter>
+    </Mask>
+    <System Ref="system_655"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="Vehicle Local to World" SID="663">
+    <P Name="Ports">[1, 2]</P>
+    <P Name="Position">[255, 43, 395, 147]</P>
+    <P Name="ZOrder">-16</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <System Ref="system_663"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="Wheels = 4" SID="754">
+    <P Name="Ports">[2, 1]</P>
+    <P Name="Position">[470, 231, 635, 309]</P>
+    <P Name="ZOrder">-17</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Display>port_label(&apos;input&apos;, 1,&apos;Vehicle wrt World&apos;)
+port_label(&apos;input&apos;, 2,&apos;Wheels wrt World&apos;)</Display>
+      <MaskParameter Name="NumberOfWheels" Type="edit">
+        <Prompt>Number of Wheels</Prompt>
+        <Value>4</Value>
+      </MaskParameter>
+    </Mask>
+    <System Ref="system_754"/>
+  </Block>
+  <Block BlockType="SubSystem" Name="Wheels Local to World" SID="796">
+    <P Name="Tag">MuxWheels</P>
+    <P Name="Ports">[7, 1]</P>
+    <P Name="Position">[255, 186, 395, 394]</P>
+    <P Name="ZOrder">-18</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="DeleteFcn">PreScanBlockDeleteFcn;</P>
+    <P Name="RequestExecContextInheritance">off</P>
+    <Mask>
+      <Type>PreScan Mux Block:</Type>
+      <Display/>
+    </Mask>
+    <System Ref="system_796"/>
+  </Block>
+  <Block BlockType="Outport" Name="Results" SID="1033">
+    <P Name="Position">[1580, 263, 1610, 277]</P>
+    <P Name="ZOrder">-19</P>
+    <P Name="ForegroundColor">gray</P>
+    <P Name="DropShadow">on</P>
+    <P Name="VectorParamsAs1DForOutWhenUnconnected">off</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">1</P>
+    <P Name="Src">641#out:3</P>
+    <P Name="Points">[0, 20]</P>
+    <P Name="Dst">642#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">2</P>
+    <P Name="Src">641#out:1</P>
+    <P Name="Dst">663#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">3</P>
+    <P Name="Src">597#out:1</P>
+    <P Name="Dst">641#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">598#out:1</P>
+    <P Name="Dst">650#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">5</P>
+    <P Name="Src">599#out:1</P>
+    <P Name="Points">[25, 0]</P>
+    <Branch>
+      <P Name="ZOrder">6</P>
+      <P Name="Points">[0, -15]</P>
+      <P Name="Dst">796#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">7</P>
+      <P Name="Points">[0, 15]</P>
+      <P Name="Dst">796#in:2</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">8</P>
+    <P Name="Src">642#out:4</P>
+    <P Name="Dst">796#in:7</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">9</P>
+    <P Name="Src">642#out:3</P>
+    <P Name="Dst">796#in:6</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">10</P>
+    <P Name="Src">642#out:2</P>
+    <P Name="Dst">796#in:5</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">11</P>
+    <P Name="Src">642#out:1</P>
+    <P Name="Dst">796#in:4</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">12</P>
+    <P Name="Src">641#out:2</P>
+    <P Name="Points">[20, 0; 0, 55]</P>
+    <P Name="Dst">796#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">13</P>
+    <P Name="Src">796#out:1</P>
+    <P Name="Dst">754#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">14</P>
+    <P Name="Src">663#out:2</P>
+    <P Name="Points">[10, 0]</P>
+    <Branch>
+      <P Name="ZOrder">15</P>
+      <P Name="Dst">649#in:2</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">16</P>
+      <P Name="Points">[0, 220; 255, 0]</P>
+      <P Name="Dst">655#in:3</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">17</P>
+    <P Name="Src">663#out:1</P>
+    <P Name="Dst">649#in:1</P>
+  </Line>
+  <Line>
+    <P Name="Name">TireRR</P>
+    <P Name="ZOrder">18</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">630#out:1</P>
+    <P Name="Dst">598#in:4</P>
+  </Line>
+  <Line>
+    <P Name="Name">TireRL</P>
+    <P Name="ZOrder">19</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">620#out:1</P>
+    <P Name="Dst">598#in:3</P>
+  </Line>
+  <Line>
+    <P Name="Name">TireFR</P>
+    <P Name="ZOrder">20</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">610#out:1</P>
+    <P Name="Dst">598#in:2</P>
+  </Line>
+  <Line>
+    <P Name="Name">TireFL</P>
+    <P Name="ZOrder">21</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">600#out:1</P>
+    <P Name="Dst">598#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">22</P>
+    <P Name="Src">640#out:4</P>
+    <P Name="Dst">630#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">23</P>
+    <P Name="Src">640#out:3</P>
+    <P Name="Dst">620#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">24</P>
+    <P Name="Src">640#out:2</P>
+    <P Name="Dst">610#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">25</P>
+    <P Name="Labels">[0, 0]</P>
+    <P Name="Src">640#out:1</P>
+    <P Name="Dst">600#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">26</P>
+    <P Name="Src">649#out:1</P>
+    <P Name="Points">[10, 0]</P>
+    <P Name="Dst">754#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">27</P>
+    <P Name="Src">650#out:1</P>
+    <P Name="Dst">1033#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">28</P>
+    <P Name="Src">641#out:4</P>
+    <P Name="Points">[540, 0; 0, -155]</P>
+    <P Name="Dst">655#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">29</P>
+    <P Name="Src">754#out:1</P>
+    <P Name="Points">[5, 0; 0, -25]</P>
+    <P Name="Dst">655#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">30</P>
+    <P Name="Src">651#out:1</P>
+    <P Name="Dst">643#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">31</P>
+    <P Name="Src">643#out:1</P>
+    <P Name="Dst">640#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">32</P>
+    <P Name="Src">655#out:1</P>
+    <P Name="Dst">651#in:1</P>
+  </Line>
+</System>

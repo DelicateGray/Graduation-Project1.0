@@ -1,0 +1,14 @@
+{
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/out/build/vscode/compile_commands.json",
+    "files.exclude": {
+        "**/__pycache__": true,
+        "cpp_port/build": true,
+        "cpp_port/build_cmake": true,
+        "out/build": true,
+        "_slx_inspect": true,
+        "MCTS_risk-based-CBF_exp/slprj": true,
+        "MCTS_risk-based-CBF_exp/Temp": true,
+        "MCTS_risk-based-CBF_exp/c_generated_code_bak_*": true
+    },
+    "cmake.sourceDirectory": "G:/risk/final/experiments/cpp_port"
+}

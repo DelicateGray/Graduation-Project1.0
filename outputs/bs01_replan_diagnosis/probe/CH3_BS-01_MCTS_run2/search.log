@@ -1,0 +1,476 @@
+[BOUNDS] t=0.000 status=sequence_proven best=1 lower=-80.8422058313 upper=-80.8422058313 gap=0 iterations=113 budget=180 nodes=471 frozen=0 discovery_depth=1 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=9 lower=-174.356886501 upper=-121.074632911 failures=0 worst_failed_J=inf
+  a=1 visits=41 lower=-80.8422058313 upper=-80.8422058313 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-177.51961818 upper=-123.075523756 failures=0 worst_failed_J=inf
+  a=3 visits=9 lower=-337.347665351 upper=-95.3204294615 failures=0 worst_failed_J=inf
+  a=4 visits=25 lower=-113.732468898 upper=-84.4183332045 failures=0 worst_failed_J=inf
+  a=5 visits=9 lower=-338.071775686 upper=-95.2928532187 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-868.366611378 upper=-105.775136543 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-220.104712667 upper=-153.469087647 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-871.381898862 upper=-104.055146271 failures=0 worst_failed_J=inf
+[MCTS] t=0.000 chosen=1 y_end=0.000 nodes=471
+[BOUNDS] t=0.500 status=sequence_proven best=1 lower=-78.5129115525 upper=-78.5129115525 gap=0 iterations=49 budget=180 nodes=175 frozen=0 discovery_depth=1 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=1 lower=-735.181893807 upper=-102.814489407 failures=0 worst_failed_J=inf
+  a=1 visits=41 lower=-78.5129115525 upper=-78.5129115525 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-778.0410294 upper=-108.548406959 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-1558.62324127 upper=-356.662020519 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-666.008590815 upper=-134.610063857 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1399.74993065 upper=-362.736468871 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1137.00528567 upper=-400.772539898 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-312.51010149 upper=-177.805842443 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1180.4975029 upper=-404.980130132 failures=0 worst_failed_J=inf
+[MCTS] t=0.500 chosen=1 y_end=0.000 nodes=175
+[BOUNDS] t=1.000 status=sequence_proven best=1 lower=-71.1704509636 upper=-71.1704509636 gap=0 iterations=49 budget=180 nodes=175 frozen=0 discovery_depth=1 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=1 lower=-707.953952826 upper=-96.5453766578 failures=0 worst_failed_J=inf
+  a=1 visits=41 lower=-71.1704509636 upper=-71.1704509636 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-790.209884128 upper=-107.76217104 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-1512.74823072 upper=-352.429061295 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-647.191678876 upper=-133.066278428 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1420.1053959 upper=-363.886220753 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1098.50971037 upper=-390.890534452 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-293.143904546 upper=-170.78657702 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1180.04536371 upper=-400.862495448 failures=0 worst_failed_J=inf
+[MCTS] t=1.000 chosen=1 y_end=0.000 nodes=175
+[BOUNDS] t=1.500 status=sequence_proven best=1 lower=-67.4734605256 upper=-67.4734605256 gap=0 iterations=49 budget=180 nodes=175 frozen=0 discovery_depth=1 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=1 lower=-685.21205475 upper=-92.0581771849 failures=0 worst_failed_J=inf
+  a=1 visits=41 lower=-67.4734605256 upper=-67.4734605256 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-805.384394478 upper=-108.56007357 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-1486.57279727 upper=-349.333250578 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-651.923318152 upper=-132.575224144 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1451.62072273 upper=-366.007491432 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1067.962396 upper=-383.840665637 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-281.344399541 upper=-166.462026944 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1186.92260726 upper=-399.282668326 failures=0 worst_failed_J=inf
+[MCTS] t=1.500 chosen=1 y_end=0.000 nodes=175
+[BOUNDS] t=2.000 status=sequence_proven best=1 lower=-65.9329475552 upper=-65.9329475552 gap=0 iterations=49 budget=180 nodes=175 frozen=0 discovery_depth=1 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=1 lower=-666.008225337 upper=-88.8917277167 failures=0 worst_failed_J=inf
+  a=1 visits=41 lower=-65.9329475552 upper=-65.9329475552 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-822.087857709 upper=-110.538816119 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-1471.39910624 upper=-347.115434217 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-665.488525731 upper=-132.894272886 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1488.25284843 upper=-368.865158995 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1041.74832271 upper=-378.954732587 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-273.527505732 upper=-164.251437517 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1197.31797157 upper=-399.716687814 failures=0 worst_failed_J=inf
+[MCTS] t=2.000 chosen=1 y_end=0.000 nodes=175
+[BOUNDS] t=2.500 status=sequence_proven best=1 lower=-66.4809429487 upper=-66.4809429487 gap=0 iterations=49 budget=180 nodes=175 frozen=0 discovery_depth=1 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=1 lower=-651.096039496 upper=-86.2961310029 failures=0 worst_failed_J=inf
+  a=1 visits=41 lower=-66.4809429487 upper=-66.4809429487 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-839.608464001 upper=-112.974693935 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-1459.84469192 upper=-345.217771459 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-684.270469787 upper=-133.476502946 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1529.84857658 upper=-371.928164169 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1018.50981264 upper=-375.075166409 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-268.236244067 upper=-162.972940756 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1209.94901024 upper=-401.031468092 failures=0 worst_failed_J=inf
+[MCTS] t=2.500 chosen=1 y_end=0.000 nodes=175
+[BOUNDS] t=3.000 status=sequence_proven best=1 lower=-71.2461783779 upper=-71.2461783779 gap=0 iterations=49 budget=180 nodes=175 frozen=0 discovery_depth=1 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=1 lower=-643.566410953 upper=-84.5190642158 failures=0 worst_failed_J=inf
+  a=1 visits=41 lower=-71.2461783779 upper=-71.2461783779 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-858.225398427 upper=-116.007410267 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-1445.15029615 upper=-343.928599684 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-702.030733108 upper=-134.609199428 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1578.01227438 upper=-375.476701521 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-998.568739375 upper=-372.388127948 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-265.053053673 upper=-162.660591449 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1224.3663033 upper=-403.052087031 failures=0 worst_failed_J=inf
+[MCTS] t=3.000 chosen=1 y_end=0.000 nodes=175
+[BOUNDS] t=3.500 status=sequence_proven best=1 lower=-85.6136095234 upper=-85.6136095234 gap=0 iterations=89 budget=180 nodes=271 frozen=0 discovery_depth=1 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=9 lower=-164.799515376 upper=-117.838943589 failures=0 worst_failed_J=inf
+  a=1 visits=73 lower=-85.6136095234 upper=-85.6136095234 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-879.090189432 upper=-119.47033666 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-1411.90240649 upper=-343.056814854 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-704.240396015 upper=-136.120344287 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1625.62927236 upper=-379.379760192 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-981.286675485 upper=-370.1367081 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-263.876188467 upper=-162.80205265 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1240.6741053 upper=-405.648845913 failures=0 worst_failed_J=inf
+[MCTS] t=3.500 chosen=1 y_end=-0.000 nodes=271
+[BOUNDS] t=4.000 status=sequence_proven best=1 lower=-102.544464453 upper=-102.544464453 gap=0 iterations=153 budget=180 nodes=407 frozen=0 discovery_depth=5 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=9 lower=-198.643661386 upper=-117.395121397 failures=0 worst_failed_J=inf
+  a=1 visits=137 lower=-102.544464453 upper=-102.544464453 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-908.512516987 upper=-123.828168001 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-1300.14432959 upper=-342.769061645 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-618.596991151 upper=-138.204290538 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1595.2931069 upper=-383.834281798 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-968.537481207 upper=-369.265443987 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-264.892764788 upper=-164.390367554 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1258.80348218 upper=-409.681475566 failures=0 worst_failed_J=inf
+[MCTS] t=4.000 chosen=1 y_end=-2.059 nodes=407
+[BOUNDS] t=4.500 status=sequence_proven best=1 lower=-121.07558969 upper=-121.07558969 gap=0 iterations=180 budget=180 nodes=544 frozen=0 discovery_depth=4 proof_edges=243 proof_complete=1 proof_improved=0
+  a=0 visits=17 lower=-269.117307154 upper=-121.07558969 failures=0 worst_failed_J=inf
+  a=1 visits=156 lower=-121.07558969 upper=-121.07558969 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-970.004042122 upper=-130.066073343 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-1088.8075542 upper=-343.861040324 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-415.48346663 upper=-141.663784311 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1424.31579027 upper=-389.663667331 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-955.702226557 upper=-370.982181352 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-270.153492023 upper=-168.583872231 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1280.9489384 upper=-416.33256885 failures=0 worst_failed_J=inf
+[PROOF] t=4.500 phase0_lower=-121.07558969014752 phase0_upper=-119.32020374213013 lower=-121.07558969014752 upper=-121.07558969014752 complete=1 improved=0 edges=243 budget=720 ms=0.988
+[MCTS] t=4.500 chosen=1 y_end=-2.897 nodes=544
+[BOUNDS] t=5.000 status=sequence_proven best=1 lower=-145.845781108 upper=-145.845781108 gap=0 iterations=180 budget=180 nodes=589 frozen=0 discovery_depth=4 proof_edges=306 proof_complete=1 proof_improved=0
+  a=0 visits=33 lower=-208.742907397 upper=-145.845781108 failures=0 worst_failed_J=inf
+  a=1 visits=140 lower=-145.845781108 upper=-145.845781108 failures=0 worst_failed_J=inf
+  a=2 visits=1 lower=-1105.86871438 upper=-145.845781108 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-945.675473796 upper=-347.203392655 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-277.029017848 upper=-147.372986514 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1299.28997561 upper=-397.744363431 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-948.42785777 upper=-376.156313686 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-280.967002423 upper=-175.969793159 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1307.90269262 upper=-425.958473247 failures=0 worst_failed_J=inf
+[PROOF] t=5.000 phase0_lower=-145.84578110833161 phase0_upper=-133.60449734198212 lower=-145.84578110833161 upper=-145.84578110833161 complete=1 improved=0 edges=306 budget=720 ms=1.039
+[MCTS] t=5.000 chosen=1 y_end=-2.891 nodes=589
+[BOUNDS] t=5.500 status=sequence_proven best=1 lower=-164.343080702 upper=-164.343080702 gap=0 iterations=180 budget=180 nodes=646 frozen=0 discovery_depth=3 proof_edges=333 proof_complete=1 proof_improved=0
+  a=0 visits=65 lower=-212.829580438 upper=-164.343080702 failures=0 worst_failed_J=inf
+  a=1 visits=105 lower=-164.343080702 upper=-164.343080702 failures=0 worst_failed_J=inf
+  a=2 visits=4 lower=-556.469486871 upper=-164.343080702 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-894.487337755 upper=-346.369412911 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-241.821708105 upper=-164.343080702 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1280.202452 upper=-401.635754647 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-934.449940837 upper=-373.671335811 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-283.914949275 upper=-175.941602511 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1326.46225295 upper=-428.37520215 failures=0 worst_failed_J=inf
+[PROOF] t=5.500 phase0_lower=-164.34308070161606 phase0_upper=-142.23634612739644 lower=-164.34308070161606 upper=-164.34308070161606 complete=1 improved=0 edges=333 budget=720 ms=1.113
+[MCTS] t=5.500 chosen=1 y_end=-3.346 nodes=646
+[BOUNDS] t=6.000 status=sequence_proven best=1 lower=-178.425207143 upper=-178.425207143 gap=0 iterations=180 budget=180 nodes=664 frozen=0 discovery_depth=3 proof_edges=387 proof_complete=1 proof_improved=0
+  a=0 visits=52 lower=-222.640928817 upper=-178.425207143 failures=0 worst_failed_J=inf
+  a=1 visits=113 lower=-178.425207143 upper=-178.425207143 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-529.033886572 upper=-185.606115922 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-875.423411856 upper=-347.262814728 failures=0 worst_failed_J=inf
+  a=4 visits=1 lower=-240.108583134 upper=-178.425207143 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1296.19534158 upper=-407.299223735 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-922.755478429 upper=-373.874697753 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-289.768711459 upper=-178.622827891 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1348.86451427 upper=-433.534494851 failures=0 worst_failed_J=inf
+[PROOF] t=6.000 phase0_lower=-178.42520714274019 phase0_upper=-149.13702198680255 lower=-178.42520714274019 upper=-178.42520714274019 complete=1 improved=0 edges=387 budget=720 ms=1.294
+[MCTS] t=6.000 chosen=1 y_end=-3.339 nodes=664
+[BOUNDS] t=6.500 status=sequence_proven best=1 lower=-201.470255242 upper=-201.470255242 gap=0 iterations=180 budget=180 nodes=685 frozen=0 discovery_depth=3 proof_edges=459 proof_complete=1 proof_improved=0
+  a=0 visits=33 lower=-244.668578999 upper=-201.470255242 failures=0 worst_failed_J=inf
+  a=1 visits=124 lower=-201.470255242 upper=-201.470255242 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-529.487059144 upper=-201.470255242 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-862.972183852 upper=-350.936705635 failures=0 worst_failed_J=inf
+  a=4 visits=9 lower=-245.193656666 upper=-201.470255242 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1318.58192209 upper=-415.791772345 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-916.297091699 upper=-378.112853297 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-301.252269372 upper=-201.470255242 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1377.99784002 upper=-442.379728428 failures=0 worst_failed_J=inf
+[PROOF] t=6.500 phase0_lower=-201.47025524243358 phase0_upper=-171.05681785342148 lower=-201.47025524243358 upper=-201.47025524243358 complete=1 improved=0 edges=459 budget=720 ms=1.542
+[MCTS] t=6.500 chosen=1 y_end=-3.329 nodes=685
+[BOUNDS] t=7.000 status=sequence_proven best=1 lower=-226.120328725 upper=-226.120328725 gap=0 iterations=180 budget=180 nodes=701 frozen=0 discovery_depth=2 proof_edges=549 proof_complete=1 proof_improved=0
+  a=0 visits=33 lower=-281.363351657 upper=-226.120328725 failures=0 worst_failed_J=inf
+  a=1 visits=116 lower=-226.120328725 upper=-226.120328725 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-539.467407347 upper=-226.120328725 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-856.443458343 upper=-357.92597606 failures=0 worst_failed_J=inf
+  a=4 visits=17 lower=-256.479881005 upper=-226.120328725 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1347.34193216 upper=-427.901349242 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-914.413288816 upper=-386.241069232 failures=0 worst_failed_J=inf
+  a=7 visits=1 lower=-317.509477666 upper=-226.120328725 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1412.13100892 upper=-455.766333885 failures=0 worst_failed_J=inf
+[PROOF] t=7.000 phase0_lower=-226.12032872461651 phase0_upper=-191.44686008566794 lower=-226.12032872461651 upper=-226.12032872461651 complete=1 improved=0 edges=549 budget=720 ms=1.847
+[MCTS] t=7.000 chosen=1 y_end=3.554 nodes=701
+[BOUNDS] t=7.500 status=sequence_proven best=1 lower=-238.42997877 upper=-238.42997877 gap=0 iterations=180 budget=180 nodes=715 frozen=0 discovery_depth=2 proof_edges=522 proof_complete=1 proof_improved=0
+  a=0 visits=33 lower=-347.471453564 upper=-238.42997877 failures=0 worst_failed_J=inf
+  a=1 visits=105 lower=-238.42997877 upper=-238.42997877 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-547.798959627 upper=-238.42997877 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-852.100322094 upper=-361.017216693 failures=0 worst_failed_J=inf
+  a=4 visits=20 lower=-270.918303062 upper=-238.42997877 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1380.31716561 upper=-436.137664507 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-900.239699043 upper=-389.371992253 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-321.440651236 upper=-238.42997877 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1433.53641787 upper=-464.041852906 failures=0 worst_failed_J=inf
+[PROOF] t=7.500 phase0_lower=-238.42997876967544 phase0_upper=-204.47304743446054 lower=-238.42997876967544 upper=-238.42997876967544 complete=1 improved=0 edges=522 budget=720 ms=1.829
+[MCTS] t=7.500 chosen=1 y_end=3.555 nodes=715
+[BOUNDS] t=8.000 status=sequence_proven best=1 lower=-210.321222028 upper=-210.321222028 gap=0 iterations=180 budget=180 nodes=723 frozen=0 discovery_depth=2 proof_edges=558 proof_complete=1 proof_improved=0
+  a=0 visits=49 lower=-289.819604451 upper=-210.321222028 failures=0 worst_failed_J=inf
+  a=1 visits=97 lower=-210.321222028 upper=-210.321222028 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-514.221770719 upper=-210.321222028 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-821.313310639 upper=-333.700271154 failures=0 worst_failed_J=inf
+  a=4 visits=12 lower=-261.345729338 upper=-210.321222028 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1391.84799286 upper=-413.439765468 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-828.791215547 upper=-348.257407353 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-268.908434698 upper=-210.321222028 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1399.13192626 upper=-428.066276261 failures=0 worst_failed_J=inf
+[PROOF] t=8.000 phase0_lower=-210.32122202761278 phase0_upper=-172.38534808027345 lower=-210.32122202761278 upper=-210.32122202761278 complete=1 improved=0 edges=558 budget=720 ms=1.905
+[MCTS] t=8.000 chosen=1 y_end=-3.520 nodes=723
+[BOUNDS] t=8.500 status=sequence_proven best=1 lower=-198.472413516 upper=-198.472413516 gap=0 iterations=180 budget=180 nodes=717 frozen=0 discovery_depth=2 proof_edges=567 proof_complete=1 proof_improved=0
+  a=0 visits=49 lower=-266.843526161 upper=-198.472413516 failures=0 worst_failed_J=inf
+  a=1 visits=100 lower=-198.472413516 upper=-198.472413516 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-497.906151315 upper=-198.472413516 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-798.995216864 upper=-321.822016561 failures=0 worst_failed_J=inf
+  a=4 visits=9 lower=-257.01123773 upper=-198.472413516 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1405.35465696 upper=-405.757272324 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-792.228058357 upper=-328.176005402 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-249.502829505 upper=-198.472413516 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1396.79556212 upper=-412.199643867 failures=0 worst_failed_J=inf
+[PROOF] t=8.500 phase0_lower=-198.47241351582119 phase0_upper=-163.43664744844489 lower=-198.47241351582119 upper=-198.47241351582119 complete=1 improved=0 edges=567 budget=720 ms=1.911
+[MCTS] t=8.500 chosen=1 y_end=-3.536 nodes=717
+[BOUNDS] t=9.000 status=sequence_proven best=1 lower=-220.52914998 upper=-220.52914998 gap=0 iterations=180 budget=180 nodes=741 frozen=0 discovery_depth=2 proof_edges=693 proof_complete=1 proof_improved=0
+  a=0 visits=49 lower=-273.148407626 upper=-220.52914998 failures=0 worst_failed_J=inf
+  a=1 visits=84 lower=-220.52914998 upper=-220.52914998 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-514.877343448 upper=-220.52914998 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-778.268748218 upper=-326.447639455 failures=0 worst_failed_J=inf
+  a=4 visits=25 lower=-259.544250173 upper=-220.52914998 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1430.49802006 upper=-417.344592911 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-802.101364399 upper=-340.141152586 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-284.488975137 upper=-220.52914998 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1456.91101349 upper=-430.870208135 failures=0 worst_failed_J=inf
+[PROOF] t=9.000 phase0_lower=-220.52914998005258 phase0_upper=-178.21054546753862 lower=-220.52914998005258 upper=-220.52914998005258 complete=1 improved=0 edges=693 budget=720 ms=2.399
+[MCTS] t=9.000 chosen=1 y_end=3.518 nodes=741
+[BOUNDS] t=9.500 status=budget best=1 lower=-239.098278812 upper=-193.144499301 gap=45.9537795114 iterations=180 budget=180 nodes=744 frozen=0 discovery_depth=2 proof_edges=720 proof_complete=0 proof_improved=0
+  a=0 visits=52 lower=-285.490862669 upper=-193.144499301 failures=0 worst_failed_J=inf
+  a=1 visits=81 lower=-239.098278812 upper=-195.573529814 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-531.082495128 upper=-207.564496716 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-779.217473482 upper=-335.278195927 failures=0 worst_failed_J=inf
+  a=4 visits=25 lower=-267.138775653 upper=-203.072303516 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1448.76149148 upper=-428.890124498 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-813.913410678 upper=-353.424606773 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-305.770306371 upper=-209.101226192 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1487.42735284 upper=-446.746657454 failures=0 worst_failed_J=inf
+[PROOF] t=9.500 phase0_lower=-239.09827881233912 phase0_upper=-193.14449930091783 lower=-239.09827881233912 upper=-193.14449930091783 complete=0 improved=0 edges=720 budget=720 ms=2.529
+[MCTS] t=9.500 chosen=1 y_end=3.529 nodes=744
+[BOUNDS] t=10.000 status=budget best=1 lower=-224.790860747 upper=-177.519816407 gap=47.2710443401 iterations=180 budget=180 nodes=736 frozen=0 discovery_depth=4 proof_edges=720 proof_complete=0 proof_improved=0
+  a=0 visits=60 lower=-238.936840017 upper=-177.519816407 failures=0 worst_failed_J=inf
+  a=1 visits=81 lower=-224.790860747 upper=-183.727839018 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-515.945535503 upper=-195.600102033 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-767.171809828 upper=-324.831327531 failures=0 worst_failed_J=inf
+  a=4 visits=17 lower=-272.398135826 upper=-180.415603711 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1467.13788634 upper=-421.814347862 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-773.080468239 upper=-334.768965925 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-278.400477556 upper=-185.972013507 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1473.06308117 upper=-431.873725019 failures=0 worst_failed_J=inf
+[PROOF] t=10.000 phase0_lower=-224.79086074747818 phase0_upper=-177.51981640733243 lower=-224.79086074747818 upper=-177.51981640733243 complete=0 improved=0 edges=720 budget=720 ms=2.416
+[MCTS] t=10.000 chosen=1 y_end=3.551 nodes=736
+[BOUNDS] t=10.500 status=sequence_proven best=1 lower=-229.350927244 upper=-229.350927244 gap=0 iterations=180 budget=180 nodes=744 frozen=0 discovery_depth=4 proof_edges=711 proof_complete=1 proof_improved=0
+  a=0 visits=57 lower=-242.441587891 upper=-229.350927244 failures=0 worst_failed_J=inf
+  a=1 visits=76 lower=-229.350927244 upper=-229.350927244 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-520.299480429 upper=-229.350927244 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-778.267887627 upper=-322.829093839 failures=0 worst_failed_J=inf
+  a=4 visits=9 lower=-287.371239822 upper=-229.350927244 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1485.52518751 upper=-420.399991556 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-757.393722658 upper=-325.319141552 failures=0 worst_failed_J=inf
+  a=7 visits=25 lower=-258.311194701 upper=-229.350927244 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1460.83342596 upper=-423.258556288 failures=0 worst_failed_J=inf
+[PROOF] t=10.500 phase0_lower=-229.35092724393002 phase0_upper=-179.92264703287415 lower=-229.35092724393002 upper=-229.35092724393002 complete=1 improved=0 edges=711 budget=720 ms=2.484
+[MCTS] t=10.500 chosen=1 y_end=3.535 nodes=744
+[BOUNDS] t=11.000 status=sequence_proven best=1 lower=-225.882020018 upper=-225.882020018 gap=0 iterations=180 budget=180 nodes=741 frozen=0 discovery_depth=4 proof_edges=675 proof_complete=1 proof_improved=0
+  a=0 visits=57 lower=-240.631076711 upper=-225.882020018 failures=0 worst_failed_J=inf
+  a=1 visits=68 lower=-225.882020018 upper=-225.882020018 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-517.276367581 upper=-225.882020018 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-789.565228304 upper=-323.114431408 failures=0 worst_failed_J=inf
+  a=4 visits=9 lower=-292.954295681 upper=-225.882020018 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1485.63255189 upper=-418.401945391 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-746.601957172 upper=-316.601129436 failures=0 worst_failed_J=inf
+  a=7 visits=33 lower=-242.237182637 upper=-225.882020018 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1436.10681456 upper=-412.451629663 failures=0 worst_failed_J=inf
+[PROOF] t=11.000 phase0_lower=-225.88202001825064 phase0_upper=-182.68984206306368 lower=-225.88202001825064 upper=-225.88202001825064 complete=1 improved=0 edges=675 budget=720 ms=2.286
+[MCTS] t=11.000 chosen=1 y_end=3.518 nodes=741
+[BOUNDS] t=11.500 status=budget best=1 lower=-229.410390509 upper=-181.461868904 gap=47.948521605 iterations=180 budget=180 nodes=744 frozen=0 discovery_depth=2 proof_edges=720 proof_complete=0 proof_improved=0
+  a=0 visits=52 lower=-277.123908594 upper=-181.461868904 failures=0 worst_failed_J=inf
+  a=1 visits=65 lower=-229.410390509 upper=-184.771913571 failures=0 worst_failed_J=inf
+  a=2 visits=9 lower=-522.317146578 upper=-186.100780301 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-809.006336085 upper=-328.625462009 failures=0 worst_failed_J=inf
+  a=4 visits=9 lower=-298.351741474 upper=-191.335461036 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1476.7811997 upper=-419.925997761 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-757.044257536 upper=-317.593873239 failures=0 worst_failed_J=inf
+  a=7 visits=41 lower=-241.984848106 upper=-187.908326155 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1417.24148549 upper=-409.612369355 failures=0 worst_failed_J=inf
+[PROOF] t=11.500 phase0_lower=-229.41039050871004 phase0_upper=-181.46186890366016 lower=-229.41039050871004 upper=-181.46186890366016 complete=0 improved=0 edges=720 budget=720 ms=2.419
+[MCTS] t=11.500 chosen=1 y_end=3.487 nodes=744
+[BOUNDS] t=12.000 status=sequence_proven best=1 lower=-233.762121265 upper=-233.762121265 gap=0 iterations=180 budget=180 nodes=747 frozen=0 discovery_depth=2 proof_edges=684 proof_complete=1 proof_improved=0
+  a=0 visits=49 lower=-291.92886056 upper=-233.762121265 failures=0 worst_failed_J=inf
+  a=1 visits=65 lower=-233.762121265 upper=-233.762121265 failures=0 worst_failed_J=inf
+  a=2 visits=12 lower=-505.158875504 upper=-233.762121265 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-827.05024053 upper=-332.926098105 failures=0 worst_failed_J=inf
+  a=4 visits=9 lower=-301.138015877 upper=-233.762121265 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1463.56666897 upper=-420.199739542 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-774.31607243 upper=-320.449111437 failures=0 worst_failed_J=inf
+  a=7 visits=41 lower=-245.041761435 upper=-233.762121265 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1403.65719959 upper=-408.450569385 failures=0 worst_failed_J=inf
+[PROOF] t=12.000 phase0_lower=-233.76212126516162 phase0_upper=-184.99636544044714 lower=-233.76212126516162 upper=-233.76212126516162 complete=1 improved=0 edges=684 budget=720 ms=2.308
+[MCTS] t=12.000 chosen=1 y_end=3.479 nodes=747
+[BOUNDS] t=12.500 status=sequence_proven best=1 lower=-229.973023771 upper=-229.973023771 gap=0 iterations=180 budget=180 nodes=747 frozen=0 discovery_depth=2 proof_edges=612 proof_complete=1 proof_improved=0
+  a=0 visits=49 lower=-293.130584964 upper=-229.973023771 failures=0 worst_failed_J=inf
+  a=1 visits=65 lower=-229.973023771 upper=-229.973023771 failures=0 worst_failed_J=inf
+  a=2 visits=12 lower=-504.059271286 upper=-229.973023771 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-831.374600879 upper=-333.952325094 failures=0 worst_failed_J=inf
+  a=4 visits=9 lower=-297.736006168 upper=-229.973023771 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1452.58027199 upper=-418.979432685 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-778.585500719 upper=-320.211526847 failures=0 worst_failed_J=inf
+  a=7 visits=41 lower=-241.512561168 upper=-229.973023771 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1392.61591485 upper=-406.019038967 failures=0 worst_failed_J=inf
+[PROOF] t=12.500 phase0_lower=-229.97302377076682 phase0_upper=-182.4090650014098 lower=-229.97302377076682 upper=-229.97302377076682 complete=1 improved=0 edges=612 budget=720 ms=2.073
+[MCTS] t=12.500 chosen=1 y_end=3.475 nodes=747
+[BOUNDS] t=13.000 status=sequence_proven best=1 lower=-230.377258696 upper=-230.377258696 gap=0 iterations=180 budget=180 nodes=752 frozen=0 discovery_depth=2 proof_edges=585 proof_complete=1 proof_improved=0
+  a=0 visits=49 lower=-295.371772406 upper=-230.377258696 failures=0 worst_failed_J=inf
+  a=1 visits=65 lower=-230.377258696 upper=-230.377258696 failures=0 worst_failed_J=inf
+  a=2 visits=17 lower=-523.724334485 upper=-230.377258696 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-833.006086094 upper=-334.101367089 failures=0 worst_failed_J=inf
+  a=4 visits=9 lower=-296.620988993 upper=-230.377258696 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1448.57820983 upper=-418.324639129 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-782.6578953 upper=-320.080315672 failures=0 worst_failed_J=inf
+  a=7 visits=36 lower=-242.912438617 upper=-230.377258696 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1391.52759355 upper=-405.064313987 failures=0 worst_failed_J=inf
+[PROOF] t=13.000 phase0_lower=-230.37725869641696 phase0_upper=-181.35229490383873 lower=-230.37725869641696 upper=-230.37725869641696 complete=1 improved=0 edges=585 budget=720 ms=1.970
+[MCTS] t=13.000 chosen=1 y_end=3.474 nodes=752
+[BOUNDS] t=13.500 status=sequence_proven best=1 lower=-242.321740454 upper=-242.321740454 gap=0 iterations=180 budget=180 nodes=741 frozen=0 discovery_depth=2 proof_edges=621 proof_complete=1 proof_improved=0
+  a=0 visits=41 lower=-307.427576874 upper=-242.321740454 failures=0 worst_failed_J=inf
+  a=1 visits=68 lower=-242.321740454 upper=-242.321740454 failures=0 worst_failed_J=inf
+  a=2 visits=17 lower=-538.470129142 upper=-242.321740454 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-837.13987115 upper=-334.489003367 failures=0 worst_failed_J=inf
+  a=4 visits=9 lower=-301.834776678 upper=-242.321740454 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1453.75010943 upper=-419.130687859 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-795.9942692 upper=-320.992730107 failures=0 worst_failed_J=inf
+  a=7 visits=41 lower=-257.760000429 upper=-242.321740454 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1407.67181687 upper=-406.423955201 failures=0 worst_failed_J=inf
+[PROOF] t=13.500 phase0_lower=-242.32174045350067 phase0_upper=-192.11041952905978 lower=-242.32174045350067 upper=-242.32174045350067 complete=1 improved=0 edges=621 budget=720 ms=2.089
+[MCTS] t=13.500 chosen=1 y_end=3.474 nodes=741
+[BOUNDS] t=14.000 status=sequence_proven best=1 lower=-240.747086504 upper=-240.747086504 gap=0 iterations=180 budget=180 nodes=739 frozen=0 discovery_depth=2 proof_edges=549 proof_complete=1 proof_improved=0
+  a=0 visits=41 lower=-302.050555403 upper=-240.747086504 failures=0 worst_failed_J=inf
+  a=1 visits=73 lower=-240.747086504 upper=-240.747086504 failures=0 worst_failed_J=inf
+  a=2 visits=17 lower=-535.67201809 upper=-240.747086504 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-830.600056349 upper=-333.769619396 failures=0 worst_failed_J=inf
+  a=4 visits=12 lower=-300.905239341 upper=-240.747086504 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1458.98797593 upper=-419.745242934 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-793.640780342 upper=-319.743654595 failures=0 worst_failed_J=inf
+  a=7 visits=33 lower=-260.681799967 upper=-240.747086504 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1416.73014186 upper=-406.498670175 failures=0 worst_failed_J=inf
+[PROOF] t=14.000 phase0_lower=-240.74708650415781 phase0_upper=-192.92096456724408 lower=-240.74708650415781 upper=-240.74708650415781 complete=1 improved=0 edges=549 budget=720 ms=1.852
+[MCTS] t=14.000 chosen=1 y_end=3.473 nodes=739
+[BOUNDS] t=14.500 status=sequence_proven best=1 lower=-257.422861133 upper=-257.422861133 gap=0 iterations=180 budget=180 nodes=749 frozen=2 discovery_depth=2 proof_edges=603 proof_complete=1 proof_improved=0
+  a=0 visits=49 lower=-286.177001412 upper=-257.422861133 failures=2 worst_failed_J=-2864.63695526
+  a=1 visits=60 lower=-257.422861133 upper=-257.422861133 failures=0 worst_failed_J=inf
+  a=2 visits=17 lower=-549.246644681 upper=-257.422861133 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-831.373020161 upper=-334.15381292 failures=0 worst_failed_J=inf
+  a=4 visits=25 lower=-309.332256078 upper=-257.422861133 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1473.68127499 upper=-422.26819661 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-815.625075715 upper=-320.633097404 failures=0 worst_failed_J=inf
+  a=7 visits=25 lower=-290.969875372 upper=-257.422861133 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1454.42938463 upper=-409.574574239 failures=0 worst_failed_J=inf
+[PROOF] t=14.500 phase0_lower=-257.42286113314816 phase0_upper=-203.85601576562146 lower=-257.42286113314816 upper=-257.42286113314816 complete=1 improved=0 edges=603 budget=720 ms=2.028
+[MCTS] t=14.500 chosen=1 y_end=3.473 nodes=749
+[BOUNDS] t=15.000 status=sequence_proven best=1 lower=-269.243648461 upper=-269.243648461 gap=0 iterations=180 budget=180 nodes=749 frozen=2 discovery_depth=2 proof_edges=603 proof_complete=1 proof_improved=0
+  a=0 visits=49 lower=-293.682062743 upper=-269.243648461 failures=2 worst_failed_J=-2907.92880881
+  a=1 visits=60 lower=-269.243648461 upper=-269.243648461 failures=0 worst_failed_J=inf
+  a=2 visits=17 lower=-557.858655564 upper=-269.243648461 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-827.13948167 upper=-334.101102331 failures=0 worst_failed_J=inf
+  a=4 visits=25 lower=-313.586486643 upper=-269.243648461 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1489.49721012 upper=-424.91600711 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-840.560231254 upper=-320.470972785 failures=0 worst_failed_J=inf
+  a=7 visits=25 lower=-326.423364926 upper=-269.243648461 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1501.76923864 upper=-412.092852325 failures=0 worst_failed_J=inf
+[PROOF] t=15.000 phase0_lower=-269.24364846108375 phase0_upper=-213.29422315143898 lower=-269.24364846108375 upper=-269.24364846108375 complete=1 improved=0 edges=603 budget=720 ms=2.027
+[MCTS] t=15.000 chosen=1 y_end=3.472 nodes=749
+[BOUNDS] t=15.500 status=sequence_proven best=1 lower=-272.184311924 upper=-272.184311924 gap=0 iterations=180 budget=180 nodes=747 frozen=2 discovery_depth=4 proof_edges=558 proof_complete=1 proof_improved=0
+  a=0 visits=57 lower=-292.649297924 upper=-272.184311924 failures=2 worst_failed_J=-2789.40079113
+  a=1 visits=57 lower=-272.184311924 upper=-272.184311924 failures=0 worst_failed_J=inf
+  a=2 visits=12 lower=-559.721286587 upper=-272.184311924 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-818.212220626 upper=-333.674834785 failures=0 worst_failed_J=inf
+  a=4 visits=25 lower=-313.637744536 upper=-272.184311924 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1505.36220662 upper=-427.660680198 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-851.926768938 upper=-319.708627428 failures=0 worst_failed_J=inf
+  a=7 visits=25 lower=-347.936317409 upper=-272.184311924 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1543.10322427 upper=-414.547161476 failures=0 worst_failed_J=inf
+[PROOF] t=15.500 phase0_lower=-272.18431192359355 phase0_upper=-216.59428631010786 lower=-272.18431192359355 upper=-272.18431192359355 complete=1 improved=0 edges=558 budget=720 ms=1.872
+[MCTS] t=15.500 chosen=1 y_end=3.492 nodes=747
+[BOUNDS] t=16.000 status=sequence_proven best=1 lower=-278.124624419 upper=-278.124624419 gap=0 iterations=180 budget=180 nodes=715 frozen=3 discovery_depth=4 proof_edges=567 proof_complete=1 proof_improved=0
+  a=0 visits=57 lower=-297.230873334 upper=-278.124624419 failures=3 worst_failed_J=-2708.52160002
+  a=1 visits=73 lower=-278.124624419 upper=-278.124624419 failures=0 worst_failed_J=inf
+  a=2 visits=12 lower=-564.769128553 upper=-278.124624419 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-814.941744644 upper=-333.554644752 failures=0 worst_failed_J=inf
+  a=4 visits=25 lower=-315.037578317 upper=-278.124624419 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1514.85338406 upper=-429.181397287 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-896.402240175 upper=-319.35157266 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-411.065763438 upper=-278.124624419 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1611.17877312 upper=-415.818582387 failures=0 worst_failed_J=inf
+[PROOF] t=16.000 phase0_lower=-278.12462441940522 phase0_upper=-230.9747040589682 lower=-278.12462441940522 upper=-278.12462441940522 complete=1 improved=0 edges=567 budget=720 ms=1.902
+[MCTS] t=16.000 chosen=1 y_end=3.491 nodes=715
+[BOUNDS] t=16.500 status=sequence_proven best=1 lower=-290.408601296 upper=-290.408601296 gap=0 iterations=180 budget=180 nodes=723 frozen=4 discovery_depth=4 proof_edges=585 proof_complete=1 proof_improved=0
+  a=0 visits=57 lower=-312.770183188 upper=-290.408601296 failures=4 worst_failed_J=-2814.88257675
+  a=1 visits=65 lower=-290.408601296 upper=-290.408601296 failures=0 worst_failed_J=inf
+  a=2 visits=12 lower=-575.94942516 upper=-290.408601296 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-822.61845158 upper=-333.921658027 failures=0 worst_failed_J=inf
+  a=4 visits=33 lower=-318.717347803 upper=-290.408601296 failures=0 worst_failed_J=inf
+  a=5 visits=1 lower=-1510.86136297 upper=-428.005034927 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-967.383922379 upper=-319.697845086 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-480.924455612 upper=-301.054184524 failures=0 worst_failed_J=inf
+  a=8 visits=1 lower=-1681.54051528 upper=-414.618296485 failures=0 worst_failed_J=inf
+[PROOF] t=16.500 phase0_lower=-290.4086012958673 phase0_upper=-237.39002375462536 lower=-290.4086012958673 upper=-290.4086012958673 complete=1 improved=0 edges=585 budget=720 ms=2.015
+[MCTS] t=16.500 chosen=1 y_end=3.492 nodes=723
+[BOUNDS] t=17.000 status=sequence_proven best=1 lower=-288.764512074 upper=-288.764512074 gap=0 iterations=180 budget=180 nodes=720 frozen=8 discovery_depth=4 proof_edges=585 proof_complete=1 proof_improved=0
+  a=0 visits=57 lower=-315.755729176 upper=-288.764512074 failures=4 worst_failed_J=-2678.4746719
+  a=1 visits=65 lower=-288.764512074 upper=-288.764512074 failures=1 worst_failed_J=-2656.10977389
+  a=2 visits=9 lower=-574.600754025 upper=-288.764512074 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-830.847269943 upper=-333.864784449 failures=0 worst_failed_J=inf
+  a=4 visits=36 lower=-316.115026131 upper=-288.764512074 failures=2 worst_failed_J=-2503.33391647
+  a=5 visits=1 lower=-1490.48721066 upper=-423.897599804 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1038.95553611 upper=-319.220826235 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-543.568123643 upper=-365.782158662 failures=1 worst_failed_J=-3510.07457678
+  a=8 visits=1 lower=-1737.55094764 upper=-410.122485539 failures=0 worst_failed_J=inf
+[PROOF] t=17.000 phase0_lower=-288.76451207378318 phase0_upper=-236.95969614582052 lower=-288.76451207378318 upper=-288.76451207378318 complete=1 improved=0 edges=585 budget=720 ms=1.962
+[MCTS] t=17.000 chosen=1 y_end=3.492 nodes=720
+[BOUNDS] t=17.500 status=sequence_proven best=1 lower=-286.781802949 upper=-286.781802949 gap=0 iterations=180 budget=180 nodes=718 frozen=8 discovery_depth=2 proof_edges=522 proof_complete=1 proof_improved=0
+  a=0 visits=49 lower=-324.84073579 upper=-286.781802949 failures=4 worst_failed_J=-3137.8834492
+  a=1 visits=68 lower=-286.781802949 upper=-286.781802949 failures=1 worst_failed_J=-2563.91652141
+  a=2 visits=9 lower=-576.284685169 upper=-286.781802949 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-845.464511192 upper=-334.143224143 failures=0 worst_failed_J=inf
+  a=4 visits=41 lower=-310.1370628 upper=-286.781802949 failures=2 worst_failed_J=-2422.04303391
+  a=5 visits=1 lower=-1461.48383735 upper=-418.158776251 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1127.38139247 upper=-319.142777131 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-613.384924462 upper=-433.513600451 failures=1 worst_failed_J=-3411.18240079
+  a=8 visits=1 lower=-1791.15066587 upper=-404.015348747 failures=0 worst_failed_J=inf
+[PROOF] t=17.500 phase0_lower=-286.78180294869645 phase0_upper=-236.1007176460061 lower=-286.78180294869645 upper=-286.78180294869645 complete=1 improved=0 edges=522 budget=720 ms=1.761
+[MCTS] t=17.500 chosen=1 y_end=3.474 nodes=718
+[BOUNDS] t=18.000 status=sequence_proven best=1 lower=-300.864381139 upper=-300.864381139 gap=0 iterations=180 budget=180 nodes=715 frozen=11 discovery_depth=2 proof_edges=630 proof_complete=1 proof_improved=0
+  a=0 visits=33 lower=-383.53116237 upper=-300.864381139 failures=5 worst_failed_J=-3216.49621269
+  a=1 visits=68 lower=-300.864381139 upper=-300.864381139 failures=1 worst_failed_J=-2581.16255907
+  a=2 visits=9 lower=-592.180419928 upper=-300.864381139 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-864.316549289 upper=-334.777583505 failures=0 worst_failed_J=inf
+  a=4 visits=57 lower=-308.314874444 upper=-300.864381139 failures=4 worst_failed_J=-2388.27923177
+  a=5 visits=1 lower=-1438.57434396 upper=-413.146754059 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1266.12984612 upper=-319.680385441 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-738.382908612 upper=-536.999261055 failures=1 worst_failed_J=-3525.46792592
+  a=8 visits=1 lower=-1917.83938008 upper=-398.932414557 failures=0 worst_failed_J=inf
+[PROOF] t=18.000 phase0_lower=-300.86438113868576 phase0_upper=-246.3753473480152 lower=-300.86438113868576 upper=-300.86438113868576 complete=1 improved=0 edges=630 budget=720 ms=2.117
+[MCTS] t=18.000 chosen=1 y_end=3.475 nodes=715
+[BOUNDS] t=18.500 status=sequence_proven best=1 lower=-299.411021958 upper=-299.411021958 gap=0 iterations=180 budget=180 nodes=717 frozen=17 discovery_depth=2 proof_edges=594 proof_complete=1 proof_improved=0
+  a=0 visits=33 lower=-389.850501015 upper=-299.411021958 failures=5 worst_failed_J=-3116.0448467
+  a=1 visits=65 lower=-299.411021958 upper=-299.411021958 failures=4 worst_failed_J=-2525.13117773
+  a=2 visits=9 lower=-592.901361563 upper=-299.411021958 failures=0 worst_failed_J=inf
+  a=3 visits=1 lower=-871.050725059 upper=-334.732284094 failures=0 worst_failed_J=inf
+  a=4 visits=60 lower=-302.824861342 upper=-299.411021958 failures=7 worst_failed_J=-2329.39784351
+  a=5 visits=1 lower=-1421.61324953 upper=-409.708966218 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1356.46971595 upper=-319.297061636 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-825.59753415 upper=-626.781832371 failures=1 worst_failed_J=-3443.54356791
+  a=8 visits=1 lower=-2008.9029688 upper=-395.135832453 failures=0 worst_failed_J=inf
+[PROOF] t=18.500 phase0_lower=-299.41102195806297 phase0_upper=-247.08083417557799 lower=-299.41102195806297 upper=-299.41102195806297 complete=1 improved=0 edges=594 budget=720 ms=2.030
+[MCTS] t=18.500 chosen=1 y_end=3.476 nodes=717
+[BOUNDS] t=19.000 status=sequence_proven best=4 lower=-305.391733145 upper=-305.391733145 gap=0 iterations=180 budget=180 nodes=698 frozen=18 discovery_depth=1 proof_edges=567 proof_complete=1 proof_improved=0
+  a=0 visits=17 lower=-416.308554402 upper=-305.391733145 failures=3 worst_failed_J=-3158.30273526
+  a=1 visits=52 lower=-321.471634131 upper=-305.391733145 failures=4 worst_failed_J=-3075.79030658
+  a=2 visits=9 lower=-613.238405252 upper=-305.391733145 failures=1 worst_failed_J=-2642.29949271
+  a=3 visits=1 lower=-879.120142131 upper=-334.843778404 failures=0 worst_failed_J=inf
+  a=4 visits=89 lower=-305.391733145 upper=-305.391733145 failures=9 worst_failed_J=-2881.28154557
+  a=5 visits=1 lower=-1418.55287977 upper=-408.241394324 failures=0 worst_failed_J=inf
+  a=6 visits=1 lower=-1519.952693 upper=-319.335983109 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-1004.22843874 upper=-783.806049811 failures=1 worst_failed_J=-4134.97693643
+  a=8 visits=1 lower=-2184.64448528 upper=-393.605875755 failures=0 worst_failed_J=inf
+[PROOF] t=19.000 phase0_lower=-305.39173314525613 phase0_upper=-259.56710029499254 lower=-305.39173314525613 upper=-305.39173314525613 complete=1 improved=0 edges=567 budget=720 ms=1.934
+[MCTS] t=19.000 chosen=4 y_end=3.527 nodes=698
+[BOUNDS] t=19.500 status=sequence_proven best=4 lower=-209.368408867 upper=-209.368408867 gap=0 iterations=180 budget=180 nodes=669 frozen=26 discovery_depth=1 proof_edges=486 proof_complete=1 proof_improved=0
+  a=0 visits=1 lower=-inf upper=-327.420718183 failures=1 worst_failed_J=-4057.31280828
+  a=1 visits=9 lower=-414.624921192 upper=-247.143792446 failures=1 worst_failed_J=-3048.77398452
+  a=2 visits=1 lower=-2271.58481596 upper=-401.184080136 failures=0 worst_failed_J=inf
+  a=3 visits=44 lower=-228.64696858 upper=-209.368408867 failures=12 worst_failed_J=-3432.83683498
+  a=4 visits=105 lower=-209.368408867 upper=-209.368408867 failures=10 worst_failed_J=-2718.50977657
+  a=5 visits=9 lower=-393.638280936 upper=-209.368408867 failures=1 worst_failed_J=-2234.22601433
+  a=6 visits=1 lower=-1589.08517514 upper=-320.435823606 failures=0 worst_failed_J=inf
+  a=7 visits=9 lower=-1080.52495972 upper=-712.800946497 failures=1 worst_failed_J=-4010.65764639
+  a=8 visits=1 lower=-2260.68057022 upper=-394.484321311 failures=0 worst_failed_J=inf
+[PROOF] t=19.500 phase0_lower=-209.3684088674176 phase0_upper=-172.46668418254822 lower=-209.3684088674176 upper=-209.3684088674176 complete=1 improved=0 edges=486 budget=720 ms=1.645
+[MCTS] t=19.500 chosen=4 y_end=3.526 nodes=669
+[BOUNDS] t=20.000 status=sequence_proven best=1 lower=-221.622141449 upper=-221.622141449 gap=0 iterations=95 budget=180 nodes=265 frozen=0 discovery_depth=1 proof_edges=0 proof_complete=0 proof_improved=0
+  a=0 visits=29 lower=-239.217085811 upper=-222.502121501 failures=0 worst_failed_J=inf
+  a=1 visits=61 lower=-221.622141449 upper=-221.622141449 failures=0 worst_failed_J=inf
+  a=2 visits=5 lower=-348.139070663 upper=-244.281433004 failures=0 worst_failed_J=inf
+[MCTS] t=20.000 chosen=1 y_end=3.521 nodes=265
