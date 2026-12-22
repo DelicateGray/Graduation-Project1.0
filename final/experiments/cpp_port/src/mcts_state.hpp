@@ -31,6 +31,7 @@ struct MctsState {
     std::array<double, 4> pose{}; // Frenet s, d, world heading, speed
     double off_center_distance = 0.0; // longitudinal metres since last centered
     int action_direction = 0;
+    unsigned charged_directions = 0; // local to this path and planning cycle
     LaneTraversal traversal{};
     double previous_lane_target = 0.0;
     int target_direction = 0;
@@ -59,7 +60,8 @@ struct MctsState {
     }
 
     bool operator==(const MctsState& other) const {
-        return pose == other.pose && off_center_distance == other.off_center_distance &&
+        return pose == other.pose && charged_directions == other.charged_directions &&
+            off_center_distance == other.off_center_distance &&
             action_direction == other.action_direction && traversal.lane == other.traversal.lane &&
             traversal.direction == other.traversal.direction && previous_lane_target == other.previous_lane_target &&
             target_direction == other.target_direction;

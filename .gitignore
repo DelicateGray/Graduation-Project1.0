@@ -1000,3 +1000,9 @@
 !/tools/run.py
 !/tools/verify.py
 !/论文最终代码工程交接手册.md
+
+# Scheme D comparison sources and aggregate results
+!/docs/scheme_d.md
+!/tools/compare_scheme_d.py
+!/docs/scheme_d/paired.csv
+!/docs/scheme_d/summary.csv

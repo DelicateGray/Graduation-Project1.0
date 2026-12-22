@@ -51,13 +51,21 @@ def main():
     p.add_argument('run_id',nargs='?',type=int,choices=HEAD['ids'])
     p.add_argument('method',nargs='?',choices=HEAD['arms'])
     p.add_argument('--all',action='store_true',help='Select all 180 configurations')
+    p.add_argument('--ch3-ch5', action='store_true',
+                   help='Run the 120 chapter 3/5 cases using the compiled scheme D runner')
     p.add_argument('--sample',action='store_true',help='10 scenarios x 3 arms, one matched run ID per scenario spanning all six IDs')
     p.add_argument('--workers',type=int,choices=(1,2),default=1,help='Serial by default. Use two only when supported by the CarSim license.')
     p.add_argument('--rebuilt',action='store_true',help='Use work/build executable instead of published runner')
     p.add_argument('--simulate',action='store_true',help='Run the selected CarSim cases in a new work/replays directory')
     p.add_argument('--model',action='store_true',help='Also verify the weights and perform a CPU forward pass')
     opt=p.parse_args()
-    if opt.sample:
+    if opt.ch3_ch5:
+        if opt.all or opt.sample or any((opt.scene, opt.run_id, opt.method)):
+            p.error('--ch3-ch5 selects all chapter 3/5 cases, omit other selectors')
+        opt.rebuilt = True
+        selected = [q for q in INDEX if q['arm'] in ('ch3only', 'joint_k2')]
+        assert len(selected) == len({(q['arm'], q['scene'], q['seed']) for q in selected}) == 120
+    elif opt.sample:
         if opt.all or any((opt.scene,opt.run_id,opt.method)):p.error('--sample takes no case arguments or --all')
         chosen={s:HEAD['ids'][i%len(HEAD['ids'])] for i,s in enumerate(HEAD['scenes'])}
         selected=[q for q in INDEX if chosen[q['scene']]==q['run_id']]
@@ -69,6 +77,8 @@ def main():
         if not all((opt.scene,opt.run_id,opt.method)):p.error('provide SCENE RUN_ID METHOD or --all')
         selected=[q for q in INDEX if (q['scene'],q['run_id'],q['arm'])==(opt.scene,opt.run_id,opt.method)]
     exe=choose(opt.rebuilt)
+    if opt.ch3_ch5 and b'[PENALTY_D]' not in exe.read_bytes():
+        p.error('Scheme D is missing in work/build, rebuild using tools/build.py first')
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         cmds=list(pool.map(lambda q:describe(exe,q),selected))
     print('Checked',len(selected),'case(s) against the original descriptions.',sha(exe),flush=True)

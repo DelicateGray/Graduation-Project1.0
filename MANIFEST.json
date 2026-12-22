@@ -1,6 +1,6 @@
 {
-  "version": "THESIS-1.0.1",
-  "date": "2026-12-18",
+  "version": "THESIS-1.0.1-D",
+  "date": "2026-12-22",
   "frozen_p2_sha256": "ffcc049761a993906e96453ab782d50c60fac5da2ece44fc2134ac22253cd652",
   "files": {
     ".gitattributes": {
@@ -10,8 +10,8 @@
     },
     ".gitignore": {
       "layer": "source",
-      "bytes": 70719,
-      "sha256": "89e35a76d360328427877d6efb6ed5a8d473de2c560203ed722546aabf06e370"
+      "bytes": 70874,
+      "sha256": "9cca0948761aa5703c0e5fc5c354e7adead80f1cd8c86c73e165b961dc6a71ae"
     },
     ".vscode/settings.json": {
       "layer": "source",
@@ -355,13 +355,13 @@
     },
     "README.md": {
       "layer": "source",
-      "bytes": 2778,
-      "sha256": "9f42f15146d81ba34cbd49c8fff0faf0d1313baf02f4fc38e6a8b45cd7445c00"
+      "bytes": 3394,
+      "sha256": "1607a34b92d91b0f02a8d2d46bd181c2684250efffd45e145b5e811b3e070a35"
     },
     "VERSION": {
       "layer": "source",
-      "bytes": 13,
-      "sha256": "f00cc1e499b14f8d4ee6af4f29c5cee82312699532f84b39e7f110de2108d198"
+      "bytes": 15,
+      "sha256": "d5507799dbc11ac1382d4f59036c00a02e3f132843ba6ed5f37e234f27c381bd"
     },
     "docs/ch2.md": {
       "layer": "source",
@@ -422,6 +422,21 @@
       "layer": "source",
       "bytes": 11745,
       "sha256": "1ce1ba52f82c938f894571e66b95fa97b88dbc88059eaaf6c0cd6e998464f0b3"
+    },
+    "docs/scheme_d.md": {
+      "layer": "source",
+      "bytes": 8337,
+      "sha256": "2f4e41174cd43fa4296ad80bb38e6ecfa72183cd89b35e9a5045c2e45139019d"
+    },
+    "docs/scheme_d/paired.csv": {
+      "layer": "source",
+      "bytes": 39354,
+      "sha256": "69f81e6d72c89133b31d467daf5bfba812920dde9dc23e1b1101d8da7cfdbfdd"
+    },
+    "docs/scheme_d/summary.csv": {
+      "layer": "source",
+      "bytes": 14615,
+      "sha256": "b84b78262c755edd352bf31993bdbe252d6bed4f6460567da74c2d7f687c5529"
     },
     "docs/studies.md": {
       "layer": "source",
@@ -1050,13 +1065,13 @@
     },
     "final/experiments/cpp_port/src/long_horizon_planner.cpp": {
       "layer": "source",
-      "bytes": 36425,
-      "sha256": "ab2829b702c3e608dc79c4506c76c18453247766ee09a8dfb7dd7a492796f6d4"
+      "bytes": 44484,
+      "sha256": "5bddc0fc7312bcac3e4bc3884a11660cb47cc29e7e52aee68cb30e3488afa045"
     },
     "final/experiments/cpp_port/src/long_horizon_planner.hpp": {
       "layer": "source",
-      "bytes": 2723,
-      "sha256": "e5ce89d657373c0c4ea13c002571786521b4d3673e175c5dda61231abd5178d9"
+      "bytes": 3184,
+      "sha256": "0c088378479a7dcb225a69c074cf0c834d813cd1a78ae9cfaeb58372e23a20ae"
     },
     "final/experiments/cpp_port/src/lstm_weights.hpp": {
       "layer": "source",
@@ -1075,8 +1090,8 @@
     },
     "final/experiments/cpp_port/src/mcts_state.hpp": {
       "layer": "source",
-      "bytes": 2422,
-      "sha256": "36aff68497f95f7ad9f95822afe02fdf6438131482bd0699ce8a3863855097ba"
+      "bytes": 2562,
+      "sha256": "53bafd7835e92d19b2490d72fe404ae3f64a234723647eb5721d9bd7968958bf"
     },
     "final/experiments/cpp_port/src/mpc_controller.cpp": {
       "layer": "source",
@@ -5268,6 +5283,11 @@
       "bytes": 4230,
       "sha256": "b8f52bb32f5acb9f622630a38598721727a7cebbf0694b91cecf0c229c56445e"
     },
+    "tools/compare_scheme_d.py": {
+      "layer": "source",
+      "bytes": 7359,
+      "sha256": "569fa0d2c8a41fd8ad2a19f9dd86c6144819fb91e2677fde24a86c019be73e49"
+    },
     "tools/doctor.py": {
       "layer": "source",
       "bytes": 3343,
@@ -5310,8 +5330,8 @@
     },
     "tools/run.py": {
       "layer": "source",
-      "bytes": 6427,
-      "sha256": "0d27af429645fd2cf3fc4213c22e4829441ee76566fbee9908fba8fec0cee284"
+      "bytes": 7111,
+      "sha256": "3110276a381371375e5a11df32ea1e30759362d9e1eab7d86e9131bdb60c8a30"
     },
     "tools/validate_mgs.py": {
       "layer": "source",
@@ -5320,8 +5340,8 @@
     },
     "tools/verify.py": {
       "layer": "source",
-      "bytes": 4091,
-      "sha256": "f199cb2cac9d2526a55fbf5085664841723cdce473ca1e2587d5911600d85461"
+      "bytes": 4168,
+      "sha256": "dff06ae79abea8763051f1bac675c3de834e44c7bd5da900766bea78e7c67041"
     },
     "vendor/acados/LICENSE": {
       "layer": "runtime",

@@ -155,6 +155,7 @@ void LongHorizonPlanner::reset() {
     mobil_target_lane_ = 0;
     mobil_changing_ = false;
     has_last_lane_ = false;
+    intent_ = Intent{};
     last_lane_id_ = 0;
     lane_is_changed_ = 0;
     lane_change_reach_1s_ = 0;
@@ -336,6 +337,80 @@ rp_status LongHorizonPlanner::plan(const rp_observation &obs,
             }
         }
         MctsCtx ctx{lane, last_act, lane_is_changed_ == 1};
+        // Consume the preceding plan exactly once. The new observation, not
+        // a planned displacement, decides whether the manoeuvre has begun.
+        const Intent prev = intent_;
+        intent_ = Intent{};
+        const int dir = prev.target - prev.origin;
+        const double yaw_err = obs.ego.yaw - root_heading;
+        const double lateral_v = obs.ego.vx * std::sin(yaw_err) + obs.ego.vy * std::cos(yaw_err);
+        const double offset = ed - prev.origin * cfg_.lane_width;
+        // C. Evaluate all three lanes on this observation and the SAME
+        // time-aligned P2 snapshot as the collision model. Lane index = id + 1.
+        struct Pressure { double observed = 0.0, predicted = 0.0; };
+        std::array<Pressure,3> pressure{};
+        const double ve = obs.ego.vx * std::cos(yaw_err) - obs.ego.vy * std::sin(yaw_err);
+        for (int i = 0; i < nv_use_; ++i) {
+            const auto &car = obs.agents[i];
+            if (!active[i] || !car.valid) continue;
+            double s0, d0, h0;
+            ref_->xy2sd_extended(car.x, car.y, s0, d0, h0);
+            const double half = 0.5 * (cfg_.veh.length + (car.length > 0.0 ? car.length : 5.0));
+            const double g0 = s0 - root_s - half;
+            // Side and rear traffic still participate in the original checks.
+            if (!(g0 > 0.0)) continue;
+            const double denom = std::max(g0, 1e-6);
+            const double band = 0.5 * (cfg_.veh.width + (car.width > 0.0 ? car.width : 1.9)) + 0.30;
+            const double vi = car.vx * std::cos(car.yaw - h0);
+            const double consumed = std::min(1.0, cfg_.plan.T * std::max(0.0, ve - vi) / denom);
+            for (int l = -1; l <= 1; ++l) {
+                if (std::fabs(d0 - l * cfg_.lane_width) < band) {
+                    auto &p = pressure[l + 1];
+                    p.observed = std::max(p.observed, consumed);
+                }
+            }
+            for (int k = 1; k < n_plan_; ++k) {
+                const size_t idx = static_cast<size_t>(k * nv_use_ + i);
+                double sp, dp, hp;
+                ref_->xy2sd_extended(osx[idx], osy[idx], sp, dp, hp);
+                const double projected = sp - root_s - ve * (k * cfg_.plan.dt) - half;
+                const double used = std::min(1.0, std::max(0.0, 1.0 - projected / denom));
+                for (int l = -1; l <= 1; ++l) {
+                    if (std::fabs(dp - l * cfg_.lane_width) < band) {
+                        auto &p = pressure[l + 1];
+                        p.predicted = std::max(p.predicted, used);
+                    }
+                }
+            }
+        }
+        const auto &cur = pressure[lane + 1];
+        auto gain = [&](int target) -> double {
+            if (target == lane || target < -1 || target > 1) return 0.0;
+            const auto &tar = pressure[target + 1];
+            return std::max(0.0, std::min(cur.observed, cur.predicted)
+                                  - std::max(tar.observed, tar.predicted));
+        };
+        // D: the target must be worse under both estimates, even if the
+        // current lane uses the higher estimate. All original edges remain legal.
+        const auto disadvantage = [&](int direction) {
+            const int target = lane + direction;
+            if (target < -1 || target > 1) return 0.0;
+            const auto &tar = pressure[target + 1];
+            return std::max(0.0, std::min(tar.observed, tar.predicted)
+                               - std::max(cur.observed, cur.predicted));
+        };
+        constexpr double direction_weight = 200.0;
+        for (const int direction : {-1, 1})
+            ctx.direction_cost[direction + 1] = direction_weight * disadvantage(direction);
+        const bool fresh = prev.count > 0 && obs.t > prev.time
+            && obs.t - prev.time <= cfg_.plan.period + 1e-5;
+        const bool same_lane = fresh && prev.origin == lane && !ctx.lane_locked;
+        if (same_lane && last_act == 1 && prev.sequence[0] == 1 &&
+            prev.first_stage >= 1 && prev.first_stage <= 2 && dir != 0 &&
+            dir * offset > 0.10 && dir * lateral_v > 0.15) {
+            ctx.continuation_dir = dir;
+            ctx.discount = 62.5 * std::min(prev.gain, gain(prev.target));
+        }
         plan_status = run_mcts(ego_sd_xy, os, od, boxes, active, rear, grid_.data(), xs_.data(), ys_.data(), ctx, out, nodes_out);
         if (plan_status == RP_ERR_PLAN_INFEASIBLE || plan_status == RP_ERR_PLAN_BUDGET) {
             make_emergency_brake_reference(obs, cfg_, out);
@@ -343,6 +418,46 @@ rp_status LongHorizonPlanner::plan(const rp_observation &obs,
             return plan_status;
         }
         semantic_control_seq_ = (out.n_actions > 0) ? out.actions[0] : -1;
+        if (plan_status == RP_OK && out.n_actions > 0 && out.n_actions <= RP_MAX_ACTIONS) {
+            intent_.time = obs.t;
+            intent_.origin = intent_.target = lane;
+            intent_.count = out.n_actions;
+            std::copy_n(out.actions, out.n_actions, intent_.sequence.begin());
+            for (int j = 0; j < out.n_actions; ++j) {
+                int direction = kLat[out.actions[j]];
+                if (!direction) continue;
+                intent_.first_stage = j + 1;
+                intent_.target = lane + direction;
+                intent_.gain = gain(intent_.target);  // also on the first, undiscounted planning cycle
+                break;
+            }
+        }
+        if (mcts_trace_enabled()) {
+            unsigned selected_mask = 0;
+            for (int i = 0; i < out.n_actions; ++i) {
+                const int side = kLat[out.actions[i]];
+                if (side != 0) selected_mask |= (side > 0 ? 1u : 2u);
+            }
+            const double debit = ((selected_mask & 1u) ? ctx.direction_cost[2] : 0.0) +
+                                 ((selected_mask & 2u) ? ctx.direction_cost[0] : 0.0);
+            std::fprintf(stderr, "[PENALTY_D] t=%.3f lane=%d l_obs=%.12f l_pred=%.12f m_obs=%.12f m_pred=%.12f "
+                         "r_obs=%.12f r_pred=%.12f D_left=%.12f D_right=%.12f mask=%u debit=%.12f\n",
+                         obs.t, lane, pressure[2].observed, pressure[2].predicted,
+                         pressure[1].observed, pressure[1].predicted, pressure[0].observed, pressure[0].predicted,
+                         disadvantage(1), disadvantage(-1), selected_mask, debit);
+            const int chosen = semantic_control_seq_;
+            const bool used = ctx.discount > 0.0 && ((chosen == 4 && ctx.continuation_dir == 1)
+                           || (chosen == 7 && ctx.continuation_dir == -1));
+            const Pressure tar = (same_lane && dir) ? pressure[prev.target+1] : Pressure{};
+            std::fprintf(stderr, "[INTENT_C] t=%.3f lane=%d lock=%d previous=%d origin=%d dir=%d stage=%d "
+                       "offset=%.10f vd=%.10f eligible=%d selected=%d applied=%d "
+                       "cur_obs=%.12f cur_pred=%.12f tar_obs=%.12f tar_pred=%.12f "
+                       "gain_prev=%.12f gain_cur=%.12f discount=%.12f\n",
+                       obs.t, lane, int(ctx.lane_locked), last_act, prev.origin, dir, prev.first_stage,
+                       offset, lateral_v, ctx.continuation_dir, chosen, int(used),
+                       cur.observed, cur.predicted, tar.observed, tar.predicted,
+                       same_lane ? prev.gain : 0.0, same_lane ? gain(prev.target) : 0.0, ctx.discount);
+        }
     } else if (cfg_.planner_mode == RP_PLANNER_IDM_MOBIL || cfg_.planner_mode == RP_PLANNER_FRENET) {
         const bool feasible = plan_traffic_baseline(cfg_, *ref_, obs, trajs, mobil_target_lane_,
                                                      mobil_changing_, out, nodes_out);
@@ -536,6 +651,18 @@ rp_status LongHorizonPlanner::run_mcts(const double ego_sd_xy[6],
                 if (replay_points) replay_points[g] = {xw, yw, x[2], x[3]};
             }
         }
+        // Each direction is charged only at its first occurrence in THIS
+        // candidate. Divide out the search discount so the root-level cost
+        // stays 200*D at any depth, including after intervening CK stages.
+        double direction_penalty = 0.0;
+        const int direction = kLat[a];
+        if (direction != 0 && ctx.direction_cost[direction + 1] > 0.0) {
+            const unsigned bit = direction > 0 ? 1u : 2u;
+            if (!(candidate.charged_directions & bit)) {
+                candidate.charged_directions |= bit;
+                direction_penalty = ctx.direction_cost[direction + 1] / std::pow(C.gamma, depth - 1);
+            }
+        }
         output = candidate;
         const double dv = x[3] - cfg_.v_des;
         const double Re = -C.w_speed * dv * dv;
@@ -550,9 +677,16 @@ rp_status LongHorizonPlanner::run_mcts(const double ego_sd_xy[6],
             const bool chLon = (kLon[parent_act] != kLon[a]);
             if (chLat && chLon) Rf = C.comfort[0];
             else if (chLon) Rf = C.comfort[1];
-            else if (chLat) Rf = C.comfort[2];
+            else if (chLat) {
+                // All substep feasibility checks above, and every other
+                // edge reward including the ordinary gamma discount, remain intact.
+                const bool continuing = depth == 1 && parent_act == 1 &&
+                    ((a == 4 && ctx.continuation_dir == 1) ||
+                     (a == 7 && ctx.continuation_dir == -1));
+                Rf = C.comfort[2] + (continuing ? ctx.discount : 0.0);
+            }
         }
-        return (C.use_risk ? -C.w_risk * risk_exposure : 0.0) + Re + Rf - reference_cost;
+        return (C.use_risk ? -C.w_risk * risk_exposure : 0.0) + Re + Rf - reference_cost - direction_penalty;
     };
 
     int budget = C.iterations;

@@ -32,6 +32,9 @@ private:
         int root_lane = 0;
         int last_action = -1; /* -1 = 无历史，0..8 对应 AK..DR */
         bool lane_locked = false;
+        double discount = 0.0;
+        std::array<double, 3> direction_cost{}; // indexed by direction + 1
+        int continuation_dir = 0;  // +1 left, -1 right, 0 normal costs
     };
 
     rp_status run_mcts(const double ego_sd_xy[6],
@@ -62,6 +65,13 @@ private:
     int lane_is_changed_ = 0;
     int lane_change_reach_1s_ = 0;
     int semantic_control_seq_ = -1;
+    // C: one-cycle intent, never a commitment to execute the second action.
+    struct Intent {
+        int origin = 0, target = 0, first_stage = 0, count = 0;
+        double time = -1.0, gain = 0.0;
+        std::array<int, RP_MAX_ACTIONS> sequence{};
+    };
+    Intent intent_{};
     int mobil_target_lane_ = 0;
     bool mobil_changing_ = false;
 

@@ -16,7 +16,7 @@ def main():
     a=p.parse_args()
     if not __debug__:raise RuntimeError('Enable assertions')
     card=read(root/'MANIFEST.json')
-    assert card['version']=='THESIS-1.0.1'
+    assert card['version']==(root/'VERSION').read_text(encoding='utf-8-sig').strip()=='THESIS-1.0.1-D'
     edition=['source'] if a.source else ['source','runtime'] if a.runtime else ['source','runtime','evidence']
     missing=[];checked=0
     for k,r in card['files'].items():
@@ -64,6 +64,6 @@ def main():
         run=root/'MGS-Traj-HighD/runs/hd_causal_v1_s42'
         assert digest(run/'logs/pred/best_state.pt')==hdr['model']
         assert digest(run/'cache/pred/norm_stats.json')==hdr['stats']
-    print(card['version'],'+'.join(edition),checked,'published files OK, 180 cases, success counts 43 / 53 / 60.')
+    print(card['version'],'+'.join(edition),checked,'files OK, 180 archived baseline cases, original success counts 43 / 53 / 60.')
 if __name__=='__main__':main()
 
